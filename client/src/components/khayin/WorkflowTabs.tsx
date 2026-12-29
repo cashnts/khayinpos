@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ClipboardList, Rocket, TrendingUp, Check } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useLang } from "./i18n";
@@ -10,6 +10,9 @@ export default function WorkflowTabs() {
   const { t, lang, money } = useLang();
   const [active, setActive] = useState<string>("setup");
   const tab = t.wfTabs.find((x) => x.id === active) ?? t.wfTabs[0];
+  // Chart bars only animate while the workflow section is on screen.
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { amount: 0.2 });
 
   const visual = (() => {
     if (tab.id === "setup" && "rows" in tab) {
@@ -73,8 +76,8 @@ export default function WorkflowTabs() {
               <motion.div
                 key={i}
                 className={`w-full rounded-t-md ${i >= 8 ? "bg-primary" : "bg-primary/25"}`}
-                initial={{ height: 0 }}
-                animate={{ height: h * 0.5 }}
+                initial={false}
+                animate={{ height: inView ? h * 0.5 : 0 }}
                 transition={{ duration: 0.5, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
               />
             ))}
@@ -86,7 +89,7 @@ export default function WorkflowTabs() {
   })();
 
   return (
-    <section id="how" className="scroll-mt-24 border-y border-border bg-card py-20 sm:py-24">
+    <section id="how" ref={sectionRef} className="scroll-mt-24 border-y border-border bg-card py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>

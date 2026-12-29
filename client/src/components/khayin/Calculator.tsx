@@ -1,7 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { motion, useSpring, useTransform } from "framer-motion";
-import { useEffect } from "react";
+import { motion, useInView, useSpring, useTransform } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { useLang } from "./i18n";
 
@@ -10,12 +9,13 @@ const LEGACY_BASE = 148; // subscription + terminal lease, per outlet
 const LEGACY_PER_ORDER = 0.004; // platform fee per order, blended estimate
 
 
-function AnimatedMoney({ value, fmt }: { value: number; fmt: (usd: number) => string }) {
+function AnimatedMoney({ value, fmt, active }: { value: number; fmt: (usd: number) => string; active: boolean }) {
   const spring = useSpring(value, { stiffness: 90, damping: 20 });
   const display = useTransform(spring, (v) => fmt(Math.round(v)));
   useEffect(() => {
-    spring.set(value);
-  }, [value, spring]);
+    // Hold still off-screen; spring to the real number only while visible.
+    if (active) spring.set(value);
+  }, [value, spring, active]);
   return <motion.span>{display}</motion.span>;
 }
 
@@ -23,6 +23,9 @@ export default function Calculator() {
   const { t, lang, money } = useLang();
   const [outlets, setOutlets] = useState(1);
   const [ordersPerDay, setOrdersPerDay] = useState(180);
+  // Comparison bars + the big number only animate while on screen.
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { amount: 0.25 });
 
   const { khayinYear, legacyYear, savedYear, khayinMo, legacyMo } = useMemo(() => {
     const monthlyOrders = ordersPerDay * 30;
@@ -41,7 +44,7 @@ export default function Calculator() {
   const khayinPct = Math.max(6, (khayinMo / legacyMo) * 100);
 
   return (
-    <section id="calculator" className="scroll-mt-24 py-20 sm:py-24">
+    <section id="calculator" ref={sectionRef} className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
@@ -103,7 +106,7 @@ export default function Calculator() {
                   <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-red-500/10">
                     <div
                       className="h-full rounded bg-red-400 transition-all duration-500"
-                      style={{ width: `${legacyPct}%` }}
+                      style={{ width: inView ? `${legacyPct}%` : "0%" }}
                     />
                   </div>
                 </div>
@@ -117,7 +120,7 @@ export default function Calculator() {
                   <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-primary/10">
                     <div
                       className="h-full rounded bg-primary transition-all duration-500"
-                      style={{ width: `${khayinPct}%` }}
+                      style={{ width: inView ? `${khayinPct}%` : "0%" }}
                     />
                   </div>
                 </div>
@@ -127,7 +130,7 @@ export default function Calculator() {
             <div className="flex flex-col justify-center bg-[#10201a] p-6 text-white dark:bg-muted/40 sm:p-8">
               <p className="text-sm font-semibold text-emerald-300/90">{t.calcKeepYear}</p>
               <p className="mt-3 font-mono text-[2.15rem] font-bold leading-[1.15] tracking-tight sm:text-[2.6rem]">
-                <AnimatedMoney value={savedYear} fmt={money} />
+                <AnimatedMoney value={savedYear} fmt={money} active={inView} />
               </p>
               <p className="mt-3 text-sm text-white/70">{t.calcBack}</p>
               <a

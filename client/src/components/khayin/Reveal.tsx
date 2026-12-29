@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 /**
  * Single scroll-reveal primitive for the whole page.
  * Calm, Sapiom-style: content fades in with a short rise as it enters
- * the viewport, once. No blur, no bounce, no hover-lift on the wrapper.
+ * the viewport — in BOTH directions. Scrolling back up reverses the
+ * fade, and scrolling down again replays it, so up and down feel the
+ * same. No blur, no bounce, no hover-lift on the wrapper.
  *
  * - `delay` — small offset for siblings (keep <= 0.15, or use <Stagger>)
  * - `y` — rise distance in px (default 16; use 0 for a pure fade)
@@ -28,7 +30,7 @@ export function Reveal({
       className={className}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
       whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: false, margin: "-80px" }}
       transition={{ duration: 0.6, delay, ease: EASE_OUT }}
     >
       {children}
@@ -37,9 +39,9 @@ export function Reveal({
 }
 
 /**
- * Fades in a list of children one after another.
- * Wrap the list in <Stagger> and each direct child in <StaggerItem>,
- * or simply map items to <StaggerItem> yourself.
+ * Fades in a list of children one after another — and reverses the
+ * stagger when scrolling back up, just like <Reveal>.
+ * Wrap the list in <Stagger> and each child in <StaggerItem>.
  */
 export function Stagger({
   children,
@@ -55,7 +57,7 @@ export function Stagger({
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: false, margin: "-60px" }}
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: gap } },

@@ -1,5 +1,6 @@
+import { useRef } from "react";
 import { Zap, Boxes, BarChart3, Store, Users, ArrowUpRight, Check } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { useLang } from "./i18n";
 
@@ -32,8 +33,11 @@ function Card({
 
 export default function FeatureBento() {
   const { t, lang } = useLang();
+  // Stock bars + mini chart only animate while this section is on screen.
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { amount: 0.25 });
   return (
-    <section id="features" className="scroll-mt-24 py-20 sm:py-24">
+    <section id="features" ref={sectionRef} className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
@@ -86,9 +90,8 @@ export default function FeatureBento() {
                     <div className="mt-1 h-1.5 rounded-full bg-muted">
                       <motion.div
                         className={`h-full rounded-full ${s.warn ? "bg-amber-500" : "bg-primary"}`}
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${s.pct}%` }}
-                        viewport={{ once: true }}
+                        initial={false}
+                        animate={{ width: inView ? `${s.pct}%` : "0%" }}
                         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                       />
                     </div>
@@ -110,9 +113,8 @@ export default function FeatureBento() {
                   <motion.div
                     key={i}
                     className={`w-full rounded-t-md ${i === 7 ? "bg-primary" : "bg-primary/25"}`}
-                    initial={{ height: 0 }}
-                    whileInView={{ height: h * 0.55 }}
-                    viewport={{ once: true }}
+                    initial={false}
+                    animate={{ height: inView ? h * 0.55 : 0 }}
                     transition={{ duration: 0.55, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ))}
