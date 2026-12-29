@@ -1,11 +1,23 @@
 import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { motion, useSpring, useTransform } from "framer-motion";
+import { useEffect } from "react";
 import { Reveal } from "./Reveal";
 import { money } from "./data";
 
 const KHAYIN_PER_OUTLET = 19;
 const LEGACY_BASE = 148; // subscription + terminal lease, per outlet
 const LEGACY_PER_ORDER = 0.004; // platform fee per order, blended estimate
+
+
+function AnimatedMoney({ value }: { value: number }) {
+  const spring = useSpring(value, { stiffness: 90, damping: 20 });
+  const display = useTransform(spring, (v) => money(Math.round(v)));
+  useEffect(() => {
+    spring.set(value);
+  }, [value, spring]);
+  return <motion.span>{display}</motion.span>;
+}
 
 export default function Calculator() {
   const [outlets, setOutlets] = useState(1);
@@ -39,7 +51,7 @@ export default function Calculator() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mx-auto mt-12 grid max-w-5xl overflow-hidden rounded-2xl border border-border bg-white shadow-sm lg:grid-cols-[1fr_380px]">
+          <div className="mx-auto mt-12 grid max-w-5xl overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:grid-cols-[1fr_380px]">
             <div className="p-6 sm:p-8">
               <div className="mt-2">
                 <div className="flex items-baseline justify-between">
@@ -56,7 +68,7 @@ export default function Calculator() {
                   step={1}
                   value={outlets}
                   onChange={(e) => setOutlets(Number(e.target.value))}
-                  className="mt-3 w-full accent-[#0e7a5f]"
+                  className="mt-3 w-full accent-primary"
                 />
               </div>
 
@@ -75,7 +87,7 @@ export default function Calculator() {
                   step={10}
                   value={ordersPerDay}
                   onChange={(e) => setOrdersPerDay(Number(e.target.value))}
-                  className="mt-3 w-full accent-[#0e7a5f]"
+                  className="mt-3 w-full accent-primary"
                 />
               </div>
 
@@ -83,11 +95,11 @@ export default function Calculator() {
                 <div>
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="text-sm font-medium text-muted-foreground">Legacy POS</span>
-                    <span className="font-mono text-sm font-semibold text-red-600">
+                    <span className="font-mono text-sm font-semibold text-red-600 dark:text-red-400">
                       {money(legacyMo)}/mo · {money(legacyYear)}/yr
                     </span>
                   </div>
-                  <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-red-100">
+                  <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-red-500/10">
                     <div
                       className="h-full rounded bg-red-400 transition-all duration-500"
                       style={{ width: `${legacyPct}%` }}
@@ -101,7 +113,7 @@ export default function Calculator() {
                       {money(khayinMo)}/mo · {money(khayinYear)}/yr
                     </span>
                   </div>
-                  <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-emerald-100">
+                  <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-primary/10">
                     <div
                       className="h-full rounded bg-primary transition-all duration-500"
                       style={{ width: `${khayinPct}%` }}
@@ -111,10 +123,10 @@ export default function Calculator() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-center bg-[#10201a] p-6 text-white sm:p-8">
+            <div className="flex flex-col justify-center bg-[#10201a] p-6 text-white dark:bg-muted/40 sm:p-8">
               <p className="text-sm font-semibold text-emerald-300/90">You keep, per year</p>
               <p className="mt-3 font-mono text-[2.6rem] font-bold leading-none tracking-tight">
-                {money(savedYear)}
+                <AnimatedMoney value={savedYear} />
               </p>
               <p className="mt-3 text-sm text-white/70">Back into your shop. Every month.</p>
               <a

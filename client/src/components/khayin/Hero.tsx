@@ -51,7 +51,7 @@ export default function Hero() {
             </a>
             <a
               href="#pricing"
-              className="inline-flex w-full items-center justify-center rounded-lg border border-border bg-white px-7 py-3.5 text-base font-bold text-foreground shadow-sm transition-colors hover:bg-accent sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-lg border border-border bg-card px-7 py-3.5 text-base font-bold text-foreground shadow-sm transition-colors hover:bg-accent sm:w-auto"
             >
               See pricing
             </a>

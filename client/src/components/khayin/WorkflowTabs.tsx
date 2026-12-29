@@ -18,7 +18,7 @@ const TABS = [
           { name: "Brown Sugar Boba", meta: "Sugar · Ice · 6 toppings", price: "$5.90" },
           { name: "Passion Fruit Tea", meta: "Sugar · Ice · 6 toppings", price: "$5.20" },
         ].map((r) => (
-          <div key={r.name} className="flex items-center justify-between rounded-xl border border-border bg-white px-4 py-3">
+          <div key={r.name} className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3">
             <div>
               <p className="text-sm font-semibold text-foreground">{r.name}</p>
               <p className="font-mono text-[11px] text-muted-foreground">{r.meta}</p>
@@ -44,11 +44,11 @@ const TABS = [
         {[
           { no: "#1048", item: "Brown Sugar Boba · 50% · less ice", status: "Ready", tone: "bg-emerald-100 text-emerald-800" },
           { no: "#1049", item: "Taro Milk Tea · 30% · no ice · +pudding", status: "Making", tone: "bg-amber-100 text-amber-800" },
-          { no: "#1050", item: "Mango Green Tea · 70% · regular ice", status: "Queued", tone: "bg-stone-200 text-stone-700" },
+          { no: "#1050", item: "Mango Green Tea · 70% · regular ice", status: "Queued", tone: "bg-muted text-muted-foreground" },
         ].map((r) => (
           <div
             key={r.no}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-border bg-white px-4 py-3"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-border bg-card px-4 py-3"
           >
             <span className="font-mono text-sm font-bold text-foreground">{r.no}</span>
             <span className="min-w-0 flex-1 basis-full text-[13px] text-muted-foreground sm:basis-auto sm:truncate">
@@ -79,18 +79,24 @@ const TABS = [
           { label: "Avg. ticket", value: "$8.40", delta: "+4%" },
           { label: "Orders", value: "153", delta: "+9%" },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-border bg-white px-3.5 py-3">
+          <div key={s.label} className="rounded-xl border border-border bg-card px-3.5 py-3">
             <p className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{s.label}</p>
             <p className="mt-1 text-lg font-bold tracking-tight text-foreground">{s.value}</p>
             <p className="font-mono text-[11px] font-semibold text-primary">{s.delta}</p>
           </div>
         ))}
         <div
-          className="flex items-end gap-1.5 rounded-xl border border-border bg-white px-4 pb-3 pt-4 min-[420px]:col-span-3"
+          className="flex items-end gap-1.5 rounded-xl border border-border bg-card px-4 pb-3 pt-4 min-[420px]:col-span-3"
           aria-hidden
         >
           {[30, 45, 38, 60, 52, 78, 70, 92, 84, 100].map((h, i) => (
-            <div key={i} className={`w-full rounded-t-md ${i >= 8 ? "bg-primary" : "bg-primary/25"}`} style={{ height: `${h * 0.5}px` }} />
+            <motion.div
+              key={i}
+              className={`w-full rounded-t-md ${i >= 8 ? "bg-primary" : "bg-primary/25"}`}
+              initial={{ height: 0 }}
+              animate={{ height: h * 0.5 }}
+              transition={{ duration: 0.5, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+            />
           ))}
         </div>
       </div>
@@ -103,7 +109,7 @@ export default function WorkflowTabs() {
   const tab = TABS.find((t) => t.id === active) ?? TABS[0];
 
   return (
-    <section id="how" className="scroll-mt-24 border-y border-border bg-white py-20 sm:py-24">
+    <section id="how" className="scroll-mt-24 border-y border-border bg-card py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
@@ -122,14 +128,21 @@ export default function WorkflowTabs() {
                 role="tab"
                 aria-selected={active === t.id}
                 onClick={() => setActive(t.id)}
-                className={`inline-flex items-center gap-2 rounded-lg px-4.5 py-2.5 text-sm font-semibold transition-all ${
+                className={`relative inline-flex items-center gap-2 rounded-lg px-4.5 py-2.5 text-sm font-semibold transition-colors ${
                   active === t.id
-                    ? "bg-foreground text-white shadow-sm"
+                    ? "text-background"
                     : "border border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                 }`}
               >
-                <t.icon className="h-4 w-4" />
-                {t.label}
+                {active === t.id && (
+                  <motion.span
+                    layoutId="workflow-tab-pill"
+                    className="absolute inset-0 rounded-lg bg-foreground shadow-sm"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <t.icon className="relative z-10 h-4 w-4" />
+                <span className="relative z-10">{t.label}</span>
               </button>
             ))}
           </div>
@@ -158,7 +171,7 @@ export default function WorkflowTabs() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl bg-[#f2f4ec] p-3 sm:p-4">{tab.visual}</div>
+              <div className="rounded-xl bg-muted/60 p-3 sm:p-4">{tab.visual}</div>
             </motion.div>
           </AnimatePresence>
         </Reveal>

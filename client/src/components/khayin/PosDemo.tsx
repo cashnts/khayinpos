@@ -123,9 +123,9 @@ export default function PosDemo() {
     ids.map((id) => TOPPINGS.find((t) => t.id === id)?.name).filter(Boolean).join(", ");
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-[0_24px_60px_-24px_rgba(16,32,26,0.25)]">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_60px_-24px_rgba(16,32,26,0.25)]">
       {/* Window chrome */}
-      <div className="flex items-center gap-2.5 border-b border-border bg-[#f7f8f3] px-3 py-2.5 sm:gap-3 sm:px-4">
+      <div className="flex items-center gap-2.5 border-b border-border bg-muted/60 px-3 py-2.5 sm:gap-3 sm:px-4">
         <span className="hidden shrink-0 gap-1.5 min-[420px]:flex" aria-hidden>
           <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
           <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
@@ -135,7 +135,7 @@ export default function PosDemo() {
           <span className="hidden sm:inline">pos.khayin.app — </span>Sugarlane Tea, Counter 1
         </span>
         <div
-          className="ml-auto inline-flex shrink-0 items-center rounded-md border border-border bg-white p-0.5"
+          className="ml-auto inline-flex shrink-0 items-center rounded-md border border-border bg-card p-0.5"
           role="radiogroup"
           aria-label="Connection preview"
         >
@@ -181,7 +181,7 @@ export default function PosDemo() {
                 onClick={() => setCategory(cat)}
                 className={`shrink-0 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:py-1.5 ${
                   category === cat
-                    ? "bg-foreground text-white"
+                    ? "bg-foreground text-background"
                     : "bg-muted text-muted-foreground hover:bg-accent hover:text-foreground"
                 }`}
               >
@@ -199,7 +199,7 @@ export default function PosDemo() {
                 <button
                   type="button"
                   onClick={() => openItem(item)}
-                  className="flex h-full w-full flex-col items-start gap-2 rounded-xl border border-border bg-white p-3 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                  className="flex h-full w-full flex-col items-start gap-2 rounded-xl border border-border bg-card p-3 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                 >
                   <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${item.tone}`}>
                     <CupSoda className="h-4.5 w-4.5" />
@@ -213,7 +213,7 @@ export default function PosDemo() {
                   type="button"
                   onClick={() => quickAdd(item)}
                   aria-label={`Quick add ${item.name}`}
-                  className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-white shadow transition-all hover:bg-primary focus:opacity-100 sm:h-6 sm:w-6 sm:opacity-0 sm:group-hover:opacity-100"
+                  className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white shadow transition-all hover:bg-primary focus:opacity-100 sm:h-6 sm:w-6 sm:opacity-0 sm:group-hover:opacity-100"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -227,7 +227,7 @@ export default function PosDemo() {
         </div>
 
         {/* Cart side */}
-        <div className="flex flex-col border-t border-border bg-[#fcfdf9] md:border-l md:border-t-0">
+        <div className="flex flex-col border-t border-border bg-muted/40 md:border-l md:border-t-0">
           <div className="flex items-center justify-between px-4 pb-1 pt-4">
             <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
               <ReceiptText className="h-4 w-4 text-primary" /> Current order
@@ -250,7 +250,7 @@ export default function PosDemo() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, x: -12 }}
-                  className="rounded-lg border border-border bg-white p-2.5"
+                  className="rounded-lg border border-border bg-card p-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-[13px] font-semibold leading-snug text-foreground">{line.item.name}</p>
@@ -267,7 +267,7 @@ export default function PosDemo() {
                       type="button"
                       onClick={() => changeQty(line.key, -1)}
                       aria-label={`Decrease quantity of ${line.item.name}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-foreground hover:bg-accent sm:h-6 sm:w-6"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-accent sm:h-6 sm:w-6"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
@@ -276,7 +276,7 @@ export default function PosDemo() {
                       type="button"
                       onClick={() => changeQty(line.key, 1)}
                       aria-label={`Increase quantity of ${line.item.name}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-foreground hover:bg-accent sm:h-6 sm:w-6"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-accent sm:h-6 sm:w-6"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -318,7 +318,7 @@ export default function PosDemo() {
                 <button
                   type="button"
                   onClick={resetDemo}
-                  className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+                  className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
                 >
                   <RotateCcw className="h-4 w-4" /> New order
                 </button>
@@ -353,7 +353,7 @@ export default function PosDemo() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
               transition={{ type: "spring", damping: 28, stiffness: 320 }}
-              className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:p-5 sm:pb-5"
+              className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-card p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:p-5 sm:pb-5"
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
@@ -382,7 +382,7 @@ export default function PosDemo() {
                     onClick={() => setSugar(s)}
                     aria-pressed={sugar === s}
                     className={`min-h-10 rounded-full px-3.5 py-2 font-mono text-[13px] font-semibold transition-colors sm:min-h-0 ${
-                      sugar === s ? "bg-foreground text-white" : "bg-muted text-foreground hover:bg-accent"
+                      sugar === s ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-accent"
                     }`}
                   >
                     {s}
@@ -399,7 +399,7 @@ export default function PosDemo() {
                     onClick={() => setIce(s)}
                     aria-pressed={ice === s}
                     className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
-                      ice === s ? "bg-foreground text-white" : "bg-muted text-foreground hover:bg-accent"
+                      ice === s ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-accent"
                     }`}
                   >
                     {s}

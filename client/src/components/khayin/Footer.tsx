@@ -79,60 +79,35 @@ export function FinalCta() {
 }
 
 export default function Footer() {
-  const cols: { title: string; links: { label: string; href: string }[] }[] = [
-    {
-      title: "Product",
-      links: [
-        { label: "Features", href: "#features" },
-        { label: "How it works", href: "#how" },
-        { label: "Pricing", href: "#pricing" },
-        { label: "Savings calculator", href: "#calculator" },
-      ],
-    },
-    {
-      title: "Company",
-      links: [
-        { label: "Founder story", href: "#founder" },
-        { label: "FAQ", href: "#faq" },
-        { label: "Start free", href: "#start" },
-      ],
-    },
+  const links = [
+    { label: "Pricing", href: "#pricing" },
+    { label: "How it works", href: "#how" },
+    { label: "Founder", href: "#founder" },
+    { label: "FAQ", href: "#faq" },
   ];
 
   return (
-    <footer className="border-t border-border bg-white">
+    <footer className="border-t border-border bg-card">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="flex flex-col justify-between gap-10 md:flex-row">
-          <div className="max-w-xs">
+        <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
+          <div>
             <Logo />
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              The cloud POS for teashops and small restaurants. Founded 2026 by one person, priced for everyone else.
-            </p>
-            <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-              <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle" />
-              All systems selling
-            </p>
+            <p className="mt-3 text-sm text-muted-foreground">POS for teashops. $19/month per outlet.</p>
           </div>
-          <div className="flex gap-14">
-            {cols.map((c) => (
-              <nav key={c.title} aria-label={c.title}>
-                <h3 className="text-sm font-bold text-foreground">{c.title}</h3>
-                <ul className="mt-4 space-y-2.5">
-                  {c.links.map((l) => (
-                    <li key={l.label}>
-                      <a href={l.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                        {l.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+            {links.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {l.label}
+              </a>
             ))}
-          </div>
+          </nav>
         </div>
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 font-mono text-[11px] text-muted-foreground sm:flex-row">
+        <div className="mt-10 border-t border-border pt-6 font-mono text-[11px] text-muted-foreground">
           <p>© 2026 KhaYin. All rights reserved.</p>
-          <p>Priced for teashops. Built for every small restaurant.</p>
         </div>
       </div>
     </footer>

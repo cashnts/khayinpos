@@ -22,6 +22,8 @@ export function ThemeProvider({
   switchable = false,
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(() => {
+    const param = new URLSearchParams(window.location.search).get("theme");
+    if (param === "dark" || param === "light") return param;
     if (switchable) {
       const stored = localStorage.getItem("theme");
       return (stored as Theme) || defaultTheme;

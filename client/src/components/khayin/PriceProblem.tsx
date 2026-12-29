@@ -13,7 +13,7 @@ export default function PriceProblem() {
   const legacyTotal = ROWS.reduce((s, r) => s + r.value, 0);
 
   return (
-    <section className="border-y border-border bg-white py-20 sm:py-24">
+    <section className="border-y border-border bg-card py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
@@ -46,7 +46,7 @@ export default function PriceProblem() {
 
           <Reveal delay={0.12}>
             <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
-              <div className="flex items-center gap-2 border-b border-border bg-[#f7f8f3] px-5 py-3.5">
+              <div className="flex items-center gap-2 border-b border-border bg-muted/60 px-5 py-3.5">
                 <BadgeDollarSign className="h-4.5 w-4.5 text-primary" />
                 <h3 className="text-sm font-bold text-foreground">What a teashop actually pays</h3>
                 <span className="ml-auto font-mono text-[11px] text-muted-foreground">/month · 1 outlet</span>
@@ -62,7 +62,7 @@ export default function PriceProblem() {
                 ))}
                 <li className="flex items-center justify-between gap-4 py-3.5">
                   <span className="text-sm font-medium text-muted-foreground">Legacy POS total</span>
-                  <span className="font-mono text-base font-bold text-red-600 line-through decoration-red-500 decoration-2">
+                  <span className="font-mono text-base font-bold text-red-600 dark:text-red-400 line-through decoration-red-500 decoration-2">
                     {money(legacyTotal)}
                   </span>
                 </li>

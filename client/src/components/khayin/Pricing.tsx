@@ -58,7 +58,7 @@ export default function Pricing() {
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">30 days free. Then $19/month.</p>
           <div
-            className="mt-7 inline-flex items-center rounded-lg border border-border bg-white p-1 shadow-sm"
+            className="mt-7 inline-flex items-center rounded-lg border border-border bg-card p-1 shadow-sm"
             role="group"
             aria-label="Billing period"
           >
@@ -72,12 +72,12 @@ export default function Pricing() {
                   aria-pressed={on}
                   onClick={() => setYearly(isYear)}
                   className={`rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
-                    on ? "bg-foreground text-white" : "text-muted-foreground hover:text-foreground"
+                    on ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {label}
                   {isYear && (
-                    <span className={`ml-1.5 font-mono text-[11px] ${on ? "text-emerald-300" : "text-primary"}`}>
+                    <span className={`ml-1.5 font-mono text-[11px] ${on ? "text-emerald-300 dark:text-primary" : "text-primary"}`}>
                       −20%
                     </span>
                   )}
@@ -95,8 +95,8 @@ export default function Pricing() {
                 <div
                   className={`relative flex h-full flex-col rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 ${
                     p.featured
-                      ? "border-primary bg-[#10201a] text-white shadow-xl shadow-primary/10"
-                      : "border-border bg-white shadow-sm hover:shadow-lg"
+                      ? "border-primary bg-[#10201a] text-white shadow-xl shadow-primary/10 dark:bg-primary/10 dark:text-foreground"
+                      : "border-border bg-card shadow-sm hover:shadow-lg"
                   }`}
                 >
                   <h3 className={`text-lg font-bold tracking-tight ${p.featured ? "text-white" : "text-foreground"}`}>
@@ -127,7 +127,7 @@ export default function Pricing() {
                         className={`flex items-start gap-2.5 text-sm ${p.featured ? "text-white/85" : "text-foreground"}`}
                       >
                         <Check
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${p.featured ? "text-emerald-300" : "text-primary"}`}
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${p.featured ? "text-emerald-300 dark:text-primary" : "text-primary"}`}
                           strokeWidth={3}
                         />
                         {f}
@@ -138,7 +138,7 @@ export default function Pricing() {
                     href="#start"
                     className={`group mt-7 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors ${
                       p.featured
-                        ? "bg-white text-[#10201a] hover:bg-emerald-50"
+                        ? "bg-white text-[#10201a] hover:bg-emerald-50 dark:bg-primary dark:text-white"
                         : "bg-primary text-white hover:bg-[#0b6a52]"
                     }`}
                   >

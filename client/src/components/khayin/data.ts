@@ -69,27 +69,6 @@ export const TOPPINGS = [
 export const money = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
 
-export const TESTIMONIALS = [
-  {
-    quote: "Old POS: $118/month. KhaYin: $19. Same counter. I stopped renting my own till.",
-    name: "Mei-Lin Chen",
-    role: "Owner, Sugarlane Tea — 2 outlets",
-    initials: "MC",
-  },
-  {
-    quote: "Sugar, ice, pearls in two seconds. The old system took five screens.",
-    name: "Daniel Okafor",
-    role: "Manager, Pearl District",
-    initials: "DO",
-  },
-  {
-    quote: "The founder drove over to set us up himself. Try getting that elsewhere.",
-    name: "Sofia Ramirez",
-    role: "Owner, Momo Tea Bar",
-    initials: "SR",
-  },
-];
-
 export const FAQS = [
   {
     q: "What hardware do I need?",

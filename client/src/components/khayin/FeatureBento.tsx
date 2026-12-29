@@ -1,4 +1,5 @@
 import { Zap, Boxes, BarChart3, Store, Users, ArrowUpRight, Check } from "lucide-react";
+import { motion } from "framer-motion";
 import { Reveal } from "./Reveal";
 
 function Card({
@@ -16,7 +17,7 @@ function Card({
 }) {
   return (
     <div
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${className}`}
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${className}`}
     >
       <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
         <Icon className="h-5 w-5" />
@@ -80,14 +81,17 @@ export default function FeatureBento() {
                   <div key={s.name}>
                     <div className="flex justify-between font-mono text-[11px]">
                       <span className="text-muted-foreground">{s.name}</span>
-                      <span className={s.warn ? "font-semibold text-amber-700" : "text-foreground"}>
+                      <span className={s.warn ? "font-semibold text-amber-700 dark:text-amber-400" : "text-foreground"}>
                         {s.pct}%{s.warn ? " — reorder" : ""}
                       </span>
                     </div>
                     <div className="mt-1 h-1.5 rounded-full bg-muted">
-                      <div
+                      <motion.div
                         className={`h-full rounded-full ${s.warn ? "bg-amber-500" : "bg-primary"}`}
-                        style={{ width: `${s.pct}%` }}
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${s.pct}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                       />
                     </div>
                   </div>
@@ -105,10 +109,13 @@ export default function FeatureBento() {
             >
               <div className="mt-4 flex items-end gap-1.5" aria-hidden>
                 {[38, 52, 44, 66, 58, 82, 74, 95].map((h, i) => (
-                  <div
+                  <motion.div
                     key={i}
                     className={`w-full rounded-t-md ${i === 7 ? "bg-primary" : "bg-primary/25"}`}
-                    style={{ height: `${h * 0.55}px` }}
+                    initial={{ height: 0 }}
+                    whileInView={{ height: h * 0.55 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ))}
               </div>
@@ -133,17 +140,17 @@ export default function FeatureBento() {
           </Reveal>
 
           <Reveal delay={0.16}>
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-[#10201a] p-6 text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-[#10201a] p-6 text-white dark:bg-card dark:ring-1 dark:ring-border dark:text-foreground shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
                 <Users className="h-5 w-5" />
               </span>
               <div className="mt-4">
                 <h3 className="text-[17px] font-bold tracking-tight">Staff PINs, included</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70">No per-seat fees. Ever.</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/70 dark:text-muted-foreground">No per-seat fees. Ever.</p>
               </div>
               <a
                 href="#start"
-                className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#10201a] transition-colors hover:bg-emerald-50"
+                className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#10201a] dark:bg-primary dark:text-white transition-colors hover:bg-emerald-50"
               >
                 Try it free <ArrowUpRight className="h-4 w-4" />
               </a>
