@@ -8,7 +8,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Myanmar", ui-sans-system, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 4px);
@@ -137,6 +137,23 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  html[lang="my"] body {
+    line-height: 1.65;
+  }
+  html[lang="my"] h1,
+  html[lang="my"] h2,
+  html[lang="my"] h3 {
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+  @media (max-width: 639px) {
+    html[lang="my"] h1 {
+      font-size: 2.05rem;
+    }
+    html[lang="my"] h2 {
+      font-size: 1.85rem;
+    }
   }
   ::selection {
     background: #0e7a5f;

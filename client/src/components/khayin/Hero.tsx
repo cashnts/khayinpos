@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import PosDemo from "./PosDemo";
+import { useLang } from "./i18n";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const { t, lang } = useLang();
   return (
     <section id="top" className="relative overflow-hidden pt-32 sm:pt-40">
       <div className="hero-grid-bg absolute inset-0" aria-hidden />
@@ -18,11 +20,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease }}
-            className="text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-7xl sm:leading-[0.98] lg:text-[5.5rem]"
+            className={lang === "my" ? "text-[2.05rem] font-extrabold leading-[1.45] text-foreground sm:text-6xl sm:leading-[1.4] lg:text-[4.25rem]" : "text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-7xl sm:leading-[0.98] lg:text-[5.5rem]"}
           >
-            POS for teashops.
+            {t.heroTitle1}
             <br />
-            <span className="font-serif-accent font-normal text-primary">Priced for teashops.</span>
+            <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.heroTitle2}</span>
           </motion.h1>
 
           <motion.p
@@ -31,9 +33,9 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.12, ease }}
             className="mx-auto mt-6 max-w-xl text-base leading-snug text-muted-foreground sm:mt-7 sm:text-xl"
           >
-            Sugar, ice, toppings — built in.
+            {t.heroSub1}
             <br />
-            From $19/month, per outlet.
+            {t.heroSub2}
           </motion.p>
 
           <motion.div
@@ -46,14 +48,14 @@ export default function Hero() {
               href="#start"
               className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-base font-bold text-white shadow-md shadow-primary/20 transition-all hover:bg-[#0b6a52] sm:w-auto"
             >
-              Start free for 30 days
+              {t.heroCta1}
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
               href="#pricing"
               className="inline-flex w-full items-center justify-center rounded-lg border border-border bg-card px-7 py-3.5 text-base font-bold text-foreground shadow-sm transition-colors hover:bg-accent sm:w-auto"
             >
-              See pricing
+              {t.heroCta2}
             </a>
           </motion.div>
         </div>

@@ -3,16 +3,16 @@ import { ArrowRight } from "lucide-react";
 import { motion, useSpring, useTransform } from "framer-motion";
 import { useEffect } from "react";
 import { Reveal } from "./Reveal";
-import { money } from "./data";
+import { useLang } from "./i18n";
 
 const KHAYIN_PER_OUTLET = 19;
 const LEGACY_BASE = 148; // subscription + terminal lease, per outlet
 const LEGACY_PER_ORDER = 0.004; // platform fee per order, blended estimate
 
 
-function AnimatedMoney({ value }: { value: number }) {
+function AnimatedMoney({ value, fmt }: { value: number; fmt: (usd: number) => string }) {
   const spring = useSpring(value, { stiffness: 90, damping: 20 });
-  const display = useTransform(spring, (v) => money(Math.round(v)));
+  const display = useTransform(spring, (v) => fmt(Math.round(v)));
   useEffect(() => {
     spring.set(value);
   }, [value, spring]);
@@ -20,6 +20,7 @@ function AnimatedMoney({ value }: { value: number }) {
 }
 
 export default function Calculator() {
+  const { t, lang, money } = useLang();
   const [outlets, setOutlets] = useState(1);
   const [ordersPerDay, setOrdersPerDay] = useState(180);
 
@@ -44,9 +45,9 @@ export default function Calculator() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
-            Run your numbers.
+            {t.calcTitle1}
             <br />
-            <span className="font-serif-accent font-normal text-primary">Keep the difference.</span>
+            <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.calcTitle2}</span>
           </h2>
         </Reveal>
 
@@ -56,7 +57,7 @@ export default function Calculator() {
               <div className="mt-2">
                 <div className="flex items-baseline justify-between">
                   <label htmlFor="outlets" className="text-sm font-semibold text-foreground">
-                    Outlets
+                    {t.calcOutlets}
                   </label>
                   <span className="font-mono text-lg font-bold text-foreground">{outlets}</span>
                 </div>
@@ -75,7 +76,7 @@ export default function Calculator() {
               <div className="mt-8">
                 <div className="flex items-baseline justify-between">
                   <label htmlFor="orders" className="text-sm font-semibold text-foreground">
-                    Orders per outlet, per day
+                    {t.calcOrders}
                   </label>
                   <span className="font-mono text-lg font-bold text-foreground">{ordersPerDay}</span>
                 </div>
@@ -94,9 +95,9 @@ export default function Calculator() {
               <div className="mt-9 space-y-4">
                 <div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-sm font-medium text-muted-foreground">Legacy POS</span>
+                    <span className="text-sm font-medium text-muted-foreground">{t.calcLegacy}</span>
                     <span className="font-mono text-sm font-semibold text-red-600 dark:text-red-400">
-                      {money(legacyMo)}/mo · {money(legacyYear)}/yr
+                      {money(legacyMo)}{t.calcMo} · {money(legacyYear)}{t.calcYr}
                     </span>
                   </div>
                   <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-red-500/10">
@@ -110,7 +111,7 @@ export default function Calculator() {
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="text-sm font-semibold text-foreground">KhaYin</span>
                     <span className="font-mono text-sm font-bold text-primary">
-                      {money(khayinMo)}/mo · {money(khayinYear)}/yr
+                      {money(khayinMo)}{t.calcMo} · {money(khayinYear)}{t.calcYr}
                     </span>
                   </div>
                   <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-primary/10">
@@ -124,20 +125,20 @@ export default function Calculator() {
             </div>
 
             <div className="flex flex-col justify-center bg-[#10201a] p-6 text-white dark:bg-muted/40 sm:p-8">
-              <p className="text-sm font-semibold text-emerald-300/90">You keep, per year</p>
+              <p className="text-sm font-semibold text-emerald-300/90">{t.calcKeepYear}</p>
               <p className="mt-3 font-mono text-[2.6rem] font-bold leading-none tracking-tight">
-                <AnimatedMoney value={savedYear} />
+                <AnimatedMoney value={savedYear} fmt={money} />
               </p>
-              <p className="mt-3 text-sm text-white/70">Back into your shop. Every month.</p>
+              <p className="mt-3 text-sm text-white/70">{t.calcBack}</p>
               <a
                 href="#start"
                 className="group mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#10201a] transition-colors hover:bg-emerald-50"
               >
-                Start free for 30 days
+                {t.calcCta}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <p className="mt-4 font-mono text-[10px] text-white/40">
-                Estimate. Legacy = subscription + lease + per-order fees.
+                {t.calcNote}
               </p>
             </div>
           </div>

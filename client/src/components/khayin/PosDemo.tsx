@@ -12,16 +12,8 @@ import {
   ReceiptText,
   RotateCcw,
 } from "lucide-react";
-import {
-  MENU,
-  MENU_CATEGORIES,
-  SUGAR_LEVELS,
-  ICE_LEVELS,
-  TOPPINGS,
-  money,
-  type MenuCategory,
-  type MenuItem,
-} from "./data";
+import { MENU, MENU_CATEGORIES, SUGAR_LEVELS, type MenuCategory, type MenuItem } from "./data";
+import { useLang } from "./i18n";
 
 type CartLine = {
   key: string;
@@ -33,9 +25,12 @@ type CartLine = {
   unitPrice: number;
 };
 
-const TAX_RATE = 0.0825;
+const TAX_RATE = 0; // Myanmar teashops: no sales tax added at the counter
 
 export default function PosDemo() {
+  const { t, lang, money } = useLang();
+  const iceLabel = (en: string) => (lang === "my" ? t.iceLevels[(["No ice", "Less ice", "Regular", "Extra"] as const).indexOf(en as never)] ?? en : en);
+  const toppingName = (id: string) => t.toppings.find((x) => x.id === id)?.name ?? id;
   const [category, setCategory] = useState<MenuCategory>("Milk Tea");
   const [selected, setSelected] = useState<MenuItem | null>(null);
   const [sugar, setSugar] = useState<string>("50%");
@@ -62,7 +57,7 @@ export default function PosDemo() {
   const count = cart.reduce((s, l) => s + l.qty, 0);
 
   const toppingPrice = (ids: string[]) =>
-    ids.reduce((s, id) => s + (TOPPINGS.find((t) => t.id === id)?.price ?? 0), 0);
+    ids.reduce((s, id) => s + (t.toppings.find((x) => x.id === id)?.price ?? 0), 0);
 
   const openItem = (item: MenuItem) => {
     setSelected(item);
@@ -120,7 +115,7 @@ export default function PosDemo() {
   };
 
   const toppingNames = (ids: string[]) =>
-    ids.map((id) => TOPPINGS.find((t) => t.id === id)?.name).filter(Boolean).join(", ");
+    ids.map((id) => toppingName(id)).join(", ");
 
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_60px_-24px_rgba(16,32,26,0.25)]">
@@ -132,7 +127,7 @@ export default function PosDemo() {
           <span className="h-3 w-3 rounded-full bg-[#28c840]" />
         </span>
         <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
-          <span className="hidden sm:inline">pos.khayin.app — </span>Sugarlane Tea, Counter 1
+          <span className="hidden sm:inline">pos.khayin.app — </span>{t.posShop}
         </span>
         <div
           className="ml-auto inline-flex shrink-0 items-center rounded-md border border-border bg-card p-0.5"
@@ -148,7 +143,7 @@ export default function PosDemo() {
               !offline ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Wifi className="h-3.5 w-3.5" /> Online
+            <Wifi className="h-3.5 w-3.5" /> {t.posOnline}
           </button>
           <button
             type="button"
@@ -159,7 +154,7 @@ export default function PosDemo() {
               offline ? "bg-amber-500 text-white" : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <WifiOff className="h-3.5 w-3.5" /> Offline
+            <WifiOff className="h-3.5 w-3.5" /> {t.posOffline}
           </button>
         </div>
       </div>
@@ -185,11 +180,11 @@ export default function PosDemo() {
                     : "bg-muted text-muted-foreground hover:bg-accent hover:text-foreground"
                 }`}
               >
-                {cat}
+                {t.categories[MENU_CATEGORIES.indexOf(cat)]}
               </button>
             ))}
             <span className="ml-auto hidden items-center gap-1 font-mono text-[11px] text-muted-foreground sm:inline-flex">
-              <Sparkles className="h-3.5 w-3.5 text-primary" /> Tap a drink to customize
+              <Sparkles className="h-3.5 w-3.5 text-primary" /> {t.posHint}
             </span>
           </div>
 
@@ -204,7 +199,7 @@ export default function PosDemo() {
                   <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${item.tone}`}>
                     <CupSoda className="h-4.5 w-4.5" />
                   </span>
-                  <span className="text-[13px] font-semibold leading-tight text-foreground">{item.name}</span>
+                  <span className="text-[13px] font-semibold leading-tight text-foreground">{t.menuNames[item.id] ?? item.name}</span>
                   <span className="mt-auto flex w-full items-center justify-between">
                     <span className="font-mono text-[13px] font-semibold text-foreground">{money(item.price)}</span>
                   </span>
@@ -212,7 +207,7 @@ export default function PosDemo() {
                 <button
                   type="button"
                   onClick={() => quickAdd(item)}
-                  aria-label={`Quick add ${item.name}`}
+                  aria-label={`${t.posQuickAdd} ${item.name}`}
                   className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white shadow transition-all hover:bg-primary focus:opacity-100 sm:h-6 sm:w-6 sm:opacity-0 sm:group-hover:opacity-100"
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -222,7 +217,7 @@ export default function PosDemo() {
           </div>
 
           <p className="mt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
-            Live demo. Nothing is charged.
+            {t.posDemoNote}
           </p>
         </div>
 
@@ -230,7 +225,7 @@ export default function PosDemo() {
         <div className="flex flex-col border-t border-border bg-muted/40 md:border-l md:border-t-0">
           <div className="flex items-center justify-between px-4 pb-1 pt-4">
             <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
-              <ReceiptText className="h-4 w-4 text-primary" /> Current order
+              <ReceiptText className="h-4 w-4 text-primary" /> {t.posCurrentOrder}
             </h3>
             <span className="font-mono text-[11px] text-muted-foreground">#{orderNo}</span>
           </div>
@@ -239,7 +234,7 @@ export default function PosDemo() {
             {cart.length === 0 && !paid && (
               <div className="flex h-full flex-col items-center justify-center py-8 text-center">
                 <CupSoda className="h-8 w-8 text-muted-foreground/50" />
-                <p className="mt-2 text-sm text-muted-foreground">No drinks yet — tap the menu to start.</p>
+                <p className="mt-2 text-sm text-muted-foreground">{t.posEmpty}</p>
               </div>
             )}
             <AnimatePresence initial={false}>
@@ -253,20 +248,20 @@ export default function PosDemo() {
                   className="rounded-lg border border-border bg-card p-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-[13px] font-semibold leading-snug text-foreground">{line.item.name}</p>
+                    <p className="text-[13px] font-semibold leading-snug text-foreground">{t.menuNames[line.item.id] ?? line.item.name}</p>
                     <p className="font-mono text-[13px] font-semibold text-foreground">
                       {money(line.unitPrice * line.qty)}
                     </p>
                   </div>
                   <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-                    Sugar {line.sugar} · {line.ice}
+                    {t.posSugarWord} {line.sugar} · {iceLabel(line.ice)}
                     {line.toppings.length > 0 && ` · +${toppingNames(line.toppings)}`}
                   </p>
                   <div className="mt-1.5 flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => changeQty(line.key, -1)}
-                      aria-label={`Decrease quantity of ${line.item.name}`}
+                      aria-label={`${t.posDecrease} ${line.item.name}`}
                       className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-accent sm:h-6 sm:w-6"
                     >
                       <Minus className="h-3.5 w-3.5" />
@@ -275,7 +270,7 @@ export default function PosDemo() {
                     <button
                       type="button"
                       onClick={() => changeQty(line.key, 1)}
-                      aria-label={`Increase quantity of ${line.item.name}`}
+                      aria-label={`${t.posIncrease} ${line.item.name}`}
                       className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-accent sm:h-6 sm:w-6"
                     >
                       <Plus className="h-3.5 w-3.5" />
@@ -283,7 +278,7 @@ export default function PosDemo() {
                     <button
                       type="button"
                       onClick={() => setCart((c) => c.filter((l) => l.key !== line.key))}
-                      aria-label={`Remove ${line.item.name}`}
+                      aria-label={`${t.posRemove} ${line.item.name}`}
                       className="ml-auto flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-600 sm:h-6 sm:w-6"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -297,15 +292,15 @@ export default function PosDemo() {
           <div className="border-t border-dashed border-border px-4 py-3">
             <dl className="space-y-1 font-mono text-[13px]">
               <div className="flex justify-between text-muted-foreground">
-                <dt>Subtotal ({count} {count === 1 ? "item" : "items"})</dt>
+                <dt>{t.posSubtotal} ({count} {count === 1 ? t.posItem : t.posItems})</dt>
                 <dd>{money(subtotal)}</dd>
               </div>
               <div className="flex justify-between text-muted-foreground">
-                <dt>Tax 8.25%</dt>
+                <dt>{t.posTax}</dt>
                 <dd>{money(tax)}</dd>
               </div>
               <div className="flex justify-between pt-1 text-[15px] font-bold text-foreground">
-                <dt>Total</dt>
+                <dt>{t.posTotal}</dt>
                 <dd>{money(total)}</dd>
               </div>
             </dl>
@@ -313,14 +308,14 @@ export default function PosDemo() {
             {paid ? (
               <div className="mt-3">
                 <div className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white">
-                  <Check className="h-4.5 w-4.5" /> Paid — order #{orderNo} sent to kitchen
+                  <Check className="h-4.5 w-4.5" /> {t.posPaid} #{orderNo}
                 </div>
                 <button
                   type="button"
                   onClick={resetDemo}
                   className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
                 >
-                  <RotateCcw className="h-4 w-4" /> New order
+                  <RotateCcw className="h-4 w-4" /> {t.posNewOrder}
                 </button>
               </div>
             ) : (
@@ -330,7 +325,7 @@ export default function PosDemo() {
                 disabled={cart.length === 0}
                 className="mt-3 w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0b6a52] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Charge {money(total)}
+                {t.posCharge} {money(total)}
               </button>
             )}
           </div>
@@ -357,11 +352,11 @@ export default function PosDemo() {
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
-              aria-label={`Customize ${selected.name}`}
+              aria-label={`${t.posCustomize} ${t.menuNames[selected.id] ?? selected.name}`}
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="text-lg font-bold tracking-tight text-foreground">{selected.name}</h3>
+                  <h3 className="text-lg font-bold tracking-tight text-foreground">{t.menuNames[selected.id] ?? selected.name}</h3>
                   <p className="font-mono text-sm text-muted-foreground">{money(selected.price)}</p>
                 </div>
                 <button
@@ -369,11 +364,11 @@ export default function PosDemo() {
                   onClick={() => setSelected(null)}
                   className="flex min-h-9 items-center rounded-full px-3 text-xs font-semibold text-muted-foreground hover:bg-accent hover:text-foreground sm:min-h-0 sm:px-2.5 sm:py-1"
                 >
-                  Cancel
+                  {t.posCancel}
                 </button>
               </div>
 
-              <p className="mt-5 text-sm font-bold text-foreground">Sugar level</p>
+              <p className="mt-5 text-sm font-bold text-foreground">{t.posSugar}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {SUGAR_LEVELS.map((s) => (
                   <button
@@ -390,14 +385,14 @@ export default function PosDemo() {
                 ))}
               </div>
 
-              <p className="mt-5 text-sm font-bold text-foreground">Ice</p>
+              <p className="mt-5 text-sm font-bold text-foreground">{t.posIce}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {ICE_LEVELS.map((s) => (
+                {t.iceLevels.map((s, idx) => (
                   <button
                     key={s}
                     type="button"
-                    onClick={() => setIce(s)}
-                    aria-pressed={ice === s}
+                    onClick={() => setIce(["No ice", "Less ice", "Regular", "Extra"][idx])}
+                    aria-pressed={iceLabel(ice) === s}
                     className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
                       ice === s ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-accent"
                     }`}
@@ -407,23 +402,23 @@ export default function PosDemo() {
                 ))}
               </div>
 
-              <p className="mt-5 text-sm font-bold text-foreground">Toppings</p>
+              <p className="mt-5 text-sm font-bold text-foreground">{t.posToppings}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {TOPPINGS.map((t) => {
-                  const on = toppings.includes(t.id);
+                {t.toppings.map((tp) => {
+                  const on = toppings.includes(tp.id);
                   return (
                     <button
-                      key={t.id}
+                      key={tp.id}
                       type="button"
                       onClick={() =>
-                        setToppings((prev) => (on ? prev.filter((x) => x !== t.id) : [...prev, t.id]))
+                        setToppings((prev) => (on ? prev.filter((x) => x !== tp.id) : [...prev, tp.id]))
                       }
                       aria-pressed={on}
                       className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
                         on ? "bg-primary text-white" : "bg-muted text-foreground hover:bg-accent"
                       }`}
                     >
-                      {t.name} <span className="font-mono text-[11px] opacity-80">+{money(t.price)}</span>
+                      {tp.name} <span className="font-mono text-[11px] opacity-80">+{money(tp.price)}</span>
                     </button>
                   );
                 })}
@@ -434,7 +429,7 @@ export default function PosDemo() {
                 onClick={addSelected}
                 className="mt-6 w-full rounded-xl bg-primary px-4 py-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0b6a52] sm:py-3.5"
               >
-                Add to order — {money(selected.price + toppingPrice(toppings))}
+                {t.posAdd} — {money(selected.price + toppingPrice(toppings))}
               </button>
             </motion.div>
           </motion.div>

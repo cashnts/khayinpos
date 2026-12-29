@@ -2,9 +2,10 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { FAQS } from "./data";
+import { useLang } from "./i18n";
 
 export default function Faq() {
+  const { t, lang } = useLang();
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -12,15 +13,15 @@ export default function Faq() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Reveal className="text-center">
           <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
-            Straight answers.
+            {t.faqTitle1}
             <br />
-            <span className="font-serif-accent font-normal text-primary">No fine print.</span>
+            <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.faqTitle2}</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
           <div className="mt-10 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
-            {FAQS.map((f, i) => {
+            {t.faqs.map((f, i) => {
               const isOpen = open === i;
               return (
                 <div key={f.q}>
@@ -62,11 +63,11 @@ export default function Faq() {
 
         <Reveal delay={0.15}>
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            Something else? Email{" "}
+            {t.faqSomething}{" "}
             <a href="mailto:hello@khayin.app" className="font-semibold text-primary hover:underline">
               hello@khayin.app
             </a>{" "}
-            — the founder replies.
+            {t.faqFounderReplies}
           </p>
         </Reveal>
       </div>

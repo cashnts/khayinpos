@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Leaf, Menu, X, ArrowRight, Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { NAV_LINKS } from "./data";
+import { useLang } from "./i18n";
 import { useTheme } from "@/contexts/ThemeContext";
 
 export function Logo({ dark = false }: { dark?: boolean }) {
@@ -44,7 +44,34 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   );
 }
 
+
+export function LangToggle({ className = "" }: { className?: string }) {
+  const { lang, setLang } = useLang();
+  return (
+    <div
+      className={`inline-flex items-center rounded-full border border-border bg-card p-0.5 ${className}`}
+      role="group"
+      aria-label="Language / ဘာသာစကား"
+    >
+      {(["en", "my"] as const).map((l) => (
+        <button
+          key={l}
+          type="button"
+          aria-pressed={lang === l}
+          onClick={() => setLang(l)}
+          className={`rounded-full px-2.5 py-1.5 text-xs font-semibold leading-[1.5] transition-colors ${
+            lang === l ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          {l === "en" ? "EN" : "မြန်မာ"}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function Nav() {
+  const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -63,30 +90,31 @@ export default function Nav() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Logo />
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {NAV_LINKS.map((l) => (
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+          {t.nav.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               {l.label}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <LangToggle className="hidden md:inline-flex" />
           <ThemeToggle className="hidden sm:flex" />
           <a
             href="#pricing"
-            className="hidden rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent lg:block"
+            className="hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent lg:block"
           >
-            Sign in
+            {t.signIn}
           </a>
           <a
             href="#start"
-            className="group hidden items-center gap-1.5 rounded-full bg-primary px-4.5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0b6a52] lg:inline-flex"
+            className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4.5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0b6a52] lg:inline-flex"
           >
-            Start free
+            {t.startFree}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </a>
           <button
@@ -102,7 +130,7 @@ export default function Nav() {
       </div>
       {open && (
         <nav className="border-t border-border bg-background px-4 pb-5 pt-2 lg:hidden" aria-label="Mobile">
-          {NAV_LINKS.map((l) => (
+          {t.nav.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -117,10 +145,14 @@ export default function Nav() {
             onClick={() => setOpen(false)}
             className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white"
           >
-            Start free <ArrowRight className="h-4 w-4" />
+            {t.startFree} <ArrowRight className="h-4 w-4" />
           </a>
           <div className="mt-3 flex items-center justify-between rounded-lg px-3 py-2">
-            <span className="text-[15px] font-medium text-foreground">Appearance</span>
+            <span className="text-[15px] font-medium text-foreground">Language / ဘာသာစကား</span>
+            <LangToggle />
+          </div>
+          <div className="mt-1 flex items-center justify-between rounded-lg px-3 py-2">
+            <span className="text-[15px] font-medium text-foreground">{t.appearance}</span>
             <ThemeToggle />
           </div>
         </nav>

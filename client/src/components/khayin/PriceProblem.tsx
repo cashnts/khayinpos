@@ -1,16 +1,12 @@
 import { BadgeDollarSign, HandCoins, MonitorSmartphone, FileX2 } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { money } from "./data";
+import { useLang } from "./i18n";
 
-const ROWS = [
-  { label: "Legacy POS subscription", value: 89 },
-  { label: "Terminal lease", value: 59 },
-  { label: "Per-order platform fees", value: 47 },
-  { label: "“Premium support” add-on", value: 25 },
-];
+const ROW_VALUES = [89, 59, 47, 25];
 
 export default function PriceProblem() {
-  const legacyTotal = ROWS.reduce((s, r) => s + r.value, 0);
+  const { t, lang, money } = useLang();
+  const legacyTotal = ROW_VALUES.reduce((s, v) => s + v, 0);
 
   return (
     <section className="border-y border-border bg-card py-20 sm:py-24">
@@ -18,18 +14,18 @@ export default function PriceProblem() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
-              Priced for chains.
+              {t.ppTitle1}
               <br />
-              <span className="font-serif-accent font-normal text-primary">Paid by teashops.</span>
+              <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.ppTitle2}</span>
             </h2>
             <p className="mt-5 max-w-md text-lg leading-snug text-muted-foreground">
-              Legacy POS runs $150–$250/month before your first drink. KhaYin exists to end that.
+              {t.ppBody}
             </p>
             <ul className="mt-8 space-y-4">
               {[
-                { icon: HandCoins, title: "One flat price", body: "Unlimited orders. No cut of your sales." },
-                { icon: MonitorSmartphone, title: "Your own tablet", body: "Runs in the browser. Nothing to lease." },
-                { icon: FileX2, title: "No lock-in", body: "Export your menu and data anytime." },
+                { icon: HandCoins, title: t.ppF1t, body: t.ppF1b },
+                { icon: MonitorSmartphone, title: t.ppF2t, body: t.ppF2b },
+                { icon: FileX2, title: t.ppF3t, body: t.ppF3b },
               ].map((f) => (
                 <li key={f.title} className="flex gap-3.5">
                   <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -48,20 +44,20 @@ export default function PriceProblem() {
             <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
               <div className="flex items-center gap-2 border-b border-border bg-muted/60 px-5 py-3.5">
                 <BadgeDollarSign className="h-4.5 w-4.5 text-primary" />
-                <h3 className="text-sm font-bold text-foreground">What a teashop actually pays</h3>
-                <span className="ml-auto font-mono text-[11px] text-muted-foreground">/month · 1 outlet</span>
+                <h3 className="text-sm font-bold text-foreground">{t.ppCardTitle}</h3>
+                <span className="ml-auto font-mono text-[11px] text-muted-foreground">{t.ppPerMonth}</span>
               </div>
               <ul className="divide-y divide-border px-5">
-                {ROWS.map((r) => (
-                  <li key={r.label} className="flex items-center justify-between gap-4 py-3.5">
-                    <span className="text-sm text-muted-foreground">{r.label}</span>
+                {ROW_VALUES.map((v, i) => (
+                  <li key={t.ppRows[i]} className="flex items-center justify-between gap-4 py-3.5">
+                    <span className="text-sm text-muted-foreground">{t.ppRows[i]}</span>
                     <span className="font-mono text-sm font-semibold text-foreground line-through decoration-red-400/70 decoration-2">
-                      {money(r.value)}
+                      {money(v)}
                     </span>
                   </li>
                 ))}
                 <li className="flex items-center justify-between gap-4 py-3.5">
-                  <span className="text-sm font-medium text-muted-foreground">Legacy POS total</span>
+                  <span className="text-sm font-medium text-muted-foreground">{t.ppLegacyTotal}</span>
                   <span className="font-mono text-base font-bold text-red-600 dark:text-red-400 line-through decoration-red-500 decoration-2">
                     {money(legacyTotal)}
                   </span>
@@ -70,11 +66,11 @@ export default function PriceProblem() {
               <div className="flex items-center justify-between gap-4 bg-primary px-5 py-4 text-white">
                 <p className="text-sm font-bold">KhaYin</p>
                 <p className="font-mono text-2xl font-bold">
-                  $19<span className="text-sm font-medium text-white/80">/mo</span>
+                  {money(19)}<span className="text-sm font-medium text-white/80">{t.ppMo}</span>
                 </p>
               </div>
               <p className="px-5 py-3 text-center font-mono text-[11px] text-muted-foreground">
-                You keep ≈ {money(legacyTotal - 19)}/month.
+                {t.ppKeep} {money(legacyTotal - 19)}{t.ppKeepSuffix}
               </p>
             </div>
           </Reveal>

@@ -1,6 +1,7 @@
 import { Zap, Boxes, BarChart3, Store, Users, ArrowUpRight, Check } from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal } from "./Reveal";
+import { useLang } from "./i18n";
 
 function Card({
   icon: Icon,
@@ -30,14 +31,15 @@ function Card({
 }
 
 export default function FeatureBento() {
+  const { t, lang } = useLang();
   return (
     <section id="features" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
-            Built for the counter.
+            {t.fbTitle1}
             <br />
-            <span className="font-serif-accent font-normal text-primary">Nothing else.</span>
+            <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.fbTitle2}</span>
           </h2>
         </Reveal>
 
@@ -45,12 +47,12 @@ export default function FeatureBento() {
           <Reveal className="md:col-span-2">
             <Card
               icon={Zap}
-              title="Two-tap ordering"
-              body="Sugar, ice, extra pearls — one tap deep."
+              title={t.fb1t}
+              body={t.fb1b}
               className="h-full"
             >
               <div className="mt-5 flex flex-wrap gap-2">
-                {["Sugar 30%", "Less ice", "+ Boba", "+ Cheese foam", "Large"].map((chip) => (
+                {t.fbChips.map((chip) => (
                   <span
                     key={chip}
                     className="rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs font-medium text-foreground transition-colors group-hover:border-primary/30"
@@ -59,7 +61,7 @@ export default function FeatureBento() {
                   </span>
                 ))}
                 <span className="inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 font-mono text-xs font-semibold text-white">
-                  <Check className="h-3.5 w-3.5" strokeWidth={3} /> Added in 1.8s
+                  <Check className="h-3.5 w-3.5" strokeWidth={3} /> {t.fbAdded}
                 </span>
               </div>
             </Card>
@@ -68,21 +70,17 @@ export default function FeatureBento() {
           <Reveal delay={0.08}>
             <Card
               icon={Boxes}
-              title="Stock alerts"
-              body="Pearls, milk, leaves — warned before you run out."
+              title={t.fb2t}
+              body={t.fb2b}
               className="h-full"
             >
               <div className="mt-4 space-y-2">
-                {[
-                  { name: "Boba pearls", pct: 34, warn: true },
-                  { name: "Fresh milk", pct: 62, warn: false },
-                  { name: "Jasmine tea", pct: 81, warn: false },
-                ].map((s) => (
+                {t.fbStock.map((s) => (
                   <div key={s.name}>
                     <div className="flex justify-between font-mono text-[11px]">
                       <span className="text-muted-foreground">{s.name}</span>
                       <span className={s.warn ? "font-semibold text-amber-700 dark:text-amber-400" : "text-foreground"}>
-                        {s.pct}%{s.warn ? " — reorder" : ""}
+                        {s.pct}%{s.warn ? t.fbReorder : ""}
                       </span>
                     </div>
                     <div className="mt-1 h-1.5 rounded-full bg-muted">
@@ -103,8 +101,8 @@ export default function FeatureBento() {
           <Reveal>
             <Card
               icon={BarChart3}
-              title="Reports in plain English"
-              body="Best sellers by hour. No spreadsheet homework."
+              title={t.fb3t}
+              body={t.fb3b}
               className="h-full"
             >
               <div className="mt-4 flex items-end gap-1.5" aria-hidden>
@@ -119,22 +117,22 @@ export default function FeatureBento() {
                   />
                 ))}
               </div>
-              <p className="mt-2 font-mono text-[11px] text-muted-foreground">Saturday peak · 2–4pm</p>
+              <p className="mt-2 font-mono text-[11px] text-muted-foreground">{t.fbPeak}</p>
             </Card>
           </Reveal>
 
           <Reveal delay={0.08}>
             <Card
               icon={Store}
-              title="Every outlet, one dashboard"
-              body="Menus and reports synced across counters."
+              title={t.fb4t}
+              body={t.fb4b}
               className="h-full"
             >
               <a
                 href="#pricing"
                 className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-primary hover:underline"
               >
-                Multi-outlet pricing <ArrowUpRight className="h-4 w-4" />
+                {t.fb4link} <ArrowUpRight className="h-4 w-4" />
               </a>
             </Card>
           </Reveal>
@@ -145,14 +143,14 @@ export default function FeatureBento() {
                 <Users className="h-5 w-5" />
               </span>
               <div className="mt-4">
-                <h3 className="text-[17px] font-bold tracking-tight">Staff PINs, included</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70 dark:text-muted-foreground">No per-seat fees. Ever.</p>
+                <h3 className="text-[17px] font-bold tracking-tight">{t.fb5t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/70 dark:text-muted-foreground">{t.fb5b}</p>
               </div>
               <a
                 href="#start"
                 className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#10201a] dark:bg-primary dark:text-white transition-colors hover:bg-emerald-50"
               >
-                Try it free <ArrowUpRight className="h-4 w-4" />
+                {t.fb5cta} <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </Reveal>
