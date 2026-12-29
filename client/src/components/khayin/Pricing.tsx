@@ -5,46 +5,39 @@ import { Reveal, Eyebrow } from "./Reveal";
 const PLANS = [
   {
     name: "Counter",
-    tagline: "For single teashops and cafés getting their first real POS.",
+    tagline: "One shop. Everything essential.",
     monthly: 19,
     yearly: 15,
-    features: [
-      "Full POS with sugar, ice & topping modifiers",
-      "Offline mode with automatic sync",
-      "Unlimited orders & staff PINs",
-      "Daily sales reports",
-      "1 outlet · 2 registers",
-    ],
+    features: ["Sugar, ice & topping modifiers", "Unlimited orders", "Staff PINs included", "Daily sales reports", "1 outlet · 2 registers"],
     cta: "Start free",
     featured: false,
   },
   {
     name: "Counter +",
-    tagline: "For busy shops that live on inventory and rush hours.",
+    tagline: "Busy shops. Rush-hour ready.",
     monthly: 29,
     yearly: 24,
     features: [
       "Everything in Counter",
-      "Inventory tracking & low-stock alerts",
-      "Order queue with pickup numbers",
-      "Best-seller & topping analytics",
-      "Priority same-day support",
+      "Stock alerts",
+      "Pickup queue",
+      "Best-seller analytics",
+      "Same-day support",
     ],
     cta: "Start free",
     featured: true,
   },
   {
     name: "Chain",
-    tagline: "For 3+ outlets growing without re-platforming.",
+    tagline: "3+ outlets. One dashboard.",
     monthly: 15,
     yearly: 12,
     perOutlet: true,
     features: [
       "Everything in Counter +",
-      "Multi-outlet dashboard & menu sync",
-      "Per-outlet pricing and reports",
-      "Founder-led onboarding visits",
-      "Direct line — no ticket queue",
+      "Menus synced across outlets",
+      "Per-outlet reports",
+      "Founder-led onboarding",
     ],
     cta: "Talk to the founder",
     featured: false,
@@ -59,13 +52,17 @@ export default function Pricing() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow>Pricing</Eyebrow>
-          <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-[2.6rem] sm:leading-[1.1]">
-            Flat price. <span className="font-serif-accent text-primary">No per-order fees, ever.</span>
+          <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+            Flat price.
+            <br />
+            <span className="font-serif-accent font-normal text-primary">No per-order fees.</span>
           </h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            Every plan includes unlimited orders, staff accounts and offline mode. 30 days free — no card required.
-          </p>
-          <div className="mt-7 inline-flex items-center rounded-full border border-border bg-white p-1 shadow-sm" role="group" aria-label="Billing period">
+          <p className="mt-5 text-lg text-muted-foreground">30 days free. Then $19/month.</p>
+          <div
+            className="mt-7 inline-flex items-center rounded-lg border border-border bg-white p-1 shadow-sm"
+            role="group"
+            aria-label="Billing period"
+          >
             {(["Monthly", "Yearly"] as const).map((label) => {
               const isYear = label === "Yearly";
               const on = yearly === isYear;
@@ -75,12 +72,16 @@ export default function Pricing() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setYearly(isYear)}
-                  className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                  className={`rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
                     on ? "bg-foreground text-white" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {label}
-                  {isYear && <span className={`ml-1.5 font-mono text-[11px] ${on ? "text-emerald-300" : "text-primary"}`}>−20%</span>}
+                  {isYear && (
+                    <span className={`ml-1.5 font-mono text-[11px] ${on ? "text-emerald-300" : "text-primary"}`}>
+                      −20%
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -102,25 +103,30 @@ export default function Pricing() {
                   <h3 className={`text-lg font-bold tracking-tight ${p.featured ? "text-white" : "text-foreground"}`}>
                     {p.name}
                     {p.perOutlet && (
-                      <span className={`ml-2 font-mono text-[11px] font-medium ${p.featured ? "text-white/60" : "text-muted-foreground"}`}>
+                      <span
+                        className={`ml-2 font-mono text-[11px] font-medium ${p.featured ? "text-white/60" : "text-muted-foreground"}`}
+                      >
                         per outlet
                       </span>
                     )}
                   </h3>
-                  <p className={`mt-1.5 text-sm leading-relaxed ${p.featured ? "text-white/70" : "text-muted-foreground"}`}>
-                    {p.tagline}
-                  </p>
+                  <p className={`mt-1.5 text-sm ${p.featured ? "text-white/70" : "text-muted-foreground"}`}>{p.tagline}</p>
                   <p className="mt-5">
-                    <span className={`font-mono text-4xl font-bold tracking-tight ${p.featured ? "text-white" : "text-foreground"}`}>
+                    <span
+                      className={`font-mono text-5xl font-bold tracking-tight ${p.featured ? "text-white" : "text-foreground"}`}
+                    >
                       ${price}
                     </span>
                     <span className={`ml-1.5 text-sm ${p.featured ? "text-white/60" : "text-muted-foreground"}`}>
-                      /mo{yearly ? ", billed yearly" : ", billed monthly"}
+                      /mo{yearly ? ", yearly" : ""}
                     </span>
                   </p>
                   <ul className="mt-6 flex-1 space-y-2.5">
                     {p.features.map((f) => (
-                      <li key={f} className={`flex items-start gap-2.5 text-sm ${p.featured ? "text-white/85" : "text-foreground"}`}>
+                      <li
+                        key={f}
+                        className={`flex items-start gap-2.5 text-sm ${p.featured ? "text-white/85" : "text-foreground"}`}
+                      >
                         <Check
                           className={`mt-0.5 h-4 w-4 shrink-0 ${p.featured ? "text-emerald-300" : "text-primary"}`}
                           strokeWidth={3}
@@ -131,7 +137,7 @@ export default function Pricing() {
                   </ul>
                   <a
                     href="#start"
-                    className={`group mt-7 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${
+                    className={`group mt-7 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors ${
                       p.featured
                         ? "bg-white text-[#10201a] hover:bg-emerald-50"
                         : "bg-primary text-white hover:bg-[#0b6a52]"
@@ -148,8 +154,7 @@ export default function Pricing() {
 
         <Reveal delay={0.15}>
           <p className="mt-8 text-center text-sm text-muted-foreground">
-            Card processing at your provider’s standard rate — KhaYin takes{" "}
-            <span className="font-semibold text-foreground">0%</span> of your sales. Cancel anytime, export everything.
+            KhaYin takes <span className="font-semibold text-foreground">0%</span> of your sales.
           </p>
         </Reveal>
       </div>

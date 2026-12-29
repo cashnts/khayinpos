@@ -30,13 +30,12 @@ export function FinalCta() {
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white shadow-lg">
               <Leaf className="h-6 w-6" strokeWidth={2.2} />
             </span>
-            <h2 className="mt-6 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
-              Your next rush hour, <span className="font-serif-accent text-emerald-300">handled.</span>
+            <h2 className="mt-6 text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+              Your next rush hour,
+              <br />
+              <span className="font-serif-accent font-normal text-emerald-300">handled.</span>
             </h2>
-            <p className="mt-4 leading-relaxed text-white/70">
-              Join the teashops switching to KhaYin. Free for 30 days on your own tablet — menu imported, staff
-              trained in an afternoon, founder on call.
-            </p>
+            <p className="mt-4 text-lg text-white/70">Free for 30 days. On your own tablet.</p>
 
             {done ? (
               <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2.5 rounded-full bg-white/10 px-5 py-3.5 text-sm font-semibold text-emerald-200 ring-1 ring-emerald-300/30">
@@ -70,9 +69,6 @@ export function FinalCta() {
                     {error}
                   </p>
                 )}
-                <p className="mt-3.5 font-mono text-[11px] text-white/40">
-                  No credit card · No hardware lease · Cancel in two clicks
-                </p>
               </form>
             )}
           </div>

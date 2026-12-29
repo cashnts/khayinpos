@@ -1,13 +1,4 @@
-import {
-  Zap,
-  WifiOff,
-  Boxes,
-  BarChart3,
-  Store,
-  Users,
-  ArrowUpRight,
-  Check,
-} from "lucide-react";
+import { Zap, Boxes, BarChart3, Store, Users, ArrowUpRight, Check } from "lucide-react";
 import { Reveal, Eyebrow } from "./Reveal";
 
 function Card({
@@ -42,22 +33,20 @@ export default function FeatureBento() {
     <section id="features" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>Built for the counter</Eyebrow>
-          <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-[2.6rem] sm:leading-[1.1]">
-            Everything a teashop needs. <span className="font-serif-accent text-primary">Nothing it doesn’t.</span>
+          <Eyebrow>Features</Eyebrow>
+          <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+            Built for the counter.
+            <br />
+            <span className="font-serif-accent font-normal text-primary">Nothing else.</span>
           </h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            Generic POS software makes you bend your menu to fit its screens. KhaYin starts from how a drink is
-            actually ordered — then stays out of the way.
-          </p>
         </Reveal>
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           <Reveal className="md:col-span-2">
             <Card
               icon={Zap}
-              title="Two-tap ordering with real modifiers"
-              body="Sugar 0–100%, ice levels, extra pearls, half-and-half — the exact options your customers ask for, one tap deep instead of five screens down."
+              title="Two-tap ordering"
+              body="Sugar, ice, extra pearls — one tap deep."
               className="h-full"
             >
               <div className="mt-5 flex flex-wrap gap-2">
@@ -78,23 +67,9 @@ export default function FeatureBento() {
 
           <Reveal delay={0.08}>
             <Card
-              icon={WifiOff}
-              title="Offline mode that just works"
-              body="Internet drops mid-rush? KhaYin keeps ringing and syncs every order when you're back. No frozen screen, no lost sales."
-              className="h-full"
-            >
-              <p className="mt-auto pt-5 font-mono text-[11px] text-muted-foreground">
-                <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-amber-500 align-middle" />
-                Last outage survived: 47 minutes, 0 orders lost
-              </p>
-            </Card>
-          </Reveal>
-
-          <Reveal>
-            <Card
               icon={Boxes}
-              title="Inventory for what actually runs out"
-              body="Pearls, milk, tea leaves, cups — KhaYin counts down stock as you sell and warns you before the Saturday rush empties the boba pot."
+              title="Stock alerts"
+              body="Pearls, milk, leaves — warned before you run out."
               className="h-full"
             >
               <div className="mt-4 space-y-2">
@@ -122,11 +97,11 @@ export default function FeatureBento() {
             </Card>
           </Reveal>
 
-          <Reveal delay={0.08}>
+          <Reveal>
             <Card
               icon={BarChart3}
-              title="Reports you’ll actually open"
-              body="Best sellers by hour, topping attach rates, average ticket — plain-English numbers, not a spreadsheet export you’ll never read."
+              title="Reports in plain English"
+              body="Best sellers by hour. No spreadsheet homework."
               className="h-full"
             >
               <div className="mt-4 flex items-end gap-1.5" aria-hidden>
@@ -138,49 +113,44 @@ export default function FeatureBento() {
                   />
                 ))}
               </div>
-              <p className="mt-2 font-mono text-[11px] text-muted-foreground">Sales by hour — Saturday peak 2–4pm</p>
+              <p className="mt-2 font-mono text-[11px] text-muted-foreground">Saturday peak · 2–4pm</p>
             </Card>
           </Reveal>
 
-          <Reveal delay={0.16}>
+          <Reveal delay={0.08}>
             <Card
               icon={Store}
               title="Every outlet, one dashboard"
-              body="Open a second shop without re-learning anything. Menus, prices and reports stay in sync across counters — from your phone, anywhere."
+              body="Menus and reports synced across counters."
               className="h-full"
             >
               <a
                 href="#pricing"
                 className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-primary hover:underline"
               >
-                See multi-outlet pricing <ArrowUpRight className="h-4 w-4" />
+                Multi-outlet pricing <ArrowUpRight className="h-4 w-4" />
               </a>
             </Card>
           </Reveal>
-        </div>
 
-        <Reveal delay={0.1}>
-          <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-[#10201a] p-6 text-white sm:flex-row sm:items-center">
-            <div className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10">
+          <Reveal delay={0.16}>
+            <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-[#10201a] p-6 text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
                 <Users className="h-5 w-5" />
               </span>
-              <div>
-                <h3 className="font-bold">Staff accounts included, free</h3>
-                <p className="mt-1 max-w-xl text-sm leading-relaxed text-white/70">
-                  PIN logins per cashier, shift reports, and void permissions — on every plan. Most POS vendors charge
-                  per seat. We think that’s backwards.
-                </p>
+              <div className="mt-4">
+                <h3 className="text-[17px] font-bold tracking-tight">Staff PINs, included</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/70">No per-seat fees. Ever.</p>
               </div>
+              <a
+                href="#start"
+                className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#10201a] transition-colors hover:bg-emerald-50"
+              >
+                Try it free <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
-            <a
-              href="#start"
-              className="shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#10201a] transition-colors hover:bg-emerald-50"
-            >
-              Try it free
-            </a>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

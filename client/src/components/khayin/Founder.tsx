@@ -8,49 +8,28 @@ export default function Founder() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr]">
           <Reveal>
-            <Eyebrow>Founded 2026 · One person, on purpose</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-[2.6rem] sm:leading-[1.1]">
-              Built by a solo founder who got tired of{" "}
-              <span className="font-serif-accent text-primary">watching teashops overpay.</span>
+            <Eyebrow>Founded 2026</Eyebrow>
+            <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+              One founder.
+              <br />
+              <span className="font-serif-accent font-normal text-primary">One promise.</span>
             </h2>
-            <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
+            <div className="mt-6 max-w-md space-y-4 text-lg leading-snug text-muted-foreground">
               <p>
-                In early 2026, I spent three months sitting at teashop counters — not selling anything, just watching
-                the lunch rush. Every shop had the same story: a POS quote that cost more than a part-time wage, a
-                terminal they were renting from a stranger, and a menu forced into screens that didn’t understand
-                sugar levels.
+                In 2026 I shadowed 40 teashops. Every one was overpaying for POS — or had none at all.
               </p>
-              <p>
-                So I built the POS I kept hearing about: fast modifiers, offline mode, your own tablet — and priced
-                it like a tool for a small business, because it is one. No investors to please, no sales quota to
-                hit. Just one person keeping the price low and answering support personally.
-              </p>
-              <p className="font-medium text-foreground">
-                If KhaYin ever gets expensive, it stops being KhaYin. That’s the whole pitch.
-              </p>
+              <p>So I built KhaYin: fast modifiers, your own tablet, $19/month.</p>
+              <p className="font-semibold text-foreground">If KhaYin ever gets expensive, it stops being KhaYin.</p>
             </div>
             <div className="mt-7 flex items-center gap-3.5">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-base font-bold text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-base font-bold text-white">
                 KY
               </span>
               <div>
-                <p className="font-bold text-foreground">The founder</p>
-                <p className="text-sm text-muted-foreground">Founder, KhaYin · 2026 — still answers every support ticket</p>
+                <p className="font-bold text-foreground">The founder, KhaYin</p>
+                <p className="text-sm text-muted-foreground">I still answer every support message.</p>
               </div>
             </div>
-            <dl className="mt-8 grid grid-cols-3 gap-3">
-              {[
-                { k: "40+", v: "teashops shadowed before writing code" },
-                { k: "$19", v: "starting price, locked in writing" },
-                { k: "1", v: "person. No sales team, no upsell scripts" },
-              ].map((s) => (
-                <div key={s.v} className="rounded-xl border border-border bg-background p-3.5 text-center">
-                  <dt className="sr-only">{s.v}</dt>
-                  <dd className="font-mono text-xl font-bold text-foreground">{s.k}</dd>
-                  <dd className="mt-1 text-[11px] leading-snug text-muted-foreground">{s.v}</dd>
-                </div>
-              ))}
-            </dl>
           </Reveal>
 
           <div className="space-y-4">
@@ -58,9 +37,9 @@ export default function Founder() {
               <Reveal key={t.name} delay={i * 0.08}>
                 <figure className="rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                   <Quote className="h-5 w-5 text-primary/50" aria-hidden />
-                  <blockquote className="mt-3 leading-relaxed text-foreground">“{t.quote}”</blockquote>
+                  <blockquote className="mt-3 text-[17px] leading-snug text-foreground">“{t.quote}”</blockquote>
                   <figcaption className="mt-4 flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold text-primary">
                       {t.initials}
                     </span>
                     <span>
@@ -71,11 +50,6 @@ export default function Founder() {
                 </figure>
               </Reveal>
             ))}
-            <Reveal delay={0.25}>
-              <p className="px-1 pt-1 font-mono text-[11px] text-muted-foreground">
-                Early-adopter stories — names used with permission, shops get a free year for telling them honestly.
-              </p>
-            </Reveal>
           </div>
         </div>
       </div>

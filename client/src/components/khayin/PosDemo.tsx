@@ -10,9 +10,6 @@ import {
   CupSoda,
   Sparkles,
   ReceiptText,
-  CreditCard,
-  Banknote,
-  Smartphone,
   RotateCcw,
 } from "lucide-react";
 import {
@@ -57,7 +54,6 @@ export default function PosDemo() {
   ]);
   const [offline, setOffline] = useState(false);
   const [paid, setPaid] = useState(false);
-  const [payMethod, setPayMethod] = useState<"card" | "cash" | "tap">("card");
   const [orderNo, setOrderNo] = useState(1047);
 
   const subtotal = useMemo(() => cart.reduce((s, l) => s + l.unitPrice * l.qty, 0), [cart]);
@@ -136,20 +132,34 @@ export default function PosDemo() {
           <span className="h-3 w-3 rounded-full bg-[#28c840]" />
         </span>
         <span className="font-mono text-xs text-muted-foreground">pos.khayin.app — Sugarlane Tea, Counter 1</span>
-        <button
-          type="button"
-          onClick={() => setOffline((v) => !v)}
-          aria-pressed={offline}
-          className={`ml-auto inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
-            offline
-              ? "border-amber-300 bg-amber-50 text-amber-800"
-              : "border-emerald-200 bg-emerald-50 text-emerald-800"
-          }`}
-          title="Toggle offline mode to preview it"
+        <div
+          className="ml-auto inline-flex items-center rounded-md border border-border bg-white p-0.5"
+          role="radiogroup"
+          aria-label="Connection preview"
         >
-          {offline ? <WifiOff className="h-3.5 w-3.5" /> : <Wifi className="h-3.5 w-3.5" />}
-          {offline ? "Offline — still selling" : "Online"}
-        </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={!offline}
+            onClick={() => setOffline(false)}
+            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+              !offline ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Wifi className="h-3.5 w-3.5" /> Online
+          </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={offline}
+            onClick={() => setOffline(true)}
+            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+              offline ? "bg-amber-500 text-white" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <WifiOff className="h-3.5 w-3.5" /> Offline
+          </button>
+        </div>
       </div>
 
       <div className="grid md:grid-cols-[1fr_300px]">
@@ -206,8 +216,7 @@ export default function PosDemo() {
           </div>
 
           <p className="mt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
-            Try it: build an order, toggle <span className="font-semibold text-amber-700">Offline</span> above, then
-            charge it. This is a live demo — nothing is charged.
+            Live demo. Nothing is charged.
           </p>
         </div>
 
@@ -309,40 +318,14 @@ export default function PosDemo() {
                 </button>
               </div>
             ) : (
-              <>
-                <div className="mt-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Payment method">
-                  {(
-                    [
-                      { id: "card", label: "Card", icon: CreditCard },
-                      { id: "cash", label: "Cash", icon: Banknote },
-                      { id: "tap", label: "Tap", icon: Smartphone },
-                    ] as const
-                  ).map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={payMethod === m.id}
-                      onClick={() => setPayMethod(m.id)}
-                      className={`flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-xs font-semibold transition-colors ${
-                        payMethod === m.id
-                          ? "border-primary bg-primary/10 text-primary"
-                          : "border-border bg-white text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      <m.icon className="h-3.5 w-3.5" /> {m.label}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={charge}
-                  disabled={cart.length === 0}
-                  className="mt-2 w-full rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0b6a52] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  Charge {money(total)}
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={charge}
+                disabled={cart.length === 0}
+                className="mt-3 w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0b6a52] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Charge {money(total)}
+              </button>
             )}
           </div>
         </div>

@@ -71,22 +71,19 @@ export const money = (n: number) =>
 
 export const TESTIMONIALS = [
   {
-    quote:
-      "We ran the numbers on the POS the franchisor pushed on us: $118 a month before fees. KhaYin is $19. Same counter, same printer — I just stopped renting my own till.",
+    quote: "Old POS: $118/month. KhaYin: $19. Same counter. I stopped renting my own till.",
     name: "Mei-Lin Chen",
     role: "Owner, Sugarlane Tea — 2 outlets",
     initials: "MC",
   },
   {
-    quote:
-      "Sugar, ice, extra pearls — my staff tap it in two seconds during the lunch rush. The old system took five screens. KhaYin feels like it was designed at a counter, because it was.",
+    quote: "Sugar, ice, pearls in two seconds. The old system took five screens.",
     name: "Daniel Okafor",
     role: "Manager, Pearl District",
     initials: "DO",
   },
   {
-    quote:
-      "Internet dropped on a Saturday. KhaYin kept selling and synced everything after. Then the founder himself drove over to check on us. Try getting that from a 400-seat POS company.",
+    quote: "The founder drove over to set us up himself. Try getting that elsewhere.",
     name: "Sofia Ramirez",
     role: "Owner, Momo Tea Bar",
     initials: "SR",
@@ -96,26 +93,22 @@ export const TESTIMONIALS = [
 export const FAQS = [
   {
     q: "What hardware do I need?",
-    a: "KhaYin runs in the browser on the tablet or laptop you already own. If you want a dedicated counter screen, any standard Android or iPad tablet works — there is no proprietary terminal to lease, and your existing receipt printer almost certainly just works.",
+    a: "The tablet or laptop you already own. KhaYin runs in the browser — nothing to lease.",
   },
   {
-    q: "What happens when the internet goes down?",
-    a: "Nothing breaks. KhaYin keeps taking orders offline, stores them locally, and syncs automatically when you're back online. Rush-hour wifi is exactly when you need your POS most, so offline mode is built in from day one — not sold as an add-on.",
-  },
-  {
-    q: "Are there really no per-order fees?",
-    a: "Correct. One flat price per outlet covers unlimited orders, staff accounts, and updates. Card processing is handled by your payment provider at standard rates — KhaYin never takes a cut of your drinks.",
+    q: "Any per-order fees?",
+    a: "None. One flat price per outlet. KhaYin takes 0% of your sales.",
   },
   {
     q: "Can I keep my current menu and prices?",
-    a: "Yes. Import your menu in minutes — drinks, sizes, sugar and ice levels, toppings, and combo pricing all carry over. Most teashops are ringing their first real order within an hour of signing up.",
+    a: "Yes. Import it in minutes. Most shops ring their first order the same afternoon.",
   },
   {
     q: "I'm a single shop. Is KhaYin too big for me?",
-    a: "It's built for you first. The $19 Counter plan is designed for one-outlet teashops and cafés. Multi-outlet tools exist when you grow, but you'll never pay for features a single counter can't use.",
+    a: "No — it's built for you first. Counter is $19/month for one outlet.",
   },
   {
     q: "Who do I talk to when something breaks?",
-    a: "KhaYin was founded in 2026 by a solo founder who still answers support personally. Real humans, same-day replies, and — for early shops — the founder will literally visit your counter to set you up.",
+    a: "Me. KhaYin is one person — I answer support myself.",
   },
 ];

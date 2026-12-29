@@ -1,82 +1,68 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Check, PlayCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import PosDemo from "./PosDemo";
-import { SHOPS } from "./data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 sm:pt-36">
+    <section id="top" className="relative overflow-hidden pt-32 sm:pt-40">
       <div className="hero-grid-bg absolute inset-0" aria-hidden />
       <div
-        className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(14,122,95,0.10),transparent)]"
+        className="absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(14,122,95,0.10),transparent)]"
         aria-hidden
       />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-4xl text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease }}
-            className="text-[2.6rem] font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl"
+            transition={{ duration: 0.65, ease }}
+            className="text-[3.4rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-foreground sm:text-7xl lg:text-[5.5rem]"
           >
-            The cloud POS for teashops, at a price that{" "}
-            <span className="font-serif-accent text-primary">actually fits.</span>
+            POS for teashops.
+            <br />
+            <span className="font-serif-accent font-normal text-primary">Priced for teashops.</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease }}
-            className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+            transition={{ duration: 0.6, delay: 0.12, ease }}
+            className="mx-auto mt-7 max-w-xl text-lg leading-snug text-muted-foreground sm:text-xl"
           >
-            Sugar levels, ice, extra pearls — KhaYin speaks teashop fluently, keeps selling when the wifi dies, and
-            starts at <span className="font-semibold text-foreground">$19/month</span>. No hardware to lease. No
-            per-order fees. No surprises.
+            Sugar, ice, toppings — built in.
+            <br />
+            From $19/month, per outlet.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.24, ease }}
-            className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
+            transition={{ duration: 0.6, delay: 0.22, ease }}
+            className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
             <a
               href="#start"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[15px] font-semibold text-white shadow-md shadow-primary/20 transition-all hover:bg-[#0b6a52] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-base font-bold text-white shadow-md shadow-primary/20 transition-all hover:bg-[#0b6a52] sm:w-auto"
             >
               Start free for 30 days
-              <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
-              href="#how"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-white px-6 py-3.5 text-[15px] font-semibold text-foreground shadow-sm transition-colors hover:bg-accent sm:w-auto"
+              href="#pricing"
+              className="inline-flex w-full items-center justify-center rounded-lg border border-border bg-white px-7 py-3.5 text-base font-bold text-foreground shadow-sm transition-colors hover:bg-accent sm:w-auto"
             >
-              <PlayCircle className="h-4.5 w-4.5 text-primary" />
-              See how it works
+              See pricing
             </a>
           </motion.div>
-
-          <motion.ul
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.34 }}
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[13px] text-muted-foreground"
-          >
-            {["No credit card required", "Works offline", "Cancel anytime"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-primary" strokeWidth={3} /> {t}
-              </li>
-            ))}
-          </motion.ul>
         </div>
 
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3, ease }}
-          className="relative mx-auto mt-12 max-w-5xl sm:mt-16"
+          transition={{ duration: 0.7, delay: 0.28, ease }}
+          className="relative mx-auto mt-14 max-w-5xl sm:mt-20"
         >
           <PosDemo />
           <div
@@ -85,19 +71,7 @@ export default function Hero() {
           />
         </motion.div>
 
-        <div className="pb-14 pt-12 sm:pb-20">
-          <p className="eyebrow text-center text-muted-foreground">Powering counters at independent teashops like</p>
-          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            {SHOPS.map((s) => (
-              <li
-                key={s}
-                className="text-[15px] font-semibold tracking-tight text-foreground/40 transition-colors hover:text-foreground/70"
-              >
-                {s}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <div className="pb-16 pt-10 sm:pb-24" />
       </div>
     </section>
   );

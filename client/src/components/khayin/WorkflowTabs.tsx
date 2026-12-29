@@ -7,10 +7,10 @@ const TABS = [
   {
     id: "setup",
     icon: ClipboardList,
-    label: "1 · Set up your menu",
-    title: "Your menu, live in minutes",
-    body: "Add drinks, sizes, sugar and ice levels, and toppings once. KhaYin lays them out the way your counter already works — big touch targets, modifiers one tap away.",
-    points: ["Import from your current POS or a spreadsheet", "Toppings with their own prices, built in", "Works on the tablet you already own"],
+    label: "1 · Set up",
+    title: "Your menu, live in minutes.",
+    body: "Drinks, sizes, sugar, ice, toppings. Done once.",
+    points: ["Import from your old POS", "Works on your own tablet"],
     visual: (
       <div className="space-y-2.5">
         {[
@@ -27,7 +27,7 @@ const TABS = [
           </div>
         ))}
         <p className="flex items-center gap-1.5 pt-1 font-mono text-[11px] text-primary">
-          <Check className="h-3.5 w-3.5" strokeWidth={3} /> Menu published to Counter 1
+          <Check className="h-3.5 w-3.5" strokeWidth={3} /> Live on Counter 1
         </p>
       </div>
     ),
@@ -35,25 +35,25 @@ const TABS = [
   {
     id: "sell",
     icon: Rocket,
-    label: "2 · Sell from day one",
-    title: "Ringing orders before lunch",
-    body: "Cashiers learn KhaYin in one shift because it mirrors the real conversation: drink, sugar, ice, toppings, done. Queue numbers print automatically so pickups stay calm.",
-    points: ["Order queue with pickup numbers", "Card, cash and tap-to-pay supported", "Offline mode keeps you selling through outages"],
+    label: "2 · Sell",
+    title: "Ringing orders before lunch.",
+    body: "Drink, sugar, ice, toppings. Six seconds.",
+    points: ["Pickup queue with numbers", "Staff learn it in one shift"],
     visual: (
       <div className="space-y-2.5">
         {[
-          { no: "#1048", item: "Brown Sugar Boba · 50% sugar · less ice", status: "Ready", tone: "bg-emerald-100 text-emerald-800" },
-          { no: "#1049", item: "Taro Milk Tea · 30% sugar · no ice · +pudding", status: "Making", tone: "bg-amber-100 text-amber-800" },
-          { no: "#1050", item: "Mango Green Tea · 70% sugar · regular ice", status: "Queued", tone: "bg-stone-200 text-stone-700" },
+          { no: "#1048", item: "Brown Sugar Boba · 50% · less ice", status: "Ready", tone: "bg-emerald-100 text-emerald-800" },
+          { no: "#1049", item: "Taro Milk Tea · 30% · no ice · +pudding", status: "Making", tone: "bg-amber-100 text-amber-800" },
+          { no: "#1050", item: "Mango Green Tea · 70% · regular ice", status: "Queued", tone: "bg-stone-200 text-stone-700" },
         ].map((r) => (
           <div key={r.no} className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3">
             <span className="font-mono text-sm font-bold text-foreground">{r.no}</span>
             <span className="flex-1 truncate text-[13px] text-muted-foreground">{r.item}</span>
-            <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${r.tone}`}>{r.status}</span>
+            <span className={`rounded px-2 py-1 font-mono text-[11px] font-bold ${r.tone}`}>{r.status}</span>
           </div>
         ))}
         <p className="flex items-center gap-1.5 pt-1 font-mono text-[11px] text-primary">
-          <Check className="h-3.5 w-3.5" strokeWidth={3} /> Avg. order time: 6 seconds
+          <Check className="h-3.5 w-3.5" strokeWidth={3} /> Avg. order: 6 seconds
         </p>
       </div>
     ),
@@ -61,21 +61,21 @@ const TABS = [
   {
     id: "grow",
     icon: TrendingUp,
-    label: "3 · Grow with the numbers",
-    title: "Know your shop, grow your shop",
-    body: "See which drinks carry your margins, when the rush really hits, and which toppings actually sell — then open outlet two with the same playbook, already in the system.",
-    points: ["Hourly sales and best-seller reports", "Low-stock alerts for pearls, milk and leaves", "Multi-outlet dashboard from day one"],
+    label: "3 · Grow",
+    title: "Know your shop.",
+    body: "Best sellers, rush hours, low stock — at a glance.",
+    points: ["Hourly sales reports", "Multi-outlet dashboard"],
     visual: (
       <div className="grid grid-cols-3 gap-2.5">
         {[
-          { label: "Today's sales", value: "$1,284", delta: "+12%" },
+          { label: "Today", value: "$1,284", delta: "+12%" },
           { label: "Avg. ticket", value: "$8.40", delta: "+4%" },
           { label: "Orders", value: "153", delta: "+9%" },
         ].map((s) => (
           <div key={s.label} className="rounded-xl border border-border bg-white px-3.5 py-3">
             <p className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{s.label}</p>
             <p className="mt-1 text-lg font-bold tracking-tight text-foreground">{s.value}</p>
-            <p className="font-mono text-[11px] font-semibold text-primary">{s.delta} vs last week</p>
+            <p className="font-mono text-[11px] font-semibold text-primary">{s.delta}</p>
           </div>
         ))}
         <div className="col-span-3 flex items-end gap-1.5 rounded-xl border border-border bg-white px-4 pb-3 pt-4" aria-hidden>
@@ -97,8 +97,10 @@ export default function WorkflowTabs() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow>How it works</Eyebrow>
-          <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-[2.6rem] sm:leading-[1.1]">
-            From sign-up to first order, <span className="font-serif-accent text-primary">in an afternoon.</span>
+          <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+            Live by afternoon.
+            <br />
+            <span className="font-serif-accent font-normal text-primary">Selling by lunch.</span>
           </h2>
         </Reveal>
 
@@ -111,7 +113,7 @@ export default function WorkflowTabs() {
                 role="tab"
                 aria-selected={active === t.id}
                 onClick={() => setActive(t.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-4.5 py-2.5 text-sm font-semibold transition-all ${
+                className={`inline-flex items-center gap-2 rounded-lg px-4.5 py-2.5 text-sm font-semibold transition-all ${
                   active === t.id
                     ? "bg-foreground text-white shadow-sm"
                     : "border border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground"
@@ -134,12 +136,12 @@ export default function WorkflowTabs() {
               role="tabpanel"
             >
               <div>
-                <h3 className="text-2xl font-bold tracking-tight text-foreground">{tab.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{tab.body}</p>
+                <h3 className="text-3xl font-extrabold tracking-tight text-foreground">{tab.title}</h3>
+                <p className="mt-3 text-lg leading-snug text-muted-foreground">{tab.body}</p>
                 <ul className="mt-5 space-y-2.5">
                   {tab.points.map((p) => (
                     <li key={p} className="flex items-start gap-2.5 text-sm text-foreground">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary/10 text-primary">
                         <Check className="h-3 w-3" strokeWidth={3.5} />
                       </span>
                       {p}
