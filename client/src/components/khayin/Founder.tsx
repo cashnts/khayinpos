@@ -9,7 +9,7 @@ export default function Founder() {
     <section id="founder" className="scroll-mt-24 border-y border-border bg-card py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1fr]">
-          <Reveal>
+          <Reveal variant="header">
             <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
               {t.founderTitle1}
               <br />

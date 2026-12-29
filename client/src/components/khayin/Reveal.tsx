@@ -26,6 +26,15 @@ import type { ReactNode } from "react";
  * - `amount` — fraction of the element that must be in the band
  *   before it triggers (default 0.2, so it fires early on entry).
  * - `y` — rise distance in px (default 6; use 0 for a pure fade)
+ * - `variant="header"` — section titles get a slightly longer,
+ *   softer slide-up (14px) so the heading settles in ahead of the
+ *   content below it. Content blocks keep the shorter, quieter fade.
+ *
+ * Timing: opacity and movement share one transition, but opacity
+ * finishes a touch earlier than the rise (0.55s vs 0.7s for
+ * headers, 0.45s vs 0.55s for content) on a gentle ease-out curve
+ * ([0.22, 1, 0.36, 1]) — fast enough at the start to feel responsive,
+ * then a long soft landing instead of a hard stop.
  */
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -34,22 +43,31 @@ export function Reveal({
   delay = 0,
   y = 6,
   amount = 0.2,
+  variant = "content",
   className,
 }: {
   children: ReactNode;
   delay?: number;
   y?: number;
   amount?: number;
+  variant?: "content" | "header";
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const isHeader = variant === "header";
+  const rise = isHeader ? 14 : y;
   return (
     <motion.div
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: rise }}
       whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount, margin: "-10% 0px -10% 0px" }}
-      transition={{ duration: 0.45, delay, ease: EASE_OUT }}
+      transition={{
+        delay,
+        ease: EASE_OUT,
+        opacity: { duration: isHeader ? 0.55 : 0.45 },
+        y: { duration: isHeader ? 0.7 : 0.55 },
+      }}
     >
       {children}
     </motion.div>
@@ -114,7 +132,15 @@ export function StaggerItem({
           ? { hidden: { opacity: 0 }, show: { opacity: 1 } }
           : {
               hidden: { opacity: 0, y: 6 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } },
+              show: {
+                opacity: 1,
+                y: 0,
+                transition: {
+                  ease: EASE_OUT,
+                  opacity: { duration: 0.45 },
+                  y: { duration: 0.55 },
+                },
+              },
             }
       }
     >

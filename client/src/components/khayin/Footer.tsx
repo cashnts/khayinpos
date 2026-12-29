@@ -22,7 +22,7 @@ export function FinalCta() {
 
   return (
     <section id="start" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20">
-      <Reveal className="mx-auto max-w-2xl text-center">
+      <Reveal variant="header" className="mx-auto max-w-2xl text-center">
         <h2 className={`text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl ${lang === "my" ? "text-balance !leading-[1.55]" : ""}`}>
           {t.ctaTitle1}{" "}
           <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.ctaTitle2}</span>
