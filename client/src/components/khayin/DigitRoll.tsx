@@ -26,8 +26,8 @@ export default function DigitRoll({
   const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, {
-    amount: 0.6,
-    margin: "-15% 0px -15% 0px",
+    amount: 0.8,
+    margin: "-18% 0px -18% 0px",
   });
   const chars = useMemo(() => value.split(""), [value]);
 

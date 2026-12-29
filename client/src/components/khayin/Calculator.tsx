@@ -95,7 +95,7 @@ export default function Calculator() {
                       className="h-full rounded bg-red-400 transition-all duration-500"
                       initial={{ width: "0%" }}
                       whileInView={{ width: `${legacyPct}%` }}
-                      viewport={{ once: false, amount: 0.6, margin: "-15% 0px -15% 0px" }}
+                      viewport={{ once: false, amount: 0.6, margin: "-18% 0px -18% 0px" }}
                       transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
@@ -112,7 +112,7 @@ export default function Calculator() {
                       className="h-full rounded bg-primary transition-all duration-500"
                       initial={{ width: "0%" }}
                       whileInView={{ width: `${khayinPct}%` }}
-                      viewport={{ once: false, amount: 0.6, margin: "-15% 0px -15% 0px" }}
+                      viewport={{ once: false, amount: 0.6, margin: "-18% 0px -18% 0px" }}
                       transition={{ duration: 1.1, delay: 0.27, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>

@@ -88,7 +88,7 @@ export default function FeatureBento() {
                         className={`h-full rounded-full ${s.warn ? "bg-amber-500" : "bg-primary"}`}
                         initial={{ width: "0%" }}
                         whileInView={{ width: `${s.pct}%` }}
-                        viewport={{ once: false, amount: 0.6, margin: "-15% 0px -15% 0px" }}
+                        viewport={{ once: false, amount: 0.6, margin: "-18% 0px -18% 0px" }}
                         transition={{ duration: 1.1, delay: 0.15 + idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
                       />
                     </div>
@@ -113,7 +113,7 @@ export default function FeatureBento() {
                     style={{ height: `${h}%` }}
                     initial={{ scaleY: 0 }}
                     whileInView={{ scaleY: 1 }}
-                    viewport={{ once: false, amount: 0.5, margin: "-15% 0px -15% 0px" }}
+                    viewport={{ once: false, amount: 0.5, margin: "-18% 0px -18% 0px" }}
                     transition={{ duration: 0.9, delay: 0.15 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ))}

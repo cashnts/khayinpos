@@ -12,6 +12,11 @@ import {
 import { ArrowRight, Check, CheckCircle2, CupSoda, Inbox } from "lucide-react";
 import PosDemo from "./PosDemo";
 import { useLang } from "./i18n";
+import {
+  createChipCoordinator,
+  STAGE_COUNT,
+  type ChipCoordinator,
+} from "./chipCoordinator";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -20,6 +25,9 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /* Each chip cycles: Received → Acknowledged → Preparing → Ready.      */
 /* Amounts/order numbers only — no drink names, so no shop's menu      */
 /* is implied. Everything pauses when the hero leaves the viewport.    */
+/* Stage state is owned by Hero and advanced through a shared          */
+/* coordinator (chipCoordinator.ts) that hard-caps how many chips may  */
+/* share a stage — so chips never all flip to "Received" together.     */
 /* ------------------------------------------------------------------ */
 
 const STAGES = [
@@ -36,15 +44,16 @@ type ChipSpec = {
   depth: number; // parallax strength (px at full mouse travel)
   floatDur: number;
   offset: number; // starting stage so chips don't sync up
+  period: number; // this chip's own stage-change cadence (ms) — all different
 };
 
 const CHIPS: ChipSpec[] = [
-  { no: "#1048", amountUsd: 5.7, className: "left-[1%] top-[14%]", depth: 18, floatDur: 4.4, offset: 0 },
-  { no: "#1049", amountUsd: 4.3, className: "right-[1%] top-[10%]", depth: -20, floatDur: 5.2, offset: 2 },
-  { no: "#1050", amountUsd: 6.1, className: "left-[2%] top-[41%]", depth: -16, floatDur: 4.8, offset: 1 },
-  { no: "#1051", amountUsd: 3.8, className: "right-[2%] top-[37%]", depth: 20, floatDur: 4, offset: 3 },
-  { no: "#1052", amountUsd: 4.9, className: "hidden xl:block left-[5%] top-[26%]", depth: 22, floatDur: 4.2, offset: 1 },
-  { no: "#1053", amountUsd: 6.4, className: "hidden xl:block right-[5%] top-[24%]", depth: -22, floatDur: 4.8, offset: 3 },
+  { no: "#1048", amountUsd: 5.7, className: "left-[1%] top-[14%]", depth: 18, floatDur: 4.4, offset: 0, period: 1730 },
+  { no: "#1049", amountUsd: 4.3, className: "right-[1%] top-[10%]", depth: -20, floatDur: 5.2, offset: 2, period: 2290 },
+  { no: "#1050", amountUsd: 6.1, className: "left-[2%] top-[41%]", depth: -16, floatDur: 4.8, offset: 1, period: 2710 },
+  { no: "#1051", amountUsd: 3.8, className: "right-[2%] top-[37%]", depth: 20, floatDur: 4, offset: 3, period: 1940 },
+  { no: "#1052", amountUsd: 4.9, className: "hidden xl:block left-[5%] top-[26%]", depth: 22, floatDur: 4.2, offset: 1, period: 3080 },
+  { no: "#1053", amountUsd: 6.4, className: "hidden xl:block right-[5%] top-[24%]", depth: -22, floatDur: 4.8, offset: 3, period: 2520 },
 ];
 
 /* Each chip gets a fresh random order number + amount whenever it
@@ -58,35 +67,21 @@ function randomOrder() {
 
 function OrderChip({
   spec,
+  stage,
+  order,
   active,
   parallaxX,
   parallaxY,
 }: {
   spec: ChipSpec;
+  stage: number;
+  order: { no: string; amountUsd: number };
   active: boolean;
   parallaxX: MotionValue<number>;
   parallaxY: MotionValue<number>;
 }) {
   const { t, lang, money } = useLang();
   const reduce = useReducedMotion();
-  const [stage, setStage] = useState(spec.offset % STAGES.length);
-  const [order, setOrder] = useState(() => ({ no: spec.no, amountUsd: spec.amountUsd }));
-
-  // Cycle Received → Acknowledged → Preparing → Ready, but only
-  // while the hero is actually on screen.
-  useEffect(() => {
-    if (!active || reduce) return;
-    const period = 1700 + spec.offset * 180;
-    const id = setInterval(() => {
-      setStage((s) => {
-        const next = (s + 1) % STAGES.length;
-        // Wrapping back to "Received" means a new order just arrived.
-        if (next === 0) setOrder(randomOrder());
-        return next;
-      });
-    }, period);
-    return () => clearInterval(id);
-  }, [active, reduce, spec.offset]);
 
   const x = useTransform(parallaxX, (v) => v * spec.depth);
   const y = useTransform(parallaxY, (v) => v * spec.depth * 0.6);
@@ -141,6 +136,58 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const heroInView = useInView(sectionRef, { amount: 0.15 });
 
+  // Chip stages live here, advanced by one shared coordinator that
+  // caps how many chips can share a stage (max 1 "Received"). Timers
+  // run only while the hero is on screen; a blocked chip retries
+  // shortly after. Coordinator state persists across scroll-away.
+  const coordinatorRef = useRef<ChipCoordinator | null>(null);
+  if (!coordinatorRef.current) {
+    coordinatorRef.current = createChipCoordinator(
+      CHIPS.map((c) => c.offset),
+      CHIPS.map((c) => c.period / 2200),
+    );
+  }
+  const [stages, setStages] = useState<number[]>(() =>
+    CHIPS.map((c) => ((c.offset % STAGE_COUNT) + STAGE_COUNT) % STAGE_COUNT),
+  );
+  const [orders, setOrders] = useState(() =>
+    CHIPS.map((c) => ({ no: c.no, amountUsd: c.amountUsd })),
+  );
+
+  useEffect(() => {
+    if (!heroInView || reduce) return;
+    const coord = coordinatorRef.current;
+    if (!coord) return;
+    let cancelled = false;
+    const timers = new Map<number, ReturnType<typeof setTimeout>>();
+    const schedule = (id: number, delay: number) => {
+      timers.set(
+        id,
+        setTimeout(() => {
+          if (cancelled) return;
+          if (coord.tryAdvance(id)) {
+            const next = coord.stageOf(id);
+            setStages(CHIPS.map((_, i) => coord.stageOf(i)));
+            // Wrapping back to "Received" means a new order arrived.
+            if (next === 0) {
+              setOrders((prev) => prev.map((o, i) => (i === id ? randomOrder() : o)));
+            }
+            schedule(id, coord.nextDelay(id));
+          } else {
+            // Destination stage is full — retry in a moment.
+            schedule(id, 300 + Math.random() * 400);
+          }
+        }, delay),
+      );
+    };
+    // Stagger the first step per chip so mount order can't sync them.
+    CHIPS.forEach((c, id) => schedule(id, 500 + c.offset * 430 + Math.random() * 500));
+    return () => {
+      cancelled = true;
+      timers.forEach((timer) => clearTimeout(timer));
+    };
+  }, [heroInView, reduce]);
+
   // Mouse parallax (normalised -1..1) + a soft spotlight that follows
   // the cursor in pixels, Manus-login style. Springs keep both calm.
   const nx = useMotionValue(0);
@@ -188,8 +235,16 @@ export default function Hero() {
       )}
       {/* Floating order chips behind the headline (desktop/tablet edges only) */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
-        {CHIPS.map((c) => (
-          <OrderChip key={c.no} spec={c} active={heroInView} parallaxX={sx} parallaxY={sy} />
+        {CHIPS.map((c, i) => (
+          <OrderChip
+            key={c.no}
+            spec={c}
+            stage={stages[i] ?? 0}
+            order={orders[i] ?? { no: c.no, amountUsd: c.amountUsd }}
+            active={heroInView}
+            parallaxX={sx}
+            parallaxY={sy}
+          />
         ))}
       </div>
 
