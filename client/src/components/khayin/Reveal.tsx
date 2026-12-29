@@ -75,13 +75,23 @@ export function Reveal({
 }
 
 /**
- * True from the moment the element first enters the band (early,
- * like <Reveal>) and stays true afterwards.
+ * Charts/progress gate: true once the container's leading edge
+ * reaches the middle of the viewport, and stays true afterwards.
+ *
+ * Implemented as the plain viewport shrunk from the TOP only
+ * (-50% top margin): the container triggers when 0% of it has
+ * entered but its top edge crosses mid-screen — i.e. the chart
+ * is properly in view and its growth is observable, not finished
+ * during the approach. Using a symmetric shrunken band with a
+ * high `amount` instead would NEVER fire for containers taller
+ * than the band (a 590px grid vs a 550px middle band at 50%),
+ * which is exactly the "charts don't play" bug this replaces.
+ * `once: true` keeps the flicker fix: bars never reset or replay.
  * Use ONE call per section container to drive its charts/bars together,
  * instead of giving every bar its own whileInView trigger.
  */
 export function useMiddleBand(ref: RefObject<HTMLElement | null>) {
-  return useInView(ref, { once: true, amount: 0.2, margin: "-10% 0px -10% 0px" });
+  return useInView(ref, { once: true, amount: 0, margin: "-50% 0px 0px 0px" });
 }
 
 /**

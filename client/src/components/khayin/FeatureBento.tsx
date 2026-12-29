@@ -92,7 +92,7 @@ export default function FeatureBento() {
                         className={`h-full rounded-full ${s.warn ? "bg-amber-500" : "bg-primary"}`}
                         initial={{ width: "0%" }}
                         animate={{ width: chartsInView ? `${s.pct}%` : "0%" }}
-                        transition={{ duration: 0.8, delay: chartsInView ? idx * 0.08 : 0, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 1.1, delay: chartsInView ? idx * 0.12 : 0, ease: [0.22, 1, 0.36, 1] }}
                       />
                     </div>
                   </div>
@@ -116,7 +116,7 @@ export default function FeatureBento() {
                     style={{ height: `${h}%` }}
                     initial={{ scaleY: 0 }}
                     animate={{ scaleY: chartsInView ? 1 : 0 }}
-                    transition={{ duration: 0.7, delay: chartsInView ? i * 0.05 : 0, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.9, delay: chartsInView ? i * 0.07 : 0, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ))}
               </div>

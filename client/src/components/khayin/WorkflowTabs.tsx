@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ClipboardList, Rocket, TrendingUp, Check } from "lucide-react";
-import { Reveal, useMiddleBand } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { useLang, type MenuRow, type OrderRow, type StatRow, type WorkflowTab } from "./i18n";
 
 const ICONS = { setup: ClipboardList, sell: Rocket, grow: TrendingUp } as const;
@@ -14,8 +14,6 @@ export default function WorkflowTabs() {
   const [active, setActive] = useState<string>("setup");
   const tabs = t.wfTabs as WorkflowTab[];
   const tab = tabs.find((x) => x.id === active) ?? tabs[0];
-  const contentRef = useRef<HTMLDivElement>(null);
-  const chartsInView = useMiddleBand(contentRef);
 
   const visual = (() => {
     const menuRows = (tab.rows ?? []).filter(isMenuRow);
@@ -84,8 +82,8 @@ export default function WorkflowTabs() {
                 className={`w-full origin-bottom rounded-t-md ${i >= 8 ? "bg-primary" : "bg-primary/25"}`}
                 style={{ height: `${h}%` }}
                 initial={{ scaleY: 0 }}
-                animate={{ scaleY: chartsInView ? 1 : 0 }}
-                transition={{ duration: 0.7, delay: chartsInView ? i * 0.05 : 0, ease: [0.22, 1, 0.36, 1] }}
+                animate={{ scaleY: 1 }}
+                transition={{ duration: 0.9, delay: 0.15 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
               />
             ))}
           </div>
@@ -106,7 +104,7 @@ export default function WorkflowTabs() {
           </h2>
         </Reveal>
 
-        <div ref={contentRef}>
+        <div>
           <div className="mt-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="How it works">
             {t.wfTabs.map((x) => {
               const Icon = ICONS[x.id as keyof typeof ICONS];

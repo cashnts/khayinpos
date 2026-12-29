@@ -98,7 +98,7 @@ export default function Calculator() {
                       className="h-full rounded bg-red-400"
                       initial={{ width: "0%" }}
                       animate={{ width: barsInView ? `${legacyPct}%` : "0%" }}
-                      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
                 </div>
@@ -114,7 +114,7 @@ export default function Calculator() {
                       className="h-full rounded bg-primary"
                       initial={{ width: "0%" }}
                       animate={{ width: barsInView ? `${khayinPct}%` : "0%" }}
-                      transition={{ duration: 0.8, delay: barsInView ? 0.12 : 0, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 1.1, delay: barsInView ? 0.15 : 0, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
                 </div>
