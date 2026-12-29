@@ -1,23 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { motion, useInView, useSpring, useTransform } from "framer-motion";
+import { useInView } from "framer-motion";
 import { Reveal } from "./Reveal";
+import DigitRoll from "./DigitRoll";
 import { useLang } from "./i18n";
 
 const KHAYIN_PER_OUTLET = 19;
 const LEGACY_BASE = 148; // subscription + terminal lease, per outlet
 const LEGACY_PER_ORDER = 0.004; // platform fee per order, blended estimate
-
-
-function AnimatedMoney({ value, fmt, active }: { value: number; fmt: (usd: number) => string; active: boolean }) {
-  const spring = useSpring(value, { stiffness: 90, damping: 20 });
-  const display = useTransform(spring, (v) => fmt(Math.round(v)));
-  useEffect(() => {
-    // Hold still off-screen; spring to the real number only while visible.
-    if (active) spring.set(value);
-  }, [value, spring, active]);
-  return <motion.span>{display}</motion.span>;
-}
 
 export default function Calculator() {
   const { t, lang, money } = useLang();
@@ -130,7 +120,7 @@ export default function Calculator() {
             <div className="flex flex-col justify-center bg-[#10201a] p-6 text-white dark:bg-muted/40 sm:p-8">
               <p className="text-sm font-semibold text-emerald-300/90">{t.calcKeepYear}</p>
               <p className="mt-3 font-mono text-[2.15rem] font-bold leading-[1.15] tracking-tight sm:text-[2.6rem]">
-                <AnimatedMoney value={savedYear} fmt={money} active={inView} />
+                <DigitRoll value={money(savedYear)} active={inView} />
               </p>
               <p className="mt-3 text-sm text-white/70">{t.calcBack}</p>
               <a

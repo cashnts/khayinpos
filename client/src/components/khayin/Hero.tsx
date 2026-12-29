@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
+  AnimatePresence,
   motion,
   useInView,
   useMotionValue,
@@ -38,11 +39,22 @@ type ChipSpec = {
 };
 
 const CHIPS: ChipSpec[] = [
-  { no: "#1048", amountUsd: 5.7, className: "left-[1%] top-[14%]", depth: 10, floatDur: 5.5, offset: 0 },
-  { no: "#1049", amountUsd: 4.3, className: "right-[1%] top-[10%]", depth: -12, floatDur: 6.5, offset: 2 },
-  { no: "#1050", amountUsd: 6.1, className: "left-[2%] top-[41%]", depth: -8, floatDur: 6, offset: 1 },
-  { no: "#1051", amountUsd: 3.8, className: "right-[2%] top-[37%]", depth: 12, floatDur: 5, offset: 3 },
+  { no: "#1048", amountUsd: 5.7, className: "left-[1%] top-[14%]", depth: 18, floatDur: 4.4, offset: 0 },
+  { no: "#1049", amountUsd: 4.3, className: "right-[1%] top-[10%]", depth: -20, floatDur: 5.2, offset: 2 },
+  { no: "#1050", amountUsd: 6.1, className: "left-[2%] top-[41%]", depth: -16, floatDur: 4.8, offset: 1 },
+  { no: "#1051", amountUsd: 3.8, className: "right-[2%] top-[37%]", depth: 20, floatDur: 4, offset: 3 },
+  { no: "#1052", amountUsd: 4.9, className: "hidden xl:block left-[5%] top-[26%]", depth: 22, floatDur: 4.2, offset: 1 },
+  { no: "#1053", amountUsd: 6.4, className: "hidden xl:block right-[5%] top-[24%]", depth: -22, floatDur: 4.8, offset: 3 },
 ];
+
+/* Each chip gets a fresh random order number + amount whenever it
+   completes a cycle, so the background reads like a live stream of
+   different orders instead of the same few looping forever. */
+function randomOrder() {
+  const no = `#${1000 + Math.floor(Math.random() * 9000)}`;
+  const amountUsd = Math.round((3.2 + Math.random() * 4.6) * 10) / 10;
+  return { no, amountUsd };
+}
 
 function OrderChip({
   spec,
@@ -58,14 +70,23 @@ function OrderChip({
   const { t, lang, money } = useLang();
   const reduce = useReducedMotion();
   const [stage, setStage] = useState(spec.offset % STAGES.length);
+  const [order, setOrder] = useState(() => ({ no: spec.no, amountUsd: spec.amountUsd }));
 
   // Cycle Received → Acknowledged → Preparing → Ready, but only
   // while the hero is actually on screen.
   useEffect(() => {
     if (!active || reduce) return;
-    const id = setInterval(() => setStage((s) => (s + 1) % STAGES.length), 2600);
+    const period = 1700 + spec.offset * 180;
+    const id = setInterval(() => {
+      setStage((s) => {
+        const next = (s + 1) % STAGES.length;
+        // Wrapping back to "Received" means a new order just arrived.
+        if (next === 0) setOrder(randomOrder());
+        return next;
+      });
+    }, period);
     return () => clearInterval(id);
-  }, [active, reduce]);
+  }, [active, reduce, spec.offset]);
 
   const x = useTransform(parallaxX, (v) => v * spec.depth);
   const y = useTransform(parallaxY, (v) => v * spec.depth * 0.6);
@@ -80,15 +101,24 @@ function OrderChip({
       aria-hidden
     >
       <motion.div
-        animate={active && !reduce ? { y: [0, -8, 0] } : { y: 0 }}
+        animate={active && !reduce ? { y: [0, -14, 0], rotate: [-1, 1.6, -1] } : { y: 0, rotate: 0 }}
         transition={{ duration: spec.floatDur, repeat: Infinity, ease: "easeInOut" }}
-        className="flex items-center gap-2 rounded-full border border-border bg-card/90 py-1.5 pl-1.5 pr-3.5 shadow-sm backdrop-blur-sm"
+        className="flex items-center gap-2 rounded-full border border-border bg-card/90 py-1.5 pl-1.5 pr-3.5 shadow-md backdrop-blur-sm"
       >
-        <span className={`flex h-6 w-6 items-center justify-center rounded-full ${s.tone} transition-colors duration-500`}>
-          <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />
-        </span>
-        <span className="font-mono text-xs font-bold text-foreground">{spec.no}</span>
-        <span className="font-mono text-xs text-muted-foreground">{money(spec.amountUsd)}</span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={stage}
+            initial={{ scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.6, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 320, damping: 17 }}
+            className={`flex h-6 w-6 items-center justify-center rounded-full ${s.tone}`}
+          >
+            <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />
+          </motion.span>
+        </AnimatePresence>
+        <span className="font-mono text-xs font-bold text-foreground">{order.no}</span>
+        <span className="font-mono text-xs text-muted-foreground">{money(order.amountUsd)}</span>
         <span className="h-3 w-px bg-border" />
         <motion.span
           key={stage}
@@ -117,10 +147,12 @@ export default function Hero() {
   const ny = useMotionValue(0);
   const gx = useMotionValue(-9999);
   const gy = useMotionValue(-9999);
-  const sx = useSpring(nx, { stiffness: 60, damping: 20, mass: 0.4 });
-  const sy = useSpring(ny, { stiffness: 60, damping: 20, mass: 0.4 });
-  const glowX = useSpring(useTransform(gx, (v) => v - 280), { stiffness: 80, damping: 24 });
-  const glowY = useSpring(useTransform(gy, (v) => v - 280), { stiffness: 80, damping: 24 });
+  const sx = useSpring(nx, { stiffness: 90, damping: 18, mass: 0.4 });
+  const sy = useSpring(ny, { stiffness: 90, damping: 18, mass: 0.4 });
+  const glowX = useSpring(useTransform(gx, (v) => v - 320), { stiffness: 140, damping: 24 });
+  const glowY = useSpring(useTransform(gy, (v) => v - 320), { stiffness: 140, damping: 24 });
+  const warmX = useSpring(useTransform(gx, (v) => v - 200), { stiffness: 45, damping: 20 });
+  const warmY = useSpring(useTransform(gy, (v) => v - 200), { stiffness: 45, damping: 20 });
 
   const onMouseMove = (e: MouseEvent<HTMLElement>) => {
     if (reduce) return;
@@ -141,11 +173,18 @@ export default function Hero() {
       <div className="hero-grid-bg absolute inset-0" aria-hidden />
       {/* Cursor spotlight — pauses naturally with the page; static for reduced motion */}
       {!reduce && (
-        <motion.div
-          style={{ x: glowX, y: glowY }}
-          className="pointer-events-none absolute left-0 top-0 hidden h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(14,122,95,0.10),transparent_65%)] lg:block"
-          aria-hidden
-        />
+        <>
+          <motion.div
+            style={{ x: warmX, y: warmY }}
+            className="pointer-events-none absolute left-0 top-0 hidden h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(217,119,6,0.10),transparent_65%)] lg:block"
+            aria-hidden
+          />
+          <motion.div
+            style={{ x: glowX, y: glowY }}
+            className="pointer-events-none absolute left-0 top-0 hidden h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(14,122,95,0.18),transparent_65%)] lg:block"
+            aria-hidden
+          />
+        </>
       )}
       {/* Floating order chips behind the headline (desktop/tablet edges only) */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>

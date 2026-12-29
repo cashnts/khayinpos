@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Check, ArrowRight } from "lucide-react";
+import { useInView } from "framer-motion";
 import { Reveal } from "./Reveal";
+import DigitRoll from "./DigitRoll";
 import { useLang } from "./i18n";
 
 const FEATURED = [false, true, false];
@@ -8,9 +10,12 @@ const FEATURED = [false, true, false];
 export default function Pricing() {
   const { t, lang, money, currency, setCurrency } = useLang();
   const [yearly, setYearly] = useState(true);
+  // Prices roll digit-by-digit only once the pricing section is on screen.
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { amount: 0.2 });
 
   return (
-    <section id="pricing" className="scroll-mt-24 py-20 sm:py-24">
+    <section id="pricing" ref={sectionRef} className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
@@ -99,7 +104,7 @@ export default function Pricing() {
                     <span
                       className={`font-mono text-4xl font-bold tracking-tight sm:text-5xl ${featured ? "text-white dark:text-foreground" : "text-foreground"}`}
                     >
-                      {money(price)}
+                      <DigitRoll value={money(price)} active={inView} />
                     </span>
                     <span className={`ml-1.5 whitespace-nowrap text-sm ${featured ? "text-white/60 dark:text-muted-foreground" : "text-muted-foreground"}`}>
                       {t.pricingMo}{yearly ? t.pricingYearlySuffix : ""}
