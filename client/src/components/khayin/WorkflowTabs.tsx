@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ClipboardList, Rocket, TrendingUp, Check } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useLang } from "./i18n";
@@ -10,9 +10,6 @@ export default function WorkflowTabs() {
   const { t, lang, money } = useLang();
   const [active, setActive] = useState<string>("setup");
   const tab = t.wfTabs.find((x) => x.id === active) ?? t.wfTabs[0];
-  // Chart bars only animate while the workflow section is on screen.
-  const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { amount: 0.2 });
 
   const visual = (() => {
     if (tab.id === "setup" && "rows" in tab) {
@@ -69,16 +66,18 @@ export default function WorkflowTabs() {
             </div>
           ))}
           <div
-            className="flex items-end gap-1.5 rounded-xl border border-border bg-card px-4 pb-3 pt-4 min-[420px]:col-span-3"
+            className="flex h-[68px] items-end gap-1.5 rounded-xl border border-border bg-card px-4 pb-3 pt-4 min-[420px]:col-span-3"
             aria-hidden
           >
             {[30, 45, 38, 60, 52, 78, 70, 92, 84, 100].map((h, i) => (
               <motion.div
                 key={i}
-                className={`w-full rounded-t-md ${i >= 8 ? "bg-primary" : "bg-primary/25"}`}
-                initial={false}
-                animate={{ height: inView ? h * 0.5 : 0 }}
-                transition={{ duration: 0.5, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                className={`w-full origin-bottom rounded-t-md ${i >= 8 ? "bg-primary" : "bg-primary/25"}`}
+                style={{ height: `${h}%` }}
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: false, amount: 0.5, margin: "-15% 0px -15% 0px" }}
+                transition={{ duration: 0.9, delay: 0.15 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
               />
             ))}
           </div>
@@ -89,7 +88,7 @@ export default function WorkflowTabs() {
   })();
 
   return (
-    <section id="how" ref={sectionRef} className="scroll-mt-24 border-y border-border bg-card py-20 sm:py-24">
+    <section id="how" className="scroll-mt-24 border-y border-border bg-card py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>

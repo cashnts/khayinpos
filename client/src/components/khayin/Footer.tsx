@@ -22,52 +22,47 @@ export function FinalCta() {
 
   return (
     <section id="start" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20">
-      <Reveal className="mx-auto max-w-3xl">
-        <div className="rounded-2xl border border-border bg-card px-6 py-10 text-center sm:px-10">
-          <div className="mx-auto max-w-xl">
-            <h2 className={`text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl ${lang === "my" ? "text-balance !leading-[1.55]" : ""}`}>
-              {t.ctaTitle1}
-              <br />
-              <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.ctaTitle2}</span>
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t.ctaSub}</p>
+      <Reveal className="mx-auto max-w-2xl text-center">
+        <h2 className={`text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl ${lang === "my" ? "text-balance !leading-[1.55]" : ""}`}>
+          {t.ctaTitle1}{" "}
+          <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.ctaTitle2}</span>
+        </h2>
+        <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-muted-foreground">{t.ctaSub}</p>
 
-            {done ? (
-              <div className="mx-auto mt-7 flex max-w-md items-center justify-center gap-2.5 rounded-full bg-primary/10 px-5 py-3.5 text-sm font-semibold text-primary ring-1 ring-primary/20">
-                <CheckCircle2 className="h-5 w-5 shrink-0" />
-                {t.ctaDonePrefix} {email} {t.ctaDoneSuffix}
-              </div>
-            ) : (
-              <form onSubmit={submit} className="mx-auto mt-7 max-w-md" noValidate>
-                <div className="flex flex-col gap-2.5 sm:flex-row">
-                  <label htmlFor="cta-email" className="sr-only">
-                    {t.ctaEmailLabel}
-                  </label>
-                  <input
-                    id="cta-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder={t.ctaPlaceholder}
-                    className="w-full flex-1 rounded-full border border-border bg-background px-5 py-3 text-[15px] text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary/60"
-                  />
-                  <button
-                    type="submit"
-                    className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[15px] font-semibold text-white dark:text-primary-foreground transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4]"
-                  >
-                    {t.ctaButton}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </button>
-                </div>
-                {error && (
-                  <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
-                    {error}
-                  </p>
-                )}
-              </form>
-            )}
+        {done ? (
+          <div className="mx-auto mt-7 flex max-w-md items-center justify-center gap-2.5 rounded-lg bg-primary/10 px-5 py-3.5 text-sm font-semibold text-primary ring-1 ring-primary/20">
+            <CheckCircle2 className="h-5 w-5 shrink-0" />
+            {t.ctaDonePrefix} {email} {t.ctaDoneSuffix}
           </div>
-        </div>
+        ) : (
+          <form onSubmit={submit} className="mx-auto mt-7 max-w-md" noValidate>
+            <div className="flex flex-col gap-2.5 sm:flex-row">
+              <label htmlFor="cta-email" className="sr-only">
+                {t.ctaEmailLabel}
+              </label>
+              <input
+                id="cta-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={t.ctaPlaceholder}
+                className="w-full flex-1 rounded-lg border border-border bg-card px-4 py-3 text-[15px] text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary/60"
+              />
+              <button
+                type="submit"
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-[15px] font-semibold text-white dark:text-primary-foreground transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4]"
+              >
+                {t.ctaButton}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </button>
+            </div>
+            {error && (
+              <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+                {error}
+              </p>
+            )}
+          </form>
+        )}
       </Reveal>
     </section>
   );

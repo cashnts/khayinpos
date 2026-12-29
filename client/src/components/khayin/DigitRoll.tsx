@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useMemo, useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 /*
  * Digit-by-digit price reveal (odometer style).
@@ -10,28 +10,41 @@ import { motion, useReducedMotion } from "framer-motion";
  * their identity and the new leading column rolls in from 0.
  * Non-digit characters ($ , . Ks) render statically.
  *
- * `active` gates the animation: while false the plain value is shown,
- * and the columns only roll in once the section is on screen.
- * Reduced-motion users always get the plain value.
+ * Self-gating: the roll starts only when THIS number scrolls into the
+ * middle band of the viewport (not when its section first appears,
+ * which fires too early on the way down), and replays whenever it
+ * leaves and re-enters — scrolling up or down. While off-screen it
+ * shows the plain final value. Reduced-motion always gets plain text.
  */
 export default function DigitRoll({
   value,
-  active = true,
   className,
 }: {
   value: string;
-  active?: boolean;
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, {
+    amount: 0.6,
+    margin: "-15% 0px -15% 0px",
+  });
   const chars = useMemo(() => value.split(""), [value]);
 
-  if (reduce || !active) {
+  if (reduce) {
     return <span className={className}>{value}</span>;
   }
 
+  if (!inView) {
+    return (
+      <span ref={ref} className={className} aria-label={value}>
+        {value}
+      </span>
+    );
+  }
+
   return (
-    <span className={className} aria-label={value}>
+    <span ref={ref} className={className} aria-label={value}>
       <span aria-hidden className="inline-flex items-baseline">
         {chars.map((ch, i) => {
           if (ch < "0" || ch > "9") {
@@ -52,7 +65,7 @@ export default function DigitRoll({
                   type: "spring",
                   stiffness: 110,
                   damping: 20,
-                  delay: place * 0.03,
+                  delay: 0.15 + place * 0.05,
                 }}
               >
                 {["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (

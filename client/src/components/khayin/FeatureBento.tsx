@@ -1,6 +1,5 @@
-import { useRef } from "react";
 import { Zap, Boxes, BarChart3, Store, Users, ArrowUpRight, Check } from "lucide-react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { useLang } from "./i18n";
 
@@ -33,11 +32,8 @@ function Card({
 
 export default function FeatureBento() {
   const { t, lang } = useLang();
-  // Stock bars + mini chart only animate while this section is on screen.
-  const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { amount: 0.25 });
   return (
-    <section id="features" ref={sectionRef} className="scroll-mt-24 py-20 sm:py-24">
+    <section id="features" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
@@ -79,7 +75,7 @@ export default function FeatureBento() {
               className="h-full"
             >
               <div className="mt-4 space-y-2">
-                {t.fbStock.map((s) => (
+                {t.fbStock.map((s, idx) => (
                   <div key={s.name}>
                     <div className="flex justify-between font-mono text-[11px]">
                       <span className="text-muted-foreground">{s.name}</span>
@@ -90,9 +86,10 @@ export default function FeatureBento() {
                     <div className="mt-1 h-1.5 rounded-full bg-muted">
                       <motion.div
                         className={`h-full rounded-full ${s.warn ? "bg-amber-500" : "bg-primary"}`}
-                        initial={false}
-                        animate={{ width: inView ? `${s.pct}%` : "0%" }}
-                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                        initial={{ width: "0%" }}
+                        whileInView={{ width: `${s.pct}%` }}
+                        viewport={{ once: false, amount: 0.6, margin: "-15% 0px -15% 0px" }}
+                        transition={{ duration: 1.1, delay: 0.15 + idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
                       />
                     </div>
                   </div>
@@ -108,14 +105,16 @@ export default function FeatureBento() {
               body={t.fb3b}
               className="h-full"
             >
-              <div className="mt-4 flex items-end gap-1.5" aria-hidden>
+              <div className="mt-4 flex h-14 items-end gap-1.5" aria-hidden>
                 {[38, 52, 44, 66, 58, 82, 74, 95].map((h, i) => (
                   <motion.div
                     key={i}
-                    className={`w-full rounded-t-md ${i === 7 ? "bg-primary" : "bg-primary/25"}`}
-                    initial={false}
-                    animate={{ height: inView ? h * 0.55 : 0 }}
-                    transition={{ duration: 0.55, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                    className={`w-full origin-bottom rounded-t-md ${i === 7 ? "bg-primary" : "bg-primary/25"}`}
+                    style={{ height: `${h}%` }}
+                    initial={{ scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: false, amount: 0.5, margin: "-15% 0px -15% 0px" }}
+                    transition={{ duration: 0.9, delay: 0.15 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ))}
               </div>
