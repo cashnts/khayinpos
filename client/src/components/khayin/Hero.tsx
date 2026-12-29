@@ -28,6 +28,9 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /* Stage state is owned by Hero and advanced through a shared          */
 /* coordinator (chipCoordinator.ts) that hard-caps how many chips may  */
 /* share a stage — so chips never all flip to "Received" together.     */
+/* Positions are deliberately asymmetric (no mirrored pairs), and      */
+/* each chip wanders on its own slow path — own drift amplitudes,      */
+/* periods and tilt — so they roam instead of bobbing in place.        */
 /* ------------------------------------------------------------------ */
 
 const STAGES = [
@@ -42,18 +45,22 @@ type ChipSpec = {
   amountUsd: number;
   className: string;
   depth: number; // parallax strength (px at full mouse travel)
-  floatDur: number;
+  wanderX: number; // horizontal drift amplitude (px)
+  wanderY: number; // vertical drift amplitude (px)
+  wanderDur: number; // drift period (s) — all different, none in sync
+  rotBase: number; // resting tilt (deg)
+  rotAmp: number; // tilt sway amplitude (deg)
   offset: number; // starting stage so chips don't sync up
   period: number; // this chip's own stage-change cadence (ms) — all different
 };
 
 const CHIPS: ChipSpec[] = [
-  { no: "#1048", amountUsd: 5.7, className: "left-[1%] top-[14%]", depth: 18, floatDur: 4.4, offset: 0, period: 1730 },
-  { no: "#1049", amountUsd: 4.3, className: "right-[1%] top-[10%]", depth: -20, floatDur: 5.2, offset: 2, period: 2290 },
-  { no: "#1050", amountUsd: 6.1, className: "left-[2%] top-[41%]", depth: -16, floatDur: 4.8, offset: 1, period: 2710 },
-  { no: "#1051", amountUsd: 3.8, className: "right-[2%] top-[37%]", depth: 20, floatDur: 4, offset: 3, period: 1940 },
-  { no: "#1052", amountUsd: 4.9, className: "hidden xl:block left-[5%] top-[26%]", depth: 22, floatDur: 4.2, offset: 1, period: 3080 },
-  { no: "#1053", amountUsd: 6.4, className: "hidden xl:block right-[5%] top-[24%]", depth: -22, floatDur: 4.8, offset: 3, period: 2520 },
+  { no: "#1048", amountUsd: 5.7, className: "left-[3%] top-[17%]", depth: 18, wanderX: 24, wanderY: 16, wanderDur: 11, rotBase: -2, rotAmp: 2.2, offset: 0, period: 1730 },
+  { no: "#1049", amountUsd: 4.3, className: "right-[4%] top-[8%]", depth: -20, wanderX: 26, wanderY: 13, wanderDur: 13.5, rotBase: 1.5, rotAmp: 2.8, offset: 2, period: 2290 },
+  { no: "#1050", amountUsd: 6.1, className: "left-[6%] top-[32%]", depth: -16, wanderX: 20, wanderY: 19, wanderDur: 15, rotBase: 2, rotAmp: 1.8, offset: 1, period: 2710 },
+  { no: "#1051", amountUsd: 3.8, className: "right-[3%] top-[27%]", depth: 20, wanderX: 22, wanderY: 15, wanderDur: 12, rotBase: -1.5, rotAmp: 3, offset: 3, period: 1940 },
+  { no: "#1052", amountUsd: 4.9, className: "hidden xl:block left-[11%] top-[6%]", depth: 22, wanderX: 30, wanderY: 12, wanderDur: 16, rotBase: 2.5, rotAmp: 2, offset: 1, period: 3080 },
+  { no: "#1053", amountUsd: 6.4, className: "hidden xl:block right-[7%] top-[40%]", depth: -22, wanderX: 26, wanderY: 21, wanderDur: 14, rotBase: -2.5, rotAmp: 2.4, offset: 3, period: 2520 },
 ];
 
 /* Each chip gets a fresh random order number + amount whenever it
@@ -96,8 +103,24 @@ function OrderChip({
       aria-hidden
     >
       <motion.div
-        animate={active && !reduce ? { y: [0, -14, 0], rotate: [-1, 1.6, -1] } : { y: 0, rotate: 0 }}
-        transition={{ duration: spec.floatDur, repeat: Infinity, ease: "easeInOut" }}
+        animate={
+          active && !reduce
+            ? {
+                x: [0, spec.wanderX, 0, -spec.wanderX, 0],
+                y: [0, -spec.wanderY, 0, spec.wanderY, 0],
+                rotate: [spec.rotBase - spec.rotAmp, spec.rotBase + spec.rotAmp, spec.rotBase - spec.rotAmp],
+              }
+            : { x: 0, y: 0, rotate: spec.rotBase }
+        }
+        transition={
+          active && !reduce
+            ? {
+                x: { duration: spec.wanderDur, repeat: Infinity, ease: "easeInOut" },
+                y: { duration: spec.wanderDur * 1.37, repeat: Infinity, ease: "easeInOut" },
+                rotate: { duration: spec.wanderDur * 0.83, repeat: Infinity, ease: "easeInOut" },
+              }
+            : { duration: 0.3 }
+        }
         className="flex items-center gap-2 rounded-full border border-border bg-card/90 py-1.5 pl-1.5 pr-3.5 shadow-md backdrop-blur-sm"
       >
         <AnimatePresence mode="wait" initial={false}>
