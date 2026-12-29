@@ -51,8 +51,8 @@ export default function Calculator() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="mx-auto mt-12 grid max-w-5xl overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:grid-cols-[1fr_380px]">
+        <Reveal delay={0.06}>
+          <div className="mx-auto mt-12 grid max-w-5xl overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-[1fr_380px]">
             <div className="p-6 sm:p-8">
               <div className="mt-2">
                 <div className="flex items-baseline justify-between">

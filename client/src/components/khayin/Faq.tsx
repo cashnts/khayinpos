@@ -19,7 +19,7 @@ export default function Faq() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.1}>
+        <Reveal delay={0.06}>
           <div className="mt-10 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
             {t.faqs.map((f, i) => {
               const isOpen = open === i;
@@ -61,7 +61,7 @@ export default function Faq() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.15}>
+        <Reveal delay={0.1}>
           <p className="mt-6 text-center text-sm text-muted-foreground">
             {t.faqSomething}{" "}
             <a href="mailto:hello@khayin.app" className="font-semibold text-primary hover:underline">

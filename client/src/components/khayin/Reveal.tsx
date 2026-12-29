@@ -1,23 +1,90 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
+/**
+ * Single scroll-reveal primitive for the whole page.
+ * Calm, Sapiom-style: content fades in with a short rise as it enters
+ * the viewport, once. No blur, no bounce, no hover-lift on the wrapper.
+ *
+ * - `delay` — small offset for siblings (keep <= 0.15, or use <Stagger>)
+ * - `y` — rise distance in px (default 16; use 0 for a pure fade)
+ */
+export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
 export function Reveal({
   children,
   delay = 0,
+  y = 16,
   className,
 }: {
   children: ReactNode;
   delay?: number;
+  y?: number;
   className?: string;
 }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 22, filter: "blur(4px)" }}
-      whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
+      whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6, delay, ease: EASE_OUT }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Fades in a list of children one after another.
+ * Wrap the list in <Stagger> and each direct child in <StaggerItem>,
+ * or simply map items to <StaggerItem> yourself.
+ */
+export function Stagger({
+  children,
+  className,
+  gap = 0.08,
+}: {
+  children: ReactNode;
+  className?: string;
+  gap?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="show"
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      variants={{
+        hidden: {},
+        show: { transition: { staggerChildren: gap } },
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      variants={
+        reduce
+          ? { hidden: { opacity: 0 }, show: { opacity: 1 } }
+          : {
+              hidden: { opacity: 0, y: 14 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE_OUT } },
+            }
+      }
     >
       {children}
     </motion.div>

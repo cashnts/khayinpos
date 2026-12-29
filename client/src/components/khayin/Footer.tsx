@@ -23,7 +23,7 @@ export function FinalCta() {
   return (
     <section id="start" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20">
       <Reveal className="mx-auto max-w-3xl">
-        <div className="rounded-2xl border border-border bg-card px-6 py-10 text-center shadow-sm sm:px-10">
+        <div className="rounded-2xl border border-border bg-card px-6 py-10 text-center sm:px-10">
           <div className="mx-auto max-w-xl">
             <h2 className={`text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl ${lang === "my" ? "text-balance !leading-[1.55]" : ""}`}>
               {t.ctaTitle1}
@@ -75,12 +75,6 @@ export function FinalCta() {
 
 export default function Footer() {
   const { t } = useLang();
-  const links = [
-    { label: "Pricing", href: "#pricing" },
-    { label: "How it works", href: "#how" },
-    { label: "Founder", href: "#founder" },
-    { label: "FAQ", href: "#faq" },
-  ];
 
   return (
     <footer className="border-t border-border bg-card">

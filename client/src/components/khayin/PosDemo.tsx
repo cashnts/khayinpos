@@ -118,7 +118,7 @@ export default function PosDemo() {
     ids.map((id) => toppingName(id)).join(", ");
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_60px_-24px_rgba(16,32,26,0.25)]">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_16px_40px_-20px_rgba(16,32,26,0.18)]">
       {/* Window chrome */}
       <div className="flex items-center gap-2.5 border-b border-border bg-muted/60 px-3 py-2.5 sm:gap-3 sm:px-4">
         <span className="hidden shrink-0 gap-1.5 min-[420px]:flex" aria-hidden>
@@ -194,7 +194,7 @@ export default function PosDemo() {
                 <button
                   type="button"
                   onClick={() => openItem(item)}
-                  className="flex h-full w-full flex-col items-start gap-2 rounded-xl border border-border bg-card p-3 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                  className="flex h-full w-full flex-col items-start gap-2 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-primary/40"
                 >
                   <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${item.tone}`}>
                     <CupSoda className="h-4.5 w-4.5" />

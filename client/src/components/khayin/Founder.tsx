@@ -1,4 +1,4 @@
-import { Reveal } from "./Reveal";
+import { Reveal, Stagger, StaggerItem } from "./Reveal";
 import { useLang } from "./i18n";
 
 
@@ -31,16 +31,16 @@ export default function Founder() {
             </div>
           </Reveal>
 
-          <div className="space-y-4">
+          <Stagger className="space-y-4" gap={0.1}>
             {t.promises.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.08}>
-                <div className="rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+              <StaggerItem key={p.title}>
+                <div className="rounded-2xl border border-border bg-background p-6">
                   <h3 className="text-[17px] font-bold tracking-tight text-foreground">{p.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
                 </div>
-              </Reveal>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </div>
     </section>

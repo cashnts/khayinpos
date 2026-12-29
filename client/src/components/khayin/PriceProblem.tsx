@@ -1,5 +1,5 @@
 import { BadgeDollarSign, HandCoins, MonitorSmartphone, FileX2 } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { Reveal, Stagger, StaggerItem } from "./Reveal";
 import { useLang } from "./i18n";
 
 const ROW_VALUES = [89, 59, 47, 25];
@@ -21,27 +21,29 @@ export default function PriceProblem() {
             <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
               {t.ppBody}
             </p>
-            <ul className="mt-8 space-y-4">
+            <Stagger className="mt-8 space-y-4" gap={0.09}>
               {[
                 { icon: HandCoins, title: t.ppF1t, body: t.ppF1b },
                 { icon: MonitorSmartphone, title: t.ppF2t, body: t.ppF2b },
                 { icon: FileX2, title: t.ppF3t, body: t.ppF3b },
               ].map((f) => (
-                <li key={f.title} className="flex gap-3.5">
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <f.icon className="h-4.5 w-4.5" />
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-foreground">{f.title}</h3>
-                    <p className="text-sm text-muted-foreground">{f.body}</p>
+                <StaggerItem key={f.title}>
+                  <div className="flex gap-3.5">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <f.icon className="h-4.5 w-4.5" />
+                    </span>
+                    <div>
+                      <h3 className="font-semibold text-foreground">{f.title}</h3>
+                      <p className="text-sm text-muted-foreground">{f.body}</p>
+                    </div>
                   </div>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
           </Reveal>
 
-          <Reveal delay={0.12}>
-            <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
+          <Reveal delay={0.08}>
+            <div className="overflow-hidden rounded-2xl border border-border bg-background">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border bg-muted/60 px-5 py-3.5">
                 <BadgeDollarSign className="h-4.5 w-4.5 text-primary" />
                 <h3 className="text-sm font-bold text-foreground">{t.ppCardTitle}</h3>

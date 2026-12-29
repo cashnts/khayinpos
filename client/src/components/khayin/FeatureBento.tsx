@@ -18,7 +18,7 @@ function Card({
 }) {
   return (
     <div
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${className}`}
+      className={`flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 ${className}`}
     >
       <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
         <Icon className="h-5 w-5" />
@@ -55,7 +55,7 @@ export default function FeatureBento() {
                 {t.fbChips.map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs font-medium text-foreground transition-colors group-hover:border-primary/30"
+                    className="rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs font-medium text-foreground"
                   >
                     {chip}
                   </span>
@@ -67,7 +67,7 @@ export default function FeatureBento() {
             </Card>
           </Reveal>
 
-          <Reveal delay={0.08}>
+          <Reveal delay={0.06}>
             <Card
               icon={Boxes}
               title={t.fb2t}
@@ -89,7 +89,7 @@ export default function FeatureBento() {
                         initial={{ width: 0 }}
                         whileInView={{ width: `${s.pct}%` }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                       />
                     </div>
                   </div>
@@ -113,7 +113,7 @@ export default function FeatureBento() {
                     initial={{ height: 0 }}
                     whileInView={{ height: h * 0.55 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.55, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ))}
               </div>
@@ -121,7 +121,7 @@ export default function FeatureBento() {
             </Card>
           </Reveal>
 
-          <Reveal delay={0.08}>
+          <Reveal delay={0.06}>
             <Card
               icon={Store}
               title={t.fb4t}
@@ -137,18 +137,18 @@ export default function FeatureBento() {
             </Card>
           </Reveal>
 
-          <Reveal delay={0.16}>
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-[#10201a] p-6 text-white dark:bg-card dark:ring-1 dark:ring-border dark:text-foreground shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
+          <Reveal delay={0.12}>
+            <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Users className="h-5 w-5" />
               </span>
               <div className="mt-4">
-                <h3 className="text-[17px] font-bold tracking-tight">{t.fb5t}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70 dark:text-muted-foreground">{t.fb5b}</p>
+                <h3 className="text-[17px] font-bold tracking-tight text-foreground">{t.fb5t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t.fb5b}</p>
               </div>
               <a
                 href="#start"
-                className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#10201a] dark:bg-primary dark:text-white transition-colors hover:bg-emerald-50"
+                className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0b6a52]"
               >
                 {t.fb5cta} <ArrowUpRight className="h-4 w-4" />
               </a>

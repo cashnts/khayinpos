@@ -96,8 +96,8 @@ export default function WorkflowTabs() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="mt-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="How KhaYin works">
+        <Reveal delay={0.06}>
+          <div className="mt-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="How it works">
             {t.wfTabs.map((x) => {
               const Icon = ICONS[x.id as keyof typeof ICONS];
               return (
@@ -130,10 +130,10 @@ export default function WorkflowTabs() {
           <AnimatePresence mode="wait">
             <motion.div
               key={tab.id + lang}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mx-auto mt-8 grid max-w-5xl items-center gap-6 rounded-2xl border border-border bg-background p-4 sm:gap-8 sm:p-8 lg:grid-cols-2"
               role="tabpanel"
             >

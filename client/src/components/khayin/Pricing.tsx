@@ -76,12 +76,12 @@ export default function Pricing() {
             const featured = FEATURED[i];
             const perOutlet = i === 2;
             return (
-              <Reveal key={plan.name} delay={i * 0.08} className="h-full">
+              <Reveal key={plan.name} delay={i * 0.07} className="h-full">
                 <div
-                  className={`relative flex h-full flex-col rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 ${
+                  className={`relative flex h-full flex-col rounded-2xl border p-6 ${
                     featured
-                      ? "border-primary bg-[#10201a] text-white shadow-xl shadow-primary/10 dark:bg-primary/10 dark:text-foreground"
-                      : "border-border bg-card shadow-sm hover:shadow-lg"
+                      ? "border-primary bg-[#10201a] text-white dark:bg-primary/10 dark:text-foreground"
+                      : "border-border bg-card"
                   }`}
                 >
                   <h3 className={`text-lg font-bold tracking-tight ${featured ? "text-white dark:text-foreground" : "text-foreground"}`}>
