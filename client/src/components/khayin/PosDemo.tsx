@@ -13,7 +13,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { MENU, MENU_CATEGORIES, SUGAR_LEVELS, type MenuCategory, type MenuItem } from "./data";
-import { useLang } from "./i18n";
+import { useLang, type MenuNames } from "./i18n";
 
 type CartLine = {
   key: string;
@@ -29,6 +29,7 @@ const TAX_RATE = 0; // Myanmar teashops: no sales tax added at the counter
 
 export default function PosDemo() {
   const { t, lang, money } = useLang();
+  const menuNames = t.menuNames as MenuNames;
   const iceLabel = (en: string) => (lang === "my" ? t.iceLevels[(["No ice", "Less ice", "Regular", "Extra"] as const).indexOf(en as never)] ?? en : en);
   const toppingName = (id: string) => t.toppings.find((x) => x.id === id)?.name ?? id;
   const [category, setCategory] = useState<MenuCategory>("Milk Tea");
@@ -199,7 +200,7 @@ export default function PosDemo() {
                   <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${item.tone}`}>
                     <CupSoda className="h-4.5 w-4.5" />
                   </span>
-                  <span className="text-[13px] font-semibold leading-tight text-foreground">{t.menuNames[item.id] ?? item.name}</span>
+                  <span className="text-[13px] font-semibold leading-tight text-foreground">{menuNames[item.id] ?? item.name}</span>
                   <span className="mt-auto flex w-full items-center justify-between">
                     <span className="font-mono text-[13px] font-semibold text-foreground">{money(item.price)}</span>
                   </span>
@@ -248,7 +249,7 @@ export default function PosDemo() {
                   className="rounded-lg border border-border bg-card p-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-[13px] font-semibold leading-snug text-foreground">{t.menuNames[line.item.id] ?? line.item.name}</p>
+                    <p className="text-[13px] font-semibold leading-snug text-foreground">{menuNames[line.item.id] ?? line.item.name}</p>
                     <p className="font-mono text-[13px] font-semibold text-foreground">
                       {money(line.unitPrice * line.qty)}
                     </p>
@@ -352,11 +353,11 @@ export default function PosDemo() {
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
-              aria-label={`${t.posCustomize} ${t.menuNames[selected.id] ?? selected.name}`}
+              aria-label={`${t.posCustomize} ${menuNames[selected.id] ?? selected.name}`}
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="text-lg font-bold tracking-tight text-foreground">{t.menuNames[selected.id] ?? selected.name}</h3>
+                  <h3 className="text-lg font-bold tracking-tight text-foreground">{menuNames[selected.id] ?? selected.name}</h3>
                   <p className="font-mono text-sm text-muted-foreground">{money(selected.price)}</p>
                 </div>
                 <button

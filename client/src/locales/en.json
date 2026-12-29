@@ -1,0 +1,429 @@
+{
+  "nav": [
+    {
+      "label": "Product",
+      "href": "#features"
+    },
+    {
+      "label": "How it works",
+      "href": "#how"
+    },
+    {
+      "label": "Calculator",
+      "href": "#calculator"
+    },
+    {
+      "label": "Founder",
+      "href": "#founder"
+    },
+    {
+      "label": "Pricing",
+      "href": "#pricing"
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq"
+    }
+  ],
+  "navProduct": "Product",
+  "navMore": "More",
+  "languageLabel": "Language / ဘာသာစကား",
+  "myOption": "မြန်မာ",
+  "signIn": "Sign in",
+  "startFree": "Start free",
+  "appearance": "Appearance",
+  "heroTitle1": "POS for teashops.",
+  "heroTitle2": "Priced for teashops.",
+  "heroSub1": "Set it up around your own menu.",
+  "heroSub2": "Add sugar, ice and toppings your way. From 40,000 Ks/month, per outlet.",
+  "heroCta1": "Start free for 30 days",
+  "heroCta2": "See pricing",
+  "posOnline": "Online",
+  "posOffline": "Offline",
+  "posShop": "Sugarlane Tea, Counter 1",
+  "posHint": "Tap a drink to customize",
+  "posDemoNote": "Sample menu for demo only — every shop’s menu is different. Nothing is charged.",
+  "posCurrentOrder": "Current order",
+  "posEmpty": "No drinks yet — tap the menu to start.",
+  "posSubtotal": "Subtotal",
+  "posItem": "item",
+  "posItems": "items",
+  "posTax": "Tax (0%)",
+  "posTotal": "Total",
+  "posPaid": "Paid — order sent to kitchen",
+  "posNewOrder": "New order",
+  "posCharge": "Charge",
+  "posCancel": "Cancel",
+  "posSugar": "Sugar level",
+  "posIce": "Ice",
+  "posToppings": "Toppings",
+  "posAdd": "Add to order",
+  "posSugarWord": "Sugar",
+  "posQuickAdd": "Quick add",
+  "posDecrease": "Decrease quantity of",
+  "posIncrease": "Increase quantity of",
+  "posRemove": "Remove",
+  "posCustomize": "Customize",
+  "chipStages": [
+    "Received",
+    "Acknowledged",
+    "Preparing",
+    "Ready"
+  ],
+  "ppTitle1": "Priced for chains.",
+  "ppTitle2": "Paid by teashops.",
+  "ppBody": "Legacy POS runs 300,000–500,000 Ks/month before your first drink. KhaYin exists to end that.",
+  "ppF1t": "One flat price",
+  "ppF1b": "Unlimited orders. No cut of your sales.",
+  "ppF2t": "Your own tablet",
+  "ppF2b": "Runs in the browser. Nothing to lease.",
+  "ppF3t": "No lock-in",
+  "ppF3b": "Export your menu and data anytime.",
+  "ppCardTitle": "What a teashop actually pays",
+  "ppPerMonth": "/month · 1 outlet",
+  "ppRows": [
+    "Legacy POS subscription",
+    "Terminal lease",
+    "Per-order platform fees",
+    "“Premium support” add-on"
+  ],
+  "ppLegacyTotal": "Legacy POS total",
+  "ppMo": "/mo",
+  "ppKeep": "You keep ≈",
+  "ppKeepSuffix": "/month.",
+  "fbTitle1": "Built for the counter.",
+  "fbTitle2": "Nothing else.",
+  "fb1t": "Two-tap ordering",
+  "fb1b": "Sugar, ice, toppings — set up your way, one tap deep.",
+  "fbChips": [
+    "Sugar 30%",
+    "Less ice",
+    "+ Boba",
+    "+ Cheese foam",
+    "Large"
+  ],
+  "fbAdded": "Added in 1.8s",
+  "fb2t": "Stock alerts",
+  "fb2b": "Get warned before any ingredient you track runs low.",
+  "fbStock": [
+    {
+      "name": "Ingredient A",
+      "pct": 34,
+      "warn": true
+    },
+    {
+      "name": "Ingredient B",
+      "pct": 62,
+      "warn": false
+    },
+    {
+      "name": "Ingredient C",
+      "pct": 81,
+      "warn": false
+    }
+  ],
+  "fbReorder": " — reorder",
+  "fb3t": "Reports in plain English",
+  "fb3b": "Best sellers by hour. No spreadsheet homework.",
+  "fbPeak": "Saturday peak · 2–4pm",
+  "fb4t": "Every outlet, one dashboard",
+  "fb4b": "Every outlet’s menu and reports, from one place.",
+  "fb4link": "Multi-outlet pricing",
+  "fb5t": "Staff PINs, included",
+  "fb5b": "No per-seat fees. Ever.",
+  "fb5cta": "Try it free",
+  "wfTitle1": "Live by afternoon.",
+  "wfTitle2": "Selling by lunch.",
+  "wfTabs": [
+    {
+      "id": "setup",
+      "label": "1 · Set up",
+      "title": "Your menu, live in minutes.",
+      "body": "Drinks, sizes, sugar, ice, toppings. Done once.",
+      "points": [
+        "Import from your old POS",
+        "Works on your own tablet"
+      ],
+      "rows": [
+        {
+          "name": "Classic Milk Tea",
+          "meta": "Sugar · Ice · Toppings",
+          "price": 4.9
+        },
+        {
+          "name": "Brown Sugar Boba",
+          "meta": "Sugar · Ice · Toppings",
+          "price": 5.9
+        },
+        {
+          "name": "Passion Fruit Tea",
+          "meta": "Sugar · Ice · Toppings",
+          "price": 5.2
+        }
+      ],
+      "foot": "Sample menu — every shop sets up its own"
+    },
+    {
+      "id": "sell",
+      "label": "2 · Sell",
+      "title": "Ringing orders before lunch.",
+      "body": "Drink, sugar, ice, toppings. Six seconds.",
+      "points": [
+        "Pickup queue with numbers",
+        "Staff learn it in one shift"
+      ],
+      "rows": [
+        {
+          "no": "#1048",
+          "item": "Brown Sugar Boba · 50% · less ice",
+          "status": "Ready",
+          "tone": "bg-emerald-100 text-emerald-800"
+        },
+        {
+          "no": "#1049",
+          "item": "Taro Milk Tea · 30% · no ice · +pudding",
+          "status": "Making",
+          "tone": "bg-amber-100 text-amber-800"
+        },
+        {
+          "no": "#1050",
+          "item": "Mango Green Tea · 70% · regular ice",
+          "status": "Queued",
+          "tone": "bg-muted text-muted-foreground"
+        }
+      ],
+      "foot": "Avg. order: 6 seconds"
+    },
+    {
+      "id": "grow",
+      "label": "3 · Grow",
+      "title": "Know your shop.",
+      "body": "Best sellers, rush hours, low stock — at a glance.",
+      "points": [
+        "Hourly sales reports",
+        "Multi-outlet dashboard"
+      ],
+      "stats": [
+        {
+          "label": "Today",
+          "valueUsd": 1284,
+          "delta": "+12%"
+        },
+        {
+          "label": "Avg. ticket",
+          "valueUsd": 8.4,
+          "delta": "+4%"
+        },
+        {
+          "label": "Orders",
+          "valueUsd": null,
+          "valueText": "153",
+          "delta": "+9%"
+        }
+      ]
+    }
+  ],
+  "calcTitle1": "Run your numbers.",
+  "calcTitle2": "Keep the difference.",
+  "calcOutlets": "Outlets",
+  "calcOrders": "Orders per outlet, per day",
+  "calcLegacy": "Legacy POS",
+  "calcKeepYear": "You keep, per year",
+  "calcBack": "Back into your shop. Every month.",
+  "calcCta": "Start free for 30 days",
+  "calcNote": "Estimate. Legacy = subscription + lease + per-order fees.",
+  "calcMo": "/mo",
+  "calcYr": "/yr",
+  "founderTitle1": "One founder.",
+  "founderTitle2": "One promise.",
+  "founderBody": [
+    "In 2026 I shadowed 40 teashops. Every one was overpaying for POS — or had none at all.",
+    "So I built KhaYin: fast modifiers, your own tablet, from 40,000 Ks/month.",
+    "If KhaYin ever gets expensive, it stops being KhaYin."
+  ],
+  "founderName": "The founder, KhaYin",
+  "founderRole": "I still answer every support message.",
+  "promises": [
+    {
+      "title": "One flat price",
+      "body": "No per-order fees. No surprise add-ons."
+    },
+    {
+      "title": "Built for teashops first",
+      "body": "Set up around your own menu and modifiers."
+    },
+    {
+      "title": "Talk to the founder",
+      "body": "KhaYin is one person. Support comes from me, not a queue."
+    }
+  ],
+  "pricingTitle1": "Flat price.",
+  "pricingTitle2": "No per-order fees.",
+  "pricingSub": "30 days free. Then plans from 40,000 Ks/month.",
+  "pricingMonthly": "Monthly",
+  "pricingYearly": "Yearly",
+  "pricingPerOutlet": "per outlet",
+  "pricingMo": "/mo",
+  "pricingYearlySuffix": ", yearly",
+  "pricingPlans": [
+    {
+      "name": "Counter",
+      "tagline": "One shop. Everything essential.",
+      "monthly": 19,
+      "yearly": 15,
+      "features": [
+        "Menu & modifier setup, your way",
+        "Unlimited orders",
+        "Staff PINs included",
+        "Daily sales reports",
+        "1 outlet · 2 registers"
+      ],
+      "cta": "Start free"
+    },
+    {
+      "name": "Counter +",
+      "tagline": "Busy shops. Rush-hour ready.",
+      "monthly": 29,
+      "yearly": 24,
+      "features": [
+        "Everything in Counter",
+        "Stock alerts",
+        "Pickup queue",
+        "Best-seller analytics",
+        "Same-day support"
+      ],
+      "cta": "Start free"
+    },
+    {
+      "name": "Chain",
+      "tagline": "3+ outlets. One dashboard.",
+      "monthly": 15,
+      "yearly": 12,
+      "features": [
+        "Everything in Counter +",
+        "Edit every outlet’s menu from one place",
+        "Per-outlet reports",
+        "Founder-led onboarding"
+      ],
+      "cta": "Talk to the founder"
+    }
+  ],
+  "pricingFoot": "KhaYin takes",
+  "pricingFootBold": "0%",
+  "pricingFootEnd": "of your sales.",
+  "pricingRateNote": "Ks prices are shown converted at about 2,100 Ks per US$1, for illustration.",
+  "faqTitle1": "Straight answers.",
+  "faqTitle2": "No fine print.",
+  "faqs": [
+    {
+      "q": "What hardware do I need?",
+      "a": "The tablet or laptop you already own. KhaYin runs in the browser — nothing to lease."
+    },
+    {
+      "q": "Any per-order fees?",
+      "a": "None. One flat price per outlet. KhaYin takes 0% of your sales."
+    },
+    {
+      "q": "Can I keep my current menu and prices?",
+      "a": "Yes. Import it in minutes. Most shops ring their first order the same afternoon."
+    },
+    {
+      "q": "I'm a single shop. Is KhaYin too big for me?",
+      "a": "No — it's built for you first. Counter starts at 40,000 Ks/month for one outlet."
+    },
+    {
+      "q": "Who do I talk to when something breaks?",
+      "a": "Me. KhaYin is one person — I answer support myself."
+    }
+  ],
+  "faqSomething": "Something else? Email",
+  "faqFounderReplies": "— the founder replies.",
+  "ctaTitle1": "Try it today.",
+  "ctaTitle2": "Free for 30 days.",
+  "ctaSub": "Add your own menu and try it free. No card needed.",
+  "ctaEmailLabel": "Work email",
+  "ctaPlaceholder": "you@yourteashop.com",
+  "ctaButton": "Start free",
+  "ctaError": "Please enter a valid work email.",
+  "ctaDonePrefix": "You’re in — check",
+  "ctaDoneSuffix": "for your setup link.",
+  "footerLine": "POS for teashops. Plans from 40,000 Ks/month per outlet.",
+  "footerLinks": [
+    {
+      "label": "Pricing",
+      "href": "#pricing"
+    },
+    {
+      "label": "How it works",
+      "href": "#how"
+    },
+    {
+      "label": "Founder",
+      "href": "#founder"
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq"
+    }
+  ],
+  "footerRights": "© 2026 KhaYin. All rights reserved.",
+  "footerTagline": "Priced for teashops.",
+  "categories": [
+    "Milk Tea",
+    "Fruit Tea",
+    "Fresh & Brewed"
+  ],
+  "iceLevels": [
+    "No ice",
+    "Less ice",
+    "Regular",
+    "Extra"
+  ],
+  "toppings": [
+    {
+      "id": "boba",
+      "name": "Boba pearls",
+      "price": 0.6
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal jelly",
+      "price": 0.5
+    },
+    {
+      "id": "pudding",
+      "name": "Pudding",
+      "price": 0.5
+    },
+    {
+      "id": "cheese-foam-top",
+      "name": "Cheese foam",
+      "price": 0.8
+    },
+    {
+      "id": "aloe",
+      "name": "Aloe cubes",
+      "price": 0.5
+    }
+  ],
+  "menuNames": {
+    "classic-milk": "Classic Milk Tea",
+    "brown-sugar": "Brown Sugar Boba",
+    "taro": "Taro Milk Tea",
+    "matcha-latte": "Matcha Latte",
+    "thai-tea": "Thai Tea",
+    "wintermelon": "Wintermelon Milk",
+    "passion-fruit": "Passion Fruit Tea",
+    "strawberry": "Strawberry Green Tea",
+    "mango": "Mango Green Tea",
+    "grape": "Grape Yakult",
+    "lemon": "Fresh Lemon Tea",
+    "peach": "Peach Oolong",
+    "oolong": "Brewed Oolong",
+    "jasmine": "Jasmine Green",
+    "black-tea": "Classic Black Tea",
+    "cheese-foam": "Cheese Foam Tea",
+    "herbal": "Herbal Cooling Tea",
+    "iced-americano-tea": "Tea Americano"
+  }
+}

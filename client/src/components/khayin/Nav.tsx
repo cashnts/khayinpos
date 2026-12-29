@@ -103,12 +103,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
 
 export function LangToggle({ className = "" }: { className?: string }) {
-  const { lang, setLang } = useLang();
+  const { t, lang, setLang } = useLang();
   return (
     <div
       className={`inline-flex items-center rounded-full border border-border bg-card p-0.5 ${className}`}
       role="group"
-      aria-label="Language / ဘာသာစကား"
+      aria-label={t.languageLabel}
     >
       {(["en", "my"] as const).map((l) => (
         <button
@@ -120,7 +120,7 @@ export function LangToggle({ className = "" }: { className?: string }) {
             lang === l ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
           }`}
         >
-          {l === "en" ? "EN" : "မြန်မာ"}
+          {l === "en" ? "EN" : t.myOption}
         </button>
       ))}
     </div>
@@ -185,7 +185,7 @@ export default function Nav() {
               <>
                 <div className="relative">
                   <NavDropdown
-                    label="ထုတ်ကုန်"
+                    label={t.navProduct}
                     links={productLinks}
                     open={openMenu === "product"}
                     onToggle={() => setOpenMenu((v) => (v === "product" ? null : "product"))}
@@ -203,7 +203,7 @@ export default function Nav() {
                 )}
                 <div className="relative">
                   <NavDropdown
-                    label="နောက်ထပ်"
+                    label={t.navMore}
                     links={moreLinks}
                     open={openMenu === "more"}
                     onToggle={() => setOpenMenu((v) => (v === "more" ? null : "more"))}
@@ -225,7 +225,7 @@ export default function Nav() {
                 ))}
                 <div className="relative">
                   <NavDropdown
-                    label="More"
+                    label={t.navMore}
                     links={secondaryLinks}
                     open={openMenu === "more"}
                     onToggle={() => setOpenMenu((v) => (v === "more" ? null : "more"))}
@@ -294,7 +294,7 @@ export default function Nav() {
             {t.startFree} <ArrowRight className="h-4 w-4" />
           </a>
           <div className="mt-3 flex items-center justify-between rounded-lg px-3 py-2">
-            <span className="text-[15px] font-medium text-foreground">Language / ဘာသာစကား</span>
+            <span className="text-[15px] font-medium text-foreground">{t.languageLabel}</span>
             <LangToggle />
           </div>
           <div className="mt-1 flex items-center justify-between rounded-lg px-3 py-2">

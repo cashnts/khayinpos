@@ -2,20 +2,27 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ClipboardList, Rocket, TrendingUp, Check } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { useLang } from "./i18n";
+import { useLang, type MenuRow, type OrderRow, type StatRow, type WorkflowTab } from "./i18n";
 
 const ICONS = { setup: ClipboardList, sell: Rocket, grow: TrendingUp } as const;
+
+const isMenuRow = (r: MenuRow | OrderRow): r is MenuRow => "name" in r;
+const isOrderRow = (r: MenuRow | OrderRow): r is OrderRow => "no" in r;
 
 export default function WorkflowTabs() {
   const { t, lang, money } = useLang();
   const [active, setActive] = useState<string>("setup");
-  const tab = t.wfTabs.find((x) => x.id === active) ?? t.wfTabs[0];
+  const tabs = t.wfTabs as WorkflowTab[];
+  const tab = tabs.find((x) => x.id === active) ?? tabs[0];
 
   const visual = (() => {
-    if (tab.id === "setup" && "rows" in tab) {
+    const menuRows = (tab.rows ?? []).filter(isMenuRow);
+    const orderRows = (tab.rows ?? []).filter(isOrderRow);
+    const stats = (tab.stats ?? []) as StatRow[];
+    if (tab.id === "setup" && menuRows.length > 0) {
       return (
         <div className="space-y-2.5">
-          {tab.rows.map((r) => (
+          {menuRows.map((r) => (
             <div key={r.name} className="flex items-start justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
               <div>
                 <p className="text-sm font-semibold text-foreground">{r.name}</p>
@@ -30,10 +37,10 @@ export default function WorkflowTabs() {
         </div>
       );
     }
-    if (tab.id === "sell" && "rows" in tab) {
+    if (tab.id === "sell" && orderRows.length > 0) {
       return (
         <div className="space-y-2.5">
-          {tab.rows.map((r) => (
+          {orderRows.map((r) => (
             <div
               key={r.no}
               className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-border bg-card px-4 py-3"
@@ -53,10 +60,10 @@ export default function WorkflowTabs() {
         </div>
       );
     }
-    if ("stats" in tab) {
+    if (tab.id === "grow" && stats.length > 0) {
       return (
         <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-3">
-          {tab.stats.map((s) => (
+          {stats.map((s) => (
             <div key={s.label} className="rounded-xl border border-border bg-card px-3.5 py-3">
               <p className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{s.label}</p>
               <p className="mt-1 text-lg font-bold tracking-tight text-foreground">

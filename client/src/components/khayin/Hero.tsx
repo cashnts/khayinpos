@@ -33,11 +33,12 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /* periods and tilt — so they roam instead of bobbing in place.        */
 /* ------------------------------------------------------------------ */
 
-const STAGES = [
-  { en: "Received", my: "အော်ဒါရောက်ပြီ", icon: Inbox, tone: "bg-muted text-muted-foreground" },
-  { en: "Acknowledged", my: "လက်ခံပြီ", icon: Check, tone: "bg-primary/10 text-primary" },
-  { en: "Preparing", my: "ဖျော်နေပြီ", icon: CupSoda, tone: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" },
-  { en: "Ready", my: "အသင့်ဖြစ်ပြီ", icon: CheckCircle2, tone: "bg-emerald-600 text-white" },
+// Labels come from i18n (t.chipStages); icons/tones are presentation.
+const STAGE_META = [
+  { icon: Inbox, tone: "bg-muted text-muted-foreground" },
+  { icon: Check, tone: "bg-primary/10 text-primary" },
+  { icon: CupSoda, tone: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" },
+  { icon: CheckCircle2, tone: "bg-emerald-600 text-white" },
 ] as const;
 
 type ChipSpec = {
@@ -92,9 +93,9 @@ function OrderChip({
 
   const x = useTransform(parallaxX, (v) => v * spec.depth);
   const y = useTransform(parallaxY, (v) => v * spec.depth * 0.6);
-  const s = STAGES[stage];
+  const s = STAGE_META[stage];
   const Icon = s.icon;
-  const label = lang === "my" ? s.my : s.en;
+  const label = t.chipStages[stage] ?? "";
 
   return (
     <motion.div
