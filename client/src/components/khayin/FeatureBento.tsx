@@ -64,12 +64,12 @@ export default function FeatureBento() {
                 {["Sugar 30%", "Less ice", "+ Boba", "+ Cheese foam", "Large"].map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-full border border-border bg-background px-3 py-1.5 font-mono text-xs font-medium text-foreground transition-colors group-hover:border-primary/30"
+                    className="rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs font-medium text-foreground transition-colors group-hover:border-primary/30"
                   >
                     {chip}
                   </span>
                 ))}
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 font-mono text-xs font-semibold text-white">
+                <span className="inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 font-mono text-xs font-semibold text-white">
                   <Check className="h-3.5 w-3.5" strokeWidth={3} /> Added in 1.8s
                 </span>
               </div>

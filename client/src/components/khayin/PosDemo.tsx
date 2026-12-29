@@ -191,11 +191,6 @@ export default function PosDemo() {
                   <span className="text-[13px] font-semibold leading-tight text-foreground">{item.name}</span>
                   <span className="mt-auto flex w-full items-center justify-between">
                     <span className="font-mono text-[13px] font-semibold text-foreground">{money(item.price)}</span>
-                    {item.tag && (
-                      <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
-                        {item.tag}
-                      </span>
-                    )}
                   </span>
                 </button>
                 <button

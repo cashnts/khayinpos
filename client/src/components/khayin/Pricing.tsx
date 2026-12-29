@@ -99,11 +99,6 @@ export default function Pricing() {
                       : "border-border bg-white shadow-sm hover:shadow-lg"
                   }`}
                 >
-                  {p.featured && (
-                    <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wide text-white">
-                      Most teashops pick this
-                    </span>
-                  )}
                   <h3 className={`text-lg font-bold tracking-tight ${p.featured ? "text-white" : "text-foreground"}`}>
                     {p.name}
                     {p.perOutlet && (

@@ -15,21 +15,11 @@ export default function Hero() {
       />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white/80 px-3.5 py-1.5 font-mono text-[11px] font-medium text-muted-foreground shadow-sm backdrop-blur">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-              </span>
-              Now onboarding teashops · Founded 2026
-            </span>
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.08, ease }}
-            className="mt-6 text-[2.6rem] font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl"
+            className="text-[2.6rem] font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl"
           >
             The cloud POS for teashops, at a price that{" "}
             <span className="font-serif-accent text-primary">actually fits.</span>
