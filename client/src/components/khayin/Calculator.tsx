@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { Reveal, useMiddleBand } from "./Reveal";
 import DigitRoll from "./DigitRoll";
 import { useLang } from "./i18n";
 
@@ -27,6 +27,9 @@ export default function Calculator() {
     };
   }, [outlets, ordersPerDay]);
 
+  const barsRef = useRef<HTMLDivElement>(null);
+  const barsInView = useMiddleBand(barsRef);
+
   const legacyPct = Math.min(100, (legacyMo / Math.max(legacyMo, khayinMo)) * 100);
   const khayinPct = Math.max(6, (khayinMo / legacyMo) * 100);
 
@@ -41,7 +44,7 @@ export default function Calculator() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.06}>
+        <Reveal>
           <div className="mx-auto mt-12 grid max-w-5xl overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-[1fr_380px]">
             <div className="p-6 sm:p-8">
               <div className="mt-2">
@@ -82,7 +85,7 @@ export default function Calculator() {
                 />
               </div>
 
-              <div className="mt-9 space-y-4">
+              <div ref={barsRef} className="mt-9 space-y-4">
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <span className="text-sm font-medium text-muted-foreground">{t.calcLegacy}</span>
@@ -92,11 +95,10 @@ export default function Calculator() {
                   </div>
                   <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-red-500/10">
                     <motion.div
-                      className="h-full rounded bg-red-400 transition-all duration-500"
+                      className="h-full rounded bg-red-400"
                       initial={{ width: "0%" }}
-                      whileInView={{ width: `${legacyPct}%` }}
-                      viewport={{ once: false, amount: 0.6, margin: "-18% 0px -18% 0px" }}
-                      transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                      animate={{ width: barsInView ? `${legacyPct}%` : "0%" }}
+                      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
                 </div>
@@ -109,11 +111,10 @@ export default function Calculator() {
                   </div>
                   <div className="mt-1.5 h-3.5 overflow-hidden rounded bg-primary/10">
                     <motion.div
-                      className="h-full rounded bg-primary transition-all duration-500"
+                      className="h-full rounded bg-primary"
                       initial={{ width: "0%" }}
-                      whileInView={{ width: `${khayinPct}%` }}
-                      viewport={{ once: false, amount: 0.6, margin: "-18% 0px -18% 0px" }}
-                      transition={{ duration: 1.1, delay: 0.27, ease: [0.22, 1, 0.36, 1] }}
+                      animate={{ width: barsInView ? `${khayinPct}%` : "0%" }}
+                      transition={{ duration: 0.8, delay: barsInView ? 0.12 : 0, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
                 </div>

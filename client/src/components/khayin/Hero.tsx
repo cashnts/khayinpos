@@ -107,18 +107,18 @@ function OrderChip({
         animate={
           active && !reduce
             ? {
-                x: [0, spec.wanderX, 0, -spec.wanderX, 0],
-                y: [0, -spec.wanderY, 0, spec.wanderY, 0],
-                rotate: [spec.rotBase - spec.rotAmp, spec.rotBase + spec.rotAmp, spec.rotBase - spec.rotAmp],
+                x: [0, spec.wanderX * 0.6, 0, -spec.wanderX * 0.6, 0],
+                y: [0, -spec.wanderY * 0.6, 0, spec.wanderY * 0.6, 0],
+                rotate: [spec.rotBase - spec.rotAmp * 0.5, spec.rotBase + spec.rotAmp * 0.5, spec.rotBase - spec.rotAmp * 0.5],
               }
             : { x: 0, y: 0, rotate: spec.rotBase }
         }
         transition={
           active && !reduce
             ? {
-                x: { duration: spec.wanderDur, repeat: Infinity, ease: "easeInOut" },
-                y: { duration: spec.wanderDur * 1.37, repeat: Infinity, ease: "easeInOut" },
-                rotate: { duration: spec.wanderDur * 0.83, repeat: Infinity, ease: "easeInOut" },
+                x: { duration: spec.wanderDur * 1.5, repeat: Infinity, ease: "easeInOut" },
+                y: { duration: spec.wanderDur * 2.05, repeat: Infinity, ease: "easeInOut" },
+                rotate: { duration: spec.wanderDur * 1.25, repeat: Infinity, ease: "easeInOut" },
               }
             : { duration: 0.3 }
         }
@@ -127,10 +127,10 @@ function OrderChip({
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={stage}
-            initial={{ scale: 0.6, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.6, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 320, damping: 17 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease }}
             className={`flex h-6 w-6 items-center justify-center rounded-full ${s.tone}`}
           >
             <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -141,9 +141,9 @@ function OrderChip({
         <span className="h-3 w-px bg-border" />
         <motion.span
           key={stage}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.2, ease }}
           className="text-xs font-semibold text-foreground"
         >
           {label}
@@ -218,12 +218,10 @@ export default function Hero() {
   const ny = useMotionValue(0);
   const gx = useMotionValue(-9999);
   const gy = useMotionValue(-9999);
-  const sx = useSpring(nx, { stiffness: 90, damping: 18, mass: 0.4 });
-  const sy = useSpring(ny, { stiffness: 90, damping: 18, mass: 0.4 });
-  const glowX = useSpring(useTransform(gx, (v) => v - 320), { stiffness: 140, damping: 24 });
-  const glowY = useSpring(useTransform(gy, (v) => v - 320), { stiffness: 140, damping: 24 });
-  const warmX = useSpring(useTransform(gx, (v) => v - 200), { stiffness: 45, damping: 20 });
-  const warmY = useSpring(useTransform(gy, (v) => v - 200), { stiffness: 45, damping: 20 });
+  const sx = useSpring(nx, { stiffness: 55, damping: 20, mass: 0.5 });
+  const sy = useSpring(ny, { stiffness: 55, damping: 20, mass: 0.5 });
+  const glowX = useSpring(useTransform(gx, (v) => v - 320), { stiffness: 90, damping: 26 });
+  const glowY = useSpring(useTransform(gy, (v) => v - 320), { stiffness: 90, damping: 26 });
 
   const onMouseMove = (e: MouseEvent<HTMLElement>) => {
     if (reduce) return;
@@ -244,18 +242,11 @@ export default function Hero() {
       <div className="hero-grid-bg absolute inset-0" aria-hidden />
       {/* Cursor spotlight — pauses naturally with the page; static for reduced motion */}
       {!reduce && (
-        <>
-          <motion.div
-            style={{ x: warmX, y: warmY }}
-            className="pointer-events-none absolute left-0 top-0 hidden h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(217,119,6,0.10),transparent_65%)] lg:block"
-            aria-hidden
-          />
-          <motion.div
-            style={{ x: glowX, y: glowY }}
-            className="pointer-events-none absolute left-0 top-0 hidden h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(14,122,95,0.18),transparent_65%)] lg:block"
-            aria-hidden
-          />
-        </>
+        <motion.div
+          style={{ x: glowX, y: glowY }}
+          className="pointer-events-none absolute left-0 top-0 hidden h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(14,122,95,0.14),transparent_65%)] lg:block"
+          aria-hidden
+        />
       )}
       {/* Floating order chips behind the headline (desktop/tablet edges only) */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
@@ -275,9 +266,9 @@ export default function Hero() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-4xl text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
+            transition={{ duration: 0.5, ease }}
             className={lang === "my" ? "text-[2.05rem] font-extrabold leading-[1.55] text-foreground sm:text-6xl sm:leading-[1.4] lg:text-[4.25rem]" : "text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-7xl sm:leading-[0.98] lg:text-[5.5rem]"}
           >
             {t.heroTitle1}
@@ -286,9 +277,9 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease }}
+            transition={{ duration: 0.5, delay: 0.08, ease }}
             className={`mx-auto mt-6 max-w-xl text-base text-muted-foreground sm:mt-7 sm:text-xl ${lang === "my" ? "leading-relaxed text-balance" : "leading-snug"}`}
           >
             {t.heroSub1}
@@ -297,9 +288,9 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16, ease }}
+            transition={{ duration: 0.5, delay: 0.16, ease }}
             className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
             <a
@@ -319,9 +310,9 @@ export default function Hero() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.22, ease }}
+          transition={{ duration: 0.5, delay: 0.22, ease }}
           className="relative mx-auto mt-14 max-w-5xl sm:mt-20"
         >
           <PosDemo />

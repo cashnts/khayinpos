@@ -1,6 +1,7 @@
 import { Zap, Boxes, BarChart3, Store, Users, ArrowUpRight, Check } from "lucide-react";
+import { useRef } from "react";
 import { motion } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { Reveal, useMiddleBand } from "./Reveal";
 import { useLang } from "./i18n";
 
 function Card({
@@ -32,6 +33,8 @@ function Card({
 
 export default function FeatureBento() {
   const { t, lang } = useLang();
+  const gridRef = useRef<HTMLDivElement>(null);
+  const chartsInView = useMiddleBand(gridRef);
   return (
     <section id="features" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -43,8 +46,9 @@ export default function FeatureBento() {
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          <Reveal className="md:col-span-2">
+        <Reveal amount={0.2} className="mt-12">
+        <div ref={gridRef} className="grid gap-4 md:grid-cols-3">
+          <div className="md:col-span-2">
             <Card
               icon={Zap}
               title={t.fb1t}
@@ -65,9 +69,9 @@ export default function FeatureBento() {
                 </span>
               </div>
             </Card>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.06}>
+          <div>
             <Card
               icon={Boxes}
               title={t.fb2t}
@@ -87,18 +91,17 @@ export default function FeatureBento() {
                       <motion.div
                         className={`h-full rounded-full ${s.warn ? "bg-amber-500" : "bg-primary"}`}
                         initial={{ width: "0%" }}
-                        whileInView={{ width: `${s.pct}%` }}
-                        viewport={{ once: false, amount: 0.6, margin: "-18% 0px -18% 0px" }}
-                        transition={{ duration: 1.1, delay: 0.15 + idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                        animate={{ width: chartsInView ? `${s.pct}%` : "0%" }}
+                        transition={{ duration: 0.8, delay: chartsInView ? idx * 0.08 : 0, ease: [0.22, 1, 0.36, 1] }}
                       />
                     </div>
                   </div>
                 ))}
               </div>
             </Card>
-          </Reveal>
+          </div>
 
-          <Reveal>
+          <div>
             <Card
               icon={BarChart3}
               title={t.fb3t}
@@ -112,17 +115,16 @@ export default function FeatureBento() {
                     className={`w-full origin-bottom rounded-t-md ${i === 7 ? "bg-primary" : "bg-primary/25"}`}
                     style={{ height: `${h}%` }}
                     initial={{ scaleY: 0 }}
-                    whileInView={{ scaleY: 1 }}
-                    viewport={{ once: false, amount: 0.5, margin: "-18% 0px -18% 0px" }}
-                    transition={{ duration: 0.9, delay: 0.15 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                    animate={{ scaleY: chartsInView ? 1 : 0 }}
+                    transition={{ duration: 0.7, delay: chartsInView ? i * 0.05 : 0, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ))}
               </div>
               <p className="mt-2 font-mono text-[11px] text-muted-foreground">{t.fbPeak}</p>
             </Card>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.06}>
+          <div>
             <Card
               icon={Store}
               title={t.fb4t}
@@ -136,9 +138,9 @@ export default function FeatureBento() {
                 {t.fb4link} <ArrowUpRight className="h-4 w-4" />
               </a>
             </Card>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.12}>
+          <div>
             <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Users className="h-5 w-5" />
@@ -154,8 +156,9 @@ export default function FeatureBento() {
                 {t.fb5cta} <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
-          </Reveal>
+          </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

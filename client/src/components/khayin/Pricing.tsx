@@ -77,7 +77,7 @@ export default function Pricing() {
             const featured = FEATURED[i];
             const perOutlet = i === 2;
             return (
-              <Reveal key={plan.name} delay={i * 0.07} className="h-full">
+              <Reveal key={plan.name} className="h-full">
                 <div
                   className={`relative flex h-full flex-col rounded-2xl border p-6 ${
                     featured
@@ -137,7 +137,7 @@ export default function Pricing() {
           })}
         </div>
 
-        <Reveal delay={0.15}>
+        <Reveal>
           <p className="mt-8 text-center text-sm text-muted-foreground">
             {t.pricingFoot} <span className="font-semibold text-foreground">{t.pricingFootBold}</span> {t.pricingFootEnd}
           </p>

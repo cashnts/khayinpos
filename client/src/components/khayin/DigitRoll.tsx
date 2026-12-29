@@ -1,5 +1,6 @@
 import { useMemo, useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useMiddleBand } from "./Reveal";
 
 /*
  * Digit-by-digit price reveal (odometer style).
@@ -25,10 +26,7 @@ export default function DigitRoll({
 }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, {
-    amount: 0.8,
-    margin: "-18% 0px -18% 0px",
-  });
+  const inView = useMiddleBand(ref);
   const chars = useMemo(() => value.split(""), [value]);
 
   if (reduce) {
@@ -63,9 +61,9 @@ export default function DigitRoll({
                 animate={{ y: `${-digit}em` }}
                 transition={{
                   type: "spring",
-                  stiffness: 110,
-                  damping: 20,
-                  delay: 0.15 + place * 0.05,
+                  stiffness: 90,
+                  damping: 24,
+                  delay: 0.25 + place * 0.03,
                 }}
               >
                 {["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (

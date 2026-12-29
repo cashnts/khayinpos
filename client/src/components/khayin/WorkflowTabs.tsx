@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ClipboardList, Rocket, TrendingUp, Check } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { Reveal, useMiddleBand } from "./Reveal";
 import { useLang, type MenuRow, type OrderRow, type StatRow, type WorkflowTab } from "./i18n";
 
 const ICONS = { setup: ClipboardList, sell: Rocket, grow: TrendingUp } as const;
@@ -14,6 +14,8 @@ export default function WorkflowTabs() {
   const [active, setActive] = useState<string>("setup");
   const tabs = t.wfTabs as WorkflowTab[];
   const tab = tabs.find((x) => x.id === active) ?? tabs[0];
+  const contentRef = useRef<HTMLDivElement>(null);
+  const chartsInView = useMiddleBand(contentRef);
 
   const visual = (() => {
     const menuRows = (tab.rows ?? []).filter(isMenuRow);
@@ -82,9 +84,8 @@ export default function WorkflowTabs() {
                 className={`w-full origin-bottom rounded-t-md ${i >= 8 ? "bg-primary" : "bg-primary/25"}`}
                 style={{ height: `${h}%` }}
                 initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                viewport={{ once: false, amount: 0.5, margin: "-18% 0px -18% 0px" }}
-                transition={{ duration: 0.9, delay: 0.15 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                animate={{ scaleY: chartsInView ? 1 : 0 }}
+                transition={{ duration: 0.7, delay: chartsInView ? i * 0.05 : 0, ease: [0.22, 1, 0.36, 1] }}
               />
             ))}
           </div>
@@ -105,7 +106,7 @@ export default function WorkflowTabs() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.06}>
+        <div ref={contentRef}>
           <div className="mt-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="How it works">
             {t.wfTabs.map((x) => {
               const Icon = ICONS[x.id as keyof typeof ICONS];
@@ -142,7 +143,7 @@ export default function WorkflowTabs() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="mx-auto mt-8 grid max-w-5xl items-center gap-6 rounded-2xl border border-border bg-background p-4 sm:gap-8 sm:p-8 lg:grid-cols-2"
               role="tabpanel"
             >
@@ -163,7 +164,7 @@ export default function WorkflowTabs() {
               <div className="rounded-xl bg-muted/60 p-3 sm:p-4">{visual}</div>
             </motion.div>
           </AnimatePresence>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
