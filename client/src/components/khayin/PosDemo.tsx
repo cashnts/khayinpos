@@ -140,7 +140,7 @@ export default function PosDemo() {
             aria-checked={!offline}
             onClick={() => setOffline(false)}
             className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-colors sm:py-1 ${
-              !offline ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground"
+              !offline ? "bg-primary text-white dark:text-primary-foreground" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Wifi className="h-3.5 w-3.5" /> {t.posOnline}
@@ -208,7 +208,7 @@ export default function PosDemo() {
                   type="button"
                   onClick={() => quickAdd(item)}
                   aria-label={`${t.posQuickAdd} ${item.name}`}
-                  className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white shadow transition-all hover:bg-primary focus:opacity-100 sm:h-6 sm:w-6 sm:opacity-0 sm:group-hover:opacity-100"
+                  className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white dark:text-primary-foreground shadow transition-all hover:bg-primary focus:opacity-100 sm:h-6 sm:w-6 sm:opacity-0 sm:group-hover:opacity-100"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -323,7 +323,7 @@ export default function PosDemo() {
                 type="button"
                 onClick={charge}
                 disabled={cart.length === 0}
-                className="mt-3 w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0b6a52] disabled:cursor-not-allowed disabled:opacity-40"
+                className="mt-3 w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-white dark:text-primary-foreground shadow-sm transition-all hover:bg-[#0b6a52] dark:hover:bg-[#5eead4] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {t.posCharge} {money(total)}
               </button>
@@ -415,7 +415,7 @@ export default function PosDemo() {
                       }
                       aria-pressed={on}
                       className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
-                        on ? "bg-primary text-white" : "bg-muted text-foreground hover:bg-accent"
+                        on ? "bg-primary text-white dark:text-primary-foreground" : "bg-muted text-foreground hover:bg-accent"
                       }`}
                     >
                       {tp.name} <span className="font-mono text-[11px] opacity-80">+{money(tp.price)}</span>
@@ -427,7 +427,7 @@ export default function PosDemo() {
               <button
                 type="button"
                 onClick={addSelected}
-                className="mt-6 w-full rounded-xl bg-primary px-4 py-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0b6a52] sm:py-3.5"
+                className="mt-6 w-full rounded-xl bg-primary px-4 py-4 text-sm font-bold text-white dark:text-primary-foreground shadow-sm transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4] sm:py-3.5"
               >
                 {t.posAdd} — {money(selected.price + toppingPrice(toppings))}
               </button>

@@ -53,7 +53,7 @@ export function FinalCta() {
                   />
                   <button
                     type="submit"
-                    className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#0b6a52]"
+                    className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[15px] font-semibold text-white dark:text-primary-foreground transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4]"
                   >
                     {t.ctaButton}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

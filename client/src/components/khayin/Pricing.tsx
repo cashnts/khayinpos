@@ -65,7 +65,7 @@ export default function Pricing() {
                   aria-pressed={currency === c}
                   onClick={() => setCurrency(c)}
                   className={`rounded-md px-3.5 py-2 font-mono text-[13px] font-semibold transition-colors ${
-                    currency === c ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground"
+                    currency === c ? "bg-primary text-white dark:text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {c === "MMK" ? "Ks" : "$"}
@@ -85,7 +85,7 @@ export default function Pricing() {
                 <div
                   className={`relative flex h-full flex-col rounded-2xl border p-6 ${
                     featured
-                      ? "border-primary bg-[#10201a] text-white dark:bg-primary/10 dark:text-foreground"
+                      ? "border-primary bg-[#10201a] text-white dark:text-primary-foreground dark:bg-primary/10 dark:text-foreground"
                       : "border-border bg-card"
                   }`}
                 >
@@ -128,8 +128,8 @@ export default function Pricing() {
                     href="#start"
                     className={`group mt-7 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors ${
                       featured
-                        ? "bg-white text-[#10201a] hover:bg-emerald-50 dark:bg-primary dark:text-white"
-                        : "bg-primary text-white hover:bg-[#0b6a52]"
+                        ? "bg-white text-[#10201a] hover:bg-emerald-50 dark:bg-primary dark:text-primary-foreground"
+                        : "bg-primary text-white dark:text-primary-foreground hover:bg-[#0b6a52] dark:hover:bg-[#5eead4]"
                     }`}
                   >
                     {plan.cta}

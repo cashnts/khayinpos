@@ -65,7 +65,7 @@ export default function PriceProblem() {
                   </span>
                 </li>
               </ul>
-              <div className="flex items-center justify-between gap-4 bg-primary px-5 py-4 text-white">
+              <div className="flex items-center justify-between gap-4 bg-primary px-5 py-4 text-white dark:text-primary-foreground">
                 <p className="text-sm font-bold">KhaYin</p>
                 <p className="font-mono text-2xl font-bold">
                   {money(19)}<span className="text-sm font-medium text-white/80">{t.ppMo}</span>

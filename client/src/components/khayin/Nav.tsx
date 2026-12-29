@@ -7,7 +7,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-2.5" aria-label="KhaYin home">
-      <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-primary text-white shadow-sm">
+      <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-primary text-white dark:text-primary-foreground shadow-sm">
         <Leaf className="h-5 w-5" strokeWidth={2.2} />
       </span>
       <span className={`text-[1.15rem] font-bold tracking-tight ${dark ? "text-white" : "text-foreground"}`}>
@@ -112,7 +112,7 @@ export default function Nav() {
           </a>
           <a
             href="#start"
-            className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4.5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0b6a52] lg:inline-flex"
+            className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4.5 py-2.5 text-sm font-semibold text-white dark:text-primary-foreground shadow-sm transition-all hover:bg-[#0b6a52] dark:hover:bg-[#5eead4] lg:inline-flex"
           >
             {t.startFree}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -143,7 +143,7 @@ export default function Nav() {
           <a
             href="#start"
             onClick={() => setOpen(false)}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white"
+            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white dark:text-primary-foreground"
           >
             {t.startFree} <ArrowRight className="h-4 w-4" />
           </a>

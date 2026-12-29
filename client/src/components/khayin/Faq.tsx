@@ -36,7 +36,7 @@ export default function Faq() {
                       animate={{ rotate: isOpen ? 45 : 0 }}
                       transition={{ duration: 0.2 }}
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
-                        isOpen ? "bg-primary text-white" : "bg-muted text-muted-foreground"
+                        isOpen ? "bg-primary text-white dark:text-primary-foreground" : "bg-muted text-muted-foreground"
                       }`}
                     >
                       <Plus className="h-4 w-4" strokeWidth={2.5} />

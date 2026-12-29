@@ -21,7 +21,7 @@ export default function Founder() {
               <p className="font-semibold text-foreground">{t.founderBody[2]}</p>
             </div>
             <div className="mt-7 flex items-center gap-3.5">
-              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-base font-bold text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-base font-bold text-white dark:text-primary-foreground">
                 KY
               </span>
               <div>

@@ -81,38 +81,38 @@
 }
 
 .dark {
-  --primary: #34b58f;
-  --primary-foreground: #ffffff;
-  --sidebar-primary: #34b58f;
-  --sidebar-primary-foreground: #ffffff;
-  --background: #0c1713;
-  --foreground: #e6efe9;
-  --card: #122019;
-  --card-foreground: #e6efe9;
-  --popover: #122019;
-  --popover-foreground: #e6efe9;
-  --secondary: #16261e;
-  --secondary-foreground: #a9bcb1;
-  --muted: #16261e;
-  --muted-foreground: #9db3a7;
-  --accent: #1a2c23;
-  --accent-foreground: #e6efe9;
+  --primary: #2dd4bf;
+  --primary-foreground: #04211c;
+  --sidebar-primary: #2dd4bf;
+  --sidebar-primary-foreground: #04211c;
+  --background: #0f1419;
+  --foreground: #e8edf2;
+  --card: #171e26;
+  --card-foreground: #e8edf2;
+  --popover: #171e26;
+  --popover-foreground: #e8edf2;
+  --secondary: #1d2631;
+  --secondary-foreground: #aeb9c6;
+  --muted: #1d2631;
+  --muted-foreground: #9aa8b8;
+  --accent: #22303d;
+  --accent-foreground: #e8edf2;
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: #22362c;
-  --input: #2a4235;
-  --ring: #34b58f;
+  --border: #26313e;
+  --input: #2e3d4d;
+  --ring: #2dd4bf;
   --chart-1: #7fb8a4;
-  --chart-2: #34b58f;
-  --chart-3: #095c48;
-  --chart-4: #d97706;
-  --chart-5: #10201a;
-  --sidebar: #122019;
-  --sidebar-foreground: #e6efe9;
-  --sidebar-accent: #1a2c23;
-  --sidebar-accent-foreground: #0e7a5f;
+  --chart-2: #2dd4bf;
+  --chart-3: #14b8a6;
+  --chart-4: #f59e0b;
+  --chart-5: #171e26;
+  --sidebar: #171e26;
+  --sidebar-foreground: #e8edf2;
+  --sidebar-accent: #22303d;
+  --sidebar-accent-foreground: #2dd4bf;
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: #34b58f;
+  --sidebar-ring: #2dd4bf;
 }
 
 @layer base {
@@ -164,6 +164,11 @@
     background-size: 56px 56px;
     -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
     mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
+  }
+  .dark .hero-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(232, 237, 242, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(232, 237, 242, 0.035) 1px, transparent 1px);
   }
   @media (prefers-reduced-motion: reduce) {
     html {

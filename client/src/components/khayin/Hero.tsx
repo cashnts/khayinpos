@@ -225,7 +225,7 @@ export default function Hero() {
           >
             <a
               href="#start"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#0b6a52] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-base font-bold text-white dark:text-primary-foreground transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4] sm:w-auto"
             >
               {t.heroCta1}
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
