@@ -1,5 +1,5 @@
 import { BadgeDollarSign, HandCoins, MonitorSmartphone, FileX2 } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { money } from "./data";
 
 const ROWS = [
@@ -17,8 +17,7 @@ export default function PriceProblem() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <Eyebrow>The problem</Eyebrow>
-            <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+            <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
               Priced for chains.
               <br />
               <span className="font-serif-accent font-normal text-primary">Paid by teashops.</span>

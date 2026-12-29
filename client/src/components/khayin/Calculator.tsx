@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { money } from "./data";
 
 const KHAYIN_PER_OUTLET = 19;
@@ -31,8 +31,7 @@ export default function Calculator() {
     <section id="calculator" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>Savings calculator</Eyebrow>
-          <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+          <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
             Run your numbers.
             <br />
             <span className="font-serif-accent font-normal text-primary">Keep the difference.</span>
@@ -113,7 +112,7 @@ export default function Calculator() {
             </div>
 
             <div className="flex flex-col justify-center bg-[#10201a] p-6 text-white sm:p-8">
-              <p className="eyebrow text-emerald-300/80">You keep, per year</p>
+              <p className="text-sm font-semibold text-emerald-300/90">You keep, per year</p>
               <p className="mt-3 font-mono text-[2.6rem] font-bold leading-none tracking-tight">
                 {money(savedYear)}
               </p>

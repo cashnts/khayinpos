@@ -1,5 +1,5 @@
 import { Zap, Boxes, BarChart3, Store, Users, ArrowUpRight, Check } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal } from "./Reveal";
 
 function Card({
   icon: Icon,
@@ -33,8 +33,7 @@ export default function FeatureBento() {
     <section id="features" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>Features</Eyebrow>
-          <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+          <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
             Built for the counter.
             <br />
             <span className="font-serif-accent font-normal text-primary">Nothing else.</span>

@@ -18,7 +18,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease }}
-            className="text-[3.4rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-foreground sm:text-7xl lg:text-[5.5rem]"
+            className="text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-7xl sm:leading-[0.98] lg:text-[5.5rem]"
           >
             POS for teashops.
             <br />
@@ -29,7 +29,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12, ease }}
-            className="mx-auto mt-7 max-w-xl text-lg leading-snug text-muted-foreground sm:text-xl"
+            className="mx-auto mt-6 max-w-xl text-base leading-snug text-muted-foreground sm:mt-7 sm:text-xl"
           >
             Sugar, ice, toppings — built in.
             <br />

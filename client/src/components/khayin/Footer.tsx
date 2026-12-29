@@ -116,7 +116,7 @@ export default function Footer() {
           <div className="flex gap-14">
             {cols.map((c) => (
               <nav key={c.title} aria-label={c.title}>
-                <h3 className="eyebrow text-muted-foreground">{c.title}</h3>
+                <h3 className="text-sm font-bold text-foreground">{c.title}</h3>
                 <ul className="mt-4 space-y-2.5">
                   {c.links.map((l) => (
                     <li key={l.label}>

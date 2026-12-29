@@ -22,12 +22,3 @@ export function Reveal({
     </motion.div>
   );
 }
-
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="eyebrow flex items-center justify-center gap-2 text-primary">
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
-      {children}
-    </p>
-  );
-}

@@ -157,12 +157,6 @@
     font-weight: 400;
     letter-spacing: -0.01em;
   }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
   .hero-grid-bg {
     background-image:
       linear-gradient(to right, rgba(16, 32, 26, 0.045) 1px, transparent 1px),

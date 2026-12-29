@@ -125,15 +125,17 @@ export default function PosDemo() {
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-[0_24px_60px_-24px_rgba(16,32,26,0.25)]">
       {/* Window chrome */}
-      <div className="flex items-center gap-3 border-b border-border bg-[#f7f8f3] px-4 py-2.5">
-        <span className="flex gap-1.5" aria-hidden>
+      <div className="flex items-center gap-2.5 border-b border-border bg-[#f7f8f3] px-3 py-2.5 sm:gap-3 sm:px-4">
+        <span className="hidden shrink-0 gap-1.5 min-[420px]:flex" aria-hidden>
           <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
           <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
           <span className="h-3 w-3 rounded-full bg-[#28c840]" />
         </span>
-        <span className="font-mono text-xs text-muted-foreground">pos.khayin.app — Sugarlane Tea, Counter 1</span>
+        <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
+          <span className="hidden sm:inline">pos.khayin.app — </span>Sugarlane Tea, Counter 1
+        </span>
         <div
-          className="ml-auto inline-flex items-center rounded-md border border-border bg-white p-0.5"
+          className="ml-auto inline-flex shrink-0 items-center rounded-md border border-border bg-white p-0.5"
           role="radiogroup"
           aria-label="Connection preview"
         >
@@ -142,7 +144,7 @@ export default function PosDemo() {
             role="radio"
             aria-checked={!offline}
             onClick={() => setOffline(false)}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-colors sm:py-1 ${
               !offline ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -153,7 +155,7 @@ export default function PosDemo() {
             role="radio"
             aria-checked={offline}
             onClick={() => setOffline(true)}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-colors sm:py-1 ${
               offline ? "bg-amber-500 text-white" : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -164,8 +166,12 @@ export default function PosDemo() {
 
       <div className="grid md:grid-cols-[1fr_300px]">
         {/* Menu side */}
-        <div className="p-4 sm:p-5">
-          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Menu categories">
+        <div className="p-3.5 sm:p-5">
+          <div
+            className="-mx-3.5 flex items-center gap-2 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0"
+            role="tablist"
+            aria-label="Menu categories"
+          >
             {MENU_CATEGORIES.map((cat) => (
               <button
                 key={cat}
@@ -173,7 +179,7 @@ export default function PosDemo() {
                 role="tab"
                 aria-selected={category === cat}
                 onClick={() => setCategory(cat)}
-                className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
+                className={`shrink-0 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:py-1.5 ${
                   category === cat
                     ? "bg-foreground text-white"
                     : "bg-muted text-muted-foreground hover:bg-accent hover:text-foreground"
@@ -207,7 +213,7 @@ export default function PosDemo() {
                   type="button"
                   onClick={() => quickAdd(item)}
                   aria-label={`Quick add ${item.name}`}
-                  className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-foreground text-white opacity-0 shadow transition-opacity hover:bg-primary group-hover:opacity-100 focus:opacity-100"
+                  className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-white shadow transition-all hover:bg-primary focus:opacity-100 sm:h-6 sm:w-6 sm:opacity-0 sm:group-hover:opacity-100"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -261,7 +267,7 @@ export default function PosDemo() {
                       type="button"
                       onClick={() => changeQty(line.key, -1)}
                       aria-label={`Decrease quantity of ${line.item.name}`}
-                      className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-white text-foreground hover:bg-accent"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-foreground hover:bg-accent sm:h-6 sm:w-6"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
@@ -270,7 +276,7 @@ export default function PosDemo() {
                       type="button"
                       onClick={() => changeQty(line.key, 1)}
                       aria-label={`Increase quantity of ${line.item.name}`}
-                      className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-white text-foreground hover:bg-accent"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white text-foreground hover:bg-accent sm:h-6 sm:w-6"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -278,7 +284,7 @@ export default function PosDemo() {
                       type="button"
                       onClick={() => setCart((c) => c.filter((l) => l.key !== line.key))}
                       aria-label={`Remove ${line.item.name}`}
-                      className="ml-auto flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-600"
+                      className="ml-auto flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-600 sm:h-6 sm:w-6"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -347,7 +353,7 @@ export default function PosDemo() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
               transition={{ type: "spring", damping: 28, stiffness: 320 }}
-              className="w-full max-w-md rounded-t-2xl bg-white p-5 shadow-2xl sm:rounded-2xl"
+              className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:p-5 sm:pb-5"
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
@@ -361,13 +367,13 @@ export default function PosDemo() {
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="rounded-full px-2.5 py-1 text-xs font-semibold text-muted-foreground hover:bg-accent hover:text-foreground"
+                  className="flex min-h-9 items-center rounded-full px-3 text-xs font-semibold text-muted-foreground hover:bg-accent hover:text-foreground sm:min-h-0 sm:px-2.5 sm:py-1"
                 >
                   Cancel
                 </button>
               </div>
 
-              <p className="eyebrow mt-5 text-muted-foreground">Sugar level</p>
+              <p className="mt-5 text-sm font-bold text-foreground">Sugar level</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {SUGAR_LEVELS.map((s) => (
                   <button
@@ -375,7 +381,7 @@ export default function PosDemo() {
                     type="button"
                     onClick={() => setSugar(s)}
                     aria-pressed={sugar === s}
-                    className={`rounded-full px-3.5 py-2 font-mono text-[13px] font-semibold transition-colors ${
+                    className={`min-h-10 rounded-full px-3.5 py-2 font-mono text-[13px] font-semibold transition-colors sm:min-h-0 ${
                       sugar === s ? "bg-foreground text-white" : "bg-muted text-foreground hover:bg-accent"
                     }`}
                   >
@@ -384,7 +390,7 @@ export default function PosDemo() {
                 ))}
               </div>
 
-              <p className="eyebrow mt-5 text-muted-foreground">Ice</p>
+              <p className="mt-5 text-sm font-bold text-foreground">Ice</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {ICE_LEVELS.map((s) => (
                   <button
@@ -392,7 +398,7 @@ export default function PosDemo() {
                     type="button"
                     onClick={() => setIce(s)}
                     aria-pressed={ice === s}
-                    className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                    className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
                       ice === s ? "bg-foreground text-white" : "bg-muted text-foreground hover:bg-accent"
                     }`}
                   >
@@ -401,7 +407,7 @@ export default function PosDemo() {
                 ))}
               </div>
 
-              <p className="eyebrow mt-5 text-muted-foreground">Toppings</p>
+              <p className="mt-5 text-sm font-bold text-foreground">Toppings</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {TOPPINGS.map((t) => {
                   const on = toppings.includes(t.id);
@@ -413,7 +419,7 @@ export default function PosDemo() {
                         setToppings((prev) => (on ? prev.filter((x) => x !== t.id) : [...prev, t.id]))
                       }
                       aria-pressed={on}
-                      className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                      className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
                         on ? "bg-primary text-white" : "bg-muted text-foreground hover:bg-accent"
                       }`}
                     >
@@ -426,7 +432,7 @@ export default function PosDemo() {
               <button
                 type="button"
                 onClick={addSelected}
-                className="mt-6 w-full rounded-xl bg-primary px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0b6a52]"
+                className="mt-6 w-full rounded-xl bg-primary px-4 py-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0b6a52] sm:py-3.5"
               >
                 Add to order — {money(selected.price + toppingPrice(toppings))}
               </button>

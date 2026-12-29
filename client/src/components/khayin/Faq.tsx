@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { FAQS } from "./data";
 
 export default function Faq() {
@@ -11,8 +11,7 @@ export default function Faq() {
     <section id="faq" className="scroll-mt-24 border-t border-border bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Reveal className="text-center">
-          <Eyebrow>FAQ</Eyebrow>
-          <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+          <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
             Straight answers.
             <br />
             <span className="font-serif-accent font-normal text-primary">No fine print.</span>

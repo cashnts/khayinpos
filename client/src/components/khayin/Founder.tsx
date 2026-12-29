@@ -1,5 +1,5 @@
 import { Quote } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { TESTIMONIALS } from "./data";
 
 export default function Founder() {
@@ -8,8 +8,7 @@ export default function Founder() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr]">
           <Reveal>
-            <Eyebrow>Founded 2026</Eyebrow>
-            <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+            <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
               One founder.
               <br />
               <span className="font-serif-accent font-normal text-primary">One promise.</span>

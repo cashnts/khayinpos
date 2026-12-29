@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ClipboardList, Rocket, TrendingUp, Check } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal } from "./Reveal";
 
 const TABS = [
   {
@@ -46,10 +46,17 @@ const TABS = [
           { no: "#1049", item: "Taro Milk Tea · 30% · no ice · +pudding", status: "Making", tone: "bg-amber-100 text-amber-800" },
           { no: "#1050", item: "Mango Green Tea · 70% · regular ice", status: "Queued", tone: "bg-stone-200 text-stone-700" },
         ].map((r) => (
-          <div key={r.no} className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3">
+          <div
+            key={r.no}
+            className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-border bg-white px-4 py-3"
+          >
             <span className="font-mono text-sm font-bold text-foreground">{r.no}</span>
-            <span className="flex-1 truncate text-[13px] text-muted-foreground">{r.item}</span>
-            <span className={`rounded px-2 py-1 font-mono text-[11px] font-bold ${r.tone}`}>{r.status}</span>
+            <span className="min-w-0 flex-1 basis-full text-[13px] text-muted-foreground sm:basis-auto sm:truncate">
+              {r.item}
+            </span>
+            <span className={`ml-auto rounded px-2 py-1 font-mono text-[11px] font-bold sm:ml-0 ${r.tone}`}>
+              {r.status}
+            </span>
           </div>
         ))}
         <p className="flex items-center gap-1.5 pt-1 font-mono text-[11px] text-primary">
@@ -66,7 +73,7 @@ const TABS = [
     body: "Best sellers, rush hours, low stock — at a glance.",
     points: ["Hourly sales reports", "Multi-outlet dashboard"],
     visual: (
-      <div className="grid grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-3">
         {[
           { label: "Today", value: "$1,284", delta: "+12%" },
           { label: "Avg. ticket", value: "$8.40", delta: "+4%" },
@@ -78,7 +85,10 @@ const TABS = [
             <p className="font-mono text-[11px] font-semibold text-primary">{s.delta}</p>
           </div>
         ))}
-        <div className="col-span-3 flex items-end gap-1.5 rounded-xl border border-border bg-white px-4 pb-3 pt-4" aria-hidden>
+        <div
+          className="flex items-end gap-1.5 rounded-xl border border-border bg-white px-4 pb-3 pt-4 min-[420px]:col-span-3"
+          aria-hidden
+        >
           {[30, 45, 38, 60, 52, 78, 70, 92, 84, 100].map((h, i) => (
             <div key={i} className={`w-full rounded-t-md ${i >= 8 ? "bg-primary" : "bg-primary/25"}`} style={{ height: `${h * 0.5}px` }} />
           ))}
@@ -96,8 +106,7 @@ export default function WorkflowTabs() {
     <section id="how" className="scroll-mt-24 border-y border-border bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+          <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
             Live by afternoon.
             <br />
             <span className="font-serif-accent font-normal text-primary">Selling by lunch.</span>
@@ -132,7 +141,7 @@ export default function WorkflowTabs() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              className="mx-auto mt-8 grid max-w-5xl items-center gap-8 rounded-2xl border border-border bg-background p-6 sm:p-8 lg:grid-cols-2"
+              className="mx-auto mt-8 grid max-w-5xl items-center gap-6 rounded-2xl border border-border bg-background p-4 sm:gap-8 sm:p-8 lg:grid-cols-2"
               role="tabpanel"
             >
               <div>
@@ -149,7 +158,7 @@ export default function WorkflowTabs() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl bg-[#f2f4ec] p-4">{tab.visual}</div>
+              <div className="rounded-xl bg-[#f2f4ec] p-3 sm:p-4">{tab.visual}</div>
             </motion.div>
           </AnimatePresence>
         </Reveal>
