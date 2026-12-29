@@ -1,25 +1,30 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import Nav from "@/components/khayin/Nav";
+import Hero from "@/components/khayin/Hero";
+import PriceProblem from "@/components/khayin/PriceProblem";
+import FeatureBento from "@/components/khayin/FeatureBento";
+import WorkflowTabs from "@/components/khayin/WorkflowTabs";
+import Calculator from "@/components/khayin/Calculator";
+import Founder from "@/components/khayin/Founder";
+import Pricing from "@/components/khayin/Pricing";
+import Faq from "@/components/khayin/Faq";
+import Footer, { FinalCta } from "@/components/khayin/Footer";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
-
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-background font-sans text-foreground">
+      <Nav />
       <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+        <Hero />
+        <PriceProblem />
+        <FeatureBento />
+        <WorkflowTabs />
+        <Calculator />
+        <Founder />
+        <Pricing />
+        <Faq />
+        <FinalCta />
       </main>
+      <Footer />
     </div>
   );
 }
