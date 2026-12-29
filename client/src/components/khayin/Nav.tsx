@@ -4,6 +4,63 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLang } from "./i18n";
 import { useTheme } from "@/contexts/ThemeContext";
 
+type NavLink = { label: string; href: string };
+
+function NavDropdown({
+  label,
+  links,
+  open,
+  onToggle,
+  onClose,
+  reduce,
+}: {
+  label: string;
+  links: NavLink[];
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  reduce: boolean | null;
+}) {
+  return (
+    <>
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={onToggle}
+        className="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+      >
+        {label}
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="menu"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute left-1/2 top-[calc(100%+8px)] w-48 -translate-x-1/2 rounded-xl border border-border bg-card p-1.5 shadow-lg"
+          >
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                role="menuitem"
+                onClick={onClose}
+                className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+              >
+                {l.label}
+              </a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-2.5" aria-label="KhaYin home">
@@ -75,8 +132,8 @@ export default function Nav() {
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [utilityOpen, setUtilityOpen] = useState(false);
-  const utilityRef = useRef<HTMLDivElement>(null);
+  const [openMenu, setOpenMenu] = useState<"product" | "more" | null>(null);
+  const navMenusRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -86,14 +143,18 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
-    if (!utilityOpen) return;
+    setOpenMenu(null);
+  }, [lang]);
+
+  useEffect(() => {
+    if (!openMenu) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (utilityRef.current && !utilityRef.current.contains(event.target as Node)) {
-        setUtilityOpen(false);
+      if (navMenusRef.current && !navMenusRef.current.contains(event.target as Node)) {
+        setOpenMenu(null);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setUtilityOpen(false);
+      if (event.key === "Escape") setOpenMenu(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -101,10 +162,14 @@ export default function Nav() {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [utilityOpen]);
+  }, [openMenu]);
 
   const primaryLinks = t.nav.slice(0, 4);
   const secondaryLinks = t.nav.slice(4);
+  const isMy = lang === "my";
+  const productLinks = t.nav.slice(0, 4);
+  const pricingLink = t.nav[4];
+  const moreLinks = t.nav.slice(5);
 
   return (
     <header
@@ -115,50 +180,61 @@ export default function Nav() {
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 sm:px-6 lg:px-8">
         <Logo />
         <nav className="hidden min-w-0 items-center justify-center gap-1 lg:flex" aria-label="Primary">
-          {primaryLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              {l.label}
-            </a>
-          ))}
-          <div className="relative" ref={utilityRef}>
-            <button
-              type="button"
-              aria-haspopup="menu"
-              aria-expanded={utilityOpen}
-              onClick={() => setUtilityOpen((v) => !v)}
-              className="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              {lang === "my" ? "နောက်ထပ်" : "More"}
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${utilityOpen ? "rotate-180" : ""}`} />
-            </button>
-            <AnimatePresence>
-              {utilityOpen && (
-                <motion.div
-                  role="menu"
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute left-1/2 top-[calc(100%+8px)] w-44 -translate-x-1/2 rounded-xl border border-border bg-card p-1.5 shadow-lg"
-                >
-                  {secondaryLinks.map((l) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      role="menuitem"
-                      onClick={() => setUtilityOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-                    >
-                      {l.label}
-                    </a>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+          <div className="flex items-center gap-1" ref={navMenusRef}>
+            {isMy ? (
+              <>
+                <div className="relative">
+                  <NavDropdown
+                    label="ထုတ်ကုန်"
+                    links={productLinks}
+                    open={openMenu === "product"}
+                    onToggle={() => setOpenMenu((v) => (v === "product" ? null : "product"))}
+                    onClose={() => setOpenMenu(null)}
+                    reduce={reduce}
+                  />
+                </div>
+                {pricingLink && (
+                  <a
+                    href={pricingLink.href}
+                    className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  >
+                    {pricingLink.label}
+                  </a>
+                )}
+                <div className="relative">
+                  <NavDropdown
+                    label="နောက်ထပ်"
+                    links={moreLinks}
+                    open={openMenu === "more"}
+                    onToggle={() => setOpenMenu((v) => (v === "more" ? null : "more"))}
+                    onClose={() => setOpenMenu(null)}
+                    reduce={reduce}
+                  />
+                </div>
+              </>
+            ) : (
+              <>
+                {primaryLinks.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+                <div className="relative">
+                  <NavDropdown
+                    label="More"
+                    links={secondaryLinks}
+                    open={openMenu === "more"}
+                    onToggle={() => setOpenMenu((v) => (v === "more" ? null : "more"))}
+                    onClose={() => setOpenMenu(null)}
+                    reduce={reduce}
+                  />
+                </div>
+              </>
+            )}
           </div>
         </nav>
         <div className="flex min-w-0 items-center justify-end gap-1 sm:gap-1.5">
