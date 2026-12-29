@@ -44,7 +44,7 @@ export default function Calculator() {
     <section id="calculator" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+          <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
             {t.calcTitle1}
             <br />
             <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.calcTitle2}</span>
@@ -94,7 +94,7 @@ export default function Calculator() {
 
               <div className="mt-9 space-y-4">
                 <div>
-                  <div className="flex items-baseline justify-between gap-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <span className="text-sm font-medium text-muted-foreground">{t.calcLegacy}</span>
                     <span className="font-mono text-sm font-semibold text-red-600 dark:text-red-400">
                       {money(legacyMo)}{t.calcMo} · {money(legacyYear)}{t.calcYr}
@@ -108,7 +108,7 @@ export default function Calculator() {
                   </div>
                 </div>
                 <div>
-                  <div className="flex items-baseline justify-between gap-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <span className="text-sm font-semibold text-foreground">KhaYin</span>
                     <span className="font-mono text-sm font-bold text-primary">
                       {money(khayinMo)}{t.calcMo} · {money(khayinYear)}{t.calcYr}
@@ -126,7 +126,7 @@ export default function Calculator() {
 
             <div className="flex flex-col justify-center bg-[#10201a] p-6 text-white dark:bg-muted/40 sm:p-8">
               <p className="text-sm font-semibold text-emerald-300/90">{t.calcKeepYear}</p>
-              <p className="mt-3 font-mono text-[2.6rem] font-bold leading-none tracking-tight">
+              <p className="mt-3 font-mono text-[2.15rem] font-bold leading-[1.15] tracking-tight sm:text-[2.6rem]">
                 <AnimatedMoney value={savedYear} fmt={money} />
               </p>
               <p className="mt-3 text-sm text-white/70">{t.calcBack}</p>

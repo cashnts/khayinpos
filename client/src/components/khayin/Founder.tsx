@@ -10,12 +10,12 @@ export default function Founder() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1fr]">
           <Reveal>
-            <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+            <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
               {t.founderTitle1}
               <br />
               <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.founderTitle2}</span>
             </h2>
-            <div className="mt-6 max-w-md space-y-4 text-lg leading-snug text-muted-foreground">
+            <div className="mt-6 max-w-md space-y-4 text-lg leading-relaxed text-muted-foreground">
               <p>{t.founderBody[0]}</p>
               <p>{t.founderBody[1]}</p>
               <p className="font-semibold text-foreground">{t.founderBody[2]}</p>

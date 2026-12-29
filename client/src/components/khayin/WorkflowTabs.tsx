@@ -16,12 +16,12 @@ export default function WorkflowTabs() {
       return (
         <div className="space-y-2.5">
           {tab.rows.map((r) => (
-            <div key={r.name} className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3">
+            <div key={r.name} className="flex items-start justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
               <div>
                 <p className="text-sm font-semibold text-foreground">{r.name}</p>
-                <p className="font-mono text-[11px] text-muted-foreground">{r.meta}</p>
+                <p className="text-[11px] leading-relaxed text-muted-foreground">{r.meta}</p>
               </div>
-              <span className="font-mono text-sm font-semibold text-foreground">{money(r.price)}</span>
+              <span className="shrink-0 font-mono text-sm font-semibold text-foreground">{money(r.price)}</span>
             </div>
           ))}
           <p className="flex items-center gap-1.5 pt-1 font-mono text-[11px] text-primary">
@@ -89,7 +89,7 @@ export default function WorkflowTabs() {
     <section id="how" className="scroll-mt-24 border-y border-border bg-card py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+          <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
             {t.wfTitle1}
             <br />
             <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.wfTitle2}</span>
@@ -138,8 +138,8 @@ export default function WorkflowTabs() {
               role="tabpanel"
             >
               <div>
-                <h3 className="text-3xl font-extrabold tracking-tight text-foreground">{tab.title}</h3>
-                <p className="mt-3 text-lg leading-snug text-muted-foreground">{tab.body}</p>
+                <h3 className={`text-3xl font-extrabold tracking-tight text-foreground ${lang === "my" ? "text-balance !leading-[1.5]" : ""}`}>{tab.title}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{tab.body}</p>
                 <ul className="mt-5 space-y-2.5">
                   {tab.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5 text-sm text-foreground">

@@ -13,7 +13,7 @@ export default function Pricing() {
     <section id="pricing" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+          <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
             {t.pricingTitle1}
             <br />
             <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.pricingTitle2}</span>
@@ -101,7 +101,7 @@ export default function Pricing() {
                     >
                       {money(price)}
                     </span>
-                    <span className={`ml-1.5 text-sm ${featured ? "text-white/60 dark:text-muted-foreground" : "text-muted-foreground"}`}>
+                    <span className={`ml-1.5 whitespace-nowrap text-sm ${featured ? "text-white/60 dark:text-muted-foreground" : "text-muted-foreground"}`}>
                       {t.pricingMo}{yearly ? t.pricingYearlySuffix : ""}
                     </span>
                   </p>

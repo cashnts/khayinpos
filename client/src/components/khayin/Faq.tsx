@@ -12,7 +12,7 @@ export default function Faq() {
     <section id="faq" className="scroll-mt-24 border-t border-border bg-card py-20 sm:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Reveal className="text-center">
-          <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+          <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
             {t.faqTitle1}
             <br />
             <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.faqTitle2}</span>
@@ -51,7 +51,7 @@ export default function Faq() {
                         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6">{f.a}</p>
+                        <p className="px-5 pb-5 text-sm leading-[1.75] text-muted-foreground sm:px-6">{f.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>

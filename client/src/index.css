@@ -138,23 +138,6 @@
     text-rendering: optimizeLegibility;
     transition: background-color 0.35s ease, color 0.35s ease;
   }
-  html[lang="my"] body {
-    line-height: 1.65;
-  }
-  html[lang="my"] h1,
-  html[lang="my"] h2,
-  html[lang="my"] h3 {
-    line-height: 1.55;
-    letter-spacing: 0;
-  }
-  @media (max-width: 639px) {
-    html[lang="my"] h1 {
-      font-size: 2.05rem;
-    }
-    html[lang="my"] h2 {
-      font-size: 1.85rem;
-    }
-  }
   ::selection {
     background: #0e7a5f;
     color: #fff;
@@ -237,5 +220,33 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
+  }
+}
+
+/* Myanmar: Burmese glyphs need taller line boxes. Kept unlayered so these
+   beat Tailwind's layered text-size utilities on mobile headings. */
+html[lang="my"] body {
+  line-height: 1.65;
+}
+html[lang="my"] h1,
+html[lang="my"] h2,
+html[lang="my"] h3 {
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+@media (max-width: 639px) {
+  html[lang="my"] h1 {
+    font-size: 1.9rem;
+    line-height: 1.45;
+  }
+  html[lang="my"] h2 {
+    font-size: 1.7rem;
+    line-height: 1.5;
+  }
+  html[lang="my"] h3 {
+    line-height: 1.5;
+  }
+  html[lang="my"] p {
+    line-height: 1.7;
   }
 }

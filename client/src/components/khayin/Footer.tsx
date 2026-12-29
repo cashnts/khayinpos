@@ -32,7 +32,7 @@ export function FinalCta() {
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white shadow-lg">
               <Leaf className="h-6 w-6" strokeWidth={2.2} />
             </span>
-            <h2 className="mt-6 text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+            <h2 className={`mt-6 text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl ${lang === "my" ? "text-balance !leading-[1.55]" : ""}`}>
               {t.ctaTitle1}
               <br />
               <span className={lang === "my" ? "font-normal text-emerald-300" : "font-serif-accent font-normal text-emerald-300"}>{t.ctaTitle2}</span>

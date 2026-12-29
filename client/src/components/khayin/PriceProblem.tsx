@@ -13,12 +13,12 @@ export default function PriceProblem() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <h2 className="text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05]">
+            <h2 className={`text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl sm:leading-[1.05] ${lang === "my" ? "!leading-[1.55]" : ""} ${lang === "my" ? "text-balance" : ""}`}>
               {t.ppTitle1}
               <br />
               <span className={lang === "my" ? "font-normal text-primary" : "font-serif-accent font-normal text-primary"}>{t.ppTitle2}</span>
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-snug text-muted-foreground">
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
               {t.ppBody}
             </p>
             <ul className="mt-8 space-y-4">
@@ -42,10 +42,10 @@ export default function PriceProblem() {
 
           <Reveal delay={0.12}>
             <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
-              <div className="flex items-center gap-2 border-b border-border bg-muted/60 px-5 py-3.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border bg-muted/60 px-5 py-3.5">
                 <BadgeDollarSign className="h-4.5 w-4.5 text-primary" />
                 <h3 className="text-sm font-bold text-foreground">{t.ppCardTitle}</h3>
-                <span className="ml-auto font-mono text-[11px] text-muted-foreground">{t.ppPerMonth}</span>
+                <span className="ml-auto font-mono text-[11px] leading-relaxed text-muted-foreground">{t.ppPerMonth}</span>
               </div>
               <ul className="divide-y divide-border px-5">
                 {ROW_VALUES.map((v, i) => (
