@@ -7,7 +7,7 @@ export type Currency = "MMK" | "USD";
 
 // Indicative mid-market rate (~2,100 MMK per US$1 in late Dec 2026, e.g. Wise/XE).
 // Used only to display equivalent Ks prices — not an official or guaranteed rate.
-export const USD_TO_MMK = 2100;
+export const USD_TO_MMK = 5000;
 
 // Locale copy lives in client/src/locales/en.json and my.json.
 // `Dict` is the English shape; Burmese must match it (see
