@@ -94,13 +94,11 @@
   "fbTitle1": "Built for the counter.",
   "fbTitle2": "Nothing else.",
   "fb1t": "Two-tap ordering",
-  "fb1b": "Sugar, ice, toppings — set up your way, one tap deep.",
+  "fb1b": "Each item shows only the options it offers. Traditional tea? Pick a style — no extra modifiers.",
   "fbChips": [
-    "Sugar 30%",
-    "Less ice",
-    "+ Boba",
-    "+ Cheese foam",
-    "Large"
+    "Cho Seint",
+    "Pone Mhan",
+    "Pot Seint"
   ],
   "fbAdded": "Added in 1.8s",
   "fb2t": "Stock alerts",
@@ -152,12 +150,12 @@
         },
         {
           "name": "Ei Kyar Kway",
-          "meta": "Youtiao",
+          "meta": "",
           "price": 0.4
         },
         {
           "name": "Htat Ta Yar",
-          "meta": "Paratha",
+          "meta": "",
           "price": 0.6
         }
       ],
@@ -177,17 +175,17 @@
           "no": "#1048",
           "item": "Tea · Cho Seint",
           "status": "Ready",
-          "tone": "bg-emerald-100 text-emerald-800"
+          "tone": "bg-primary/10 text-primary"
         },
         {
           "no": "#1049",
-          "item": "Ei Kyar Kway · Youtiao",
+          "item": "Ei Kyar Kway",
           "status": "Making",
           "tone": "bg-amber-100 text-amber-800"
         },
         {
           "no": "#1050",
-          "item": "Htat Ta Yar · Paratha",
+          "item": "Htat Ta Yar",
           "status": "Queued",
           "tone": "bg-muted text-muted-foreground"
         }
@@ -411,8 +409,8 @@
     "htat-ta-yar": "Htat Ta Yar"
   },
   "menuDescriptions": {
-    "ei-kyar-kway": "Youtiao",
-    "htat-ta-yar": "Paratha"
+    "ei-kyar-kway": "",
+    "htat-ta-yar": ""
   },
   "menuOptions": {
     "cho-seint": "Cho Seint",

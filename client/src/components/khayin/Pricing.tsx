@@ -41,7 +41,7 @@ export default function Pricing() {
                   >
                     {isYear ? t.pricingYearly : t.pricingMonthly}
                     {isYear && (
-                      <span className={`ml-1.5 font-mono text-[11px] ${on ? "text-emerald-300 dark:text-primary" : "text-primary"}`}>
+                      <span className={`ml-1.5 font-mono text-[11px] ${on ? "text-amber-200 dark:text-primary" : "text-primary"}`}>
                         −20%
                       </span>
                     )}
@@ -81,7 +81,7 @@ export default function Pricing() {
                 <div
                   className={`relative flex h-full flex-col rounded-2xl border p-6 ${
                     featured
-                      ? "border-primary bg-[#10201a] text-white dark:text-primary-foreground dark:bg-primary/10 dark:text-foreground"
+                      ? "border-primary bg-foreground text-background dark:bg-primary/10 dark:text-foreground"
                       : "border-border bg-card"
                   }`}
                 >
@@ -113,7 +113,7 @@ export default function Pricing() {
                         className={`flex items-start gap-2.5 text-sm ${featured ? "text-white/85 dark:text-foreground" : "text-foreground"}`}
                       >
                         <Check
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? "text-emerald-300 dark:text-primary" : "text-primary"}`}
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? "text-amber-200 dark:text-primary" : "text-primary"}`}
                           strokeWidth={3}
                         />
                         {f}
@@ -124,8 +124,8 @@ export default function Pricing() {
                     href="#start"
                     className={`cta-feedback group mt-7 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors ${
                       featured
-                        ? "bg-white text-[#10201a] hover:bg-emerald-50 dark:bg-primary dark:text-primary-foreground"
-                        : "bg-primary text-white dark:text-primary-foreground hover:bg-[#0b6a52] dark:hover:bg-[#5eead4]"
+                        ? "bg-background text-foreground hover:bg-accent dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90"
+                        : "bg-primary text-primary-foreground hover:bg-primary/90"
                     }`}
                   >
                     {plan.cta}
