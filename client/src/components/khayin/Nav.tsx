@@ -251,7 +251,7 @@ export default function Nav() {
           </a>
           <a
             href="#start"
-            className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0b6a52] dark:text-primary-foreground dark:hover:bg-[#5eead4] lg:inline-flex"
+            className="cta-feedback group hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0b6a52] dark:text-primary-foreground dark:hover:bg-[#5eead4] lg:inline-flex"
           >
             {t.startFree}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -289,7 +289,7 @@ export default function Nav() {
           <a
             href="#start"
             onClick={() => setOpen(false)}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white dark:text-primary-foreground"
+            className="cta-feedback mt-3 flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white dark:text-primary-foreground"
           >
             {t.startFree} <ArrowRight className="h-4 w-4" />
           </a>

@@ -293,19 +293,29 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.16, ease }}
             className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
-            <a
+            <motion.a
               href="#start"
+              initial={reduce ? false : { scale: 0.97 }}
+              animate={{ scale: 1 }}
+              whileHover={reduce ? undefined : { scale: 1.025, transition: { duration: 0.16, ease: "easeOut" } }}
+              whileTap={reduce ? undefined : { scale: 0.985, transition: { duration: 0.1 } }}
+              transition={{ type: "spring", stiffness: 260, damping: 28, delay: 0.18 }}
               className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-base font-bold text-white dark:text-primary-foreground transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4] sm:w-auto"
             >
               {t.heroCta1}
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="#pricing"
+              initial={reduce ? false : { scale: 0.97 }}
+              animate={{ scale: 1 }}
+              whileHover={reduce ? undefined : { scale: 1.025, transition: { duration: 0.16, ease: "easeOut" } }}
+              whileTap={reduce ? undefined : { scale: 0.985, transition: { duration: 0.1 } }}
+              transition={{ type: "spring", stiffness: 260, damping: 28, delay: 0.24 }}
               className="inline-flex w-full items-center justify-center rounded-lg border border-border bg-card px-7 py-3.5 text-base font-bold text-foreground transition-colors hover:bg-accent sm:w-auto"
             >
               {t.heroCta2}
-            </a>
+            </motion.a>
           </motion.div>
         </div>
 

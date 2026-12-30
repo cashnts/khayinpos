@@ -18,6 +18,7 @@ import { useLang, type MenuNames } from "./i18n";
 type CartLine = {
   key: string;
   item: MenuItem;
+  optionId: string | null;
   qty: number;
   sugar: string;
   ice: string;
@@ -32,20 +33,22 @@ export default function PosDemo() {
   const menuNames = t.menuNames as MenuNames;
   const iceLabel = (en: string) => (lang === "my" ? t.iceLevels[(["No ice", "Less ice", "Regular", "Extra"] as const).indexOf(en as never)] ?? en : en);
   const toppingName = (id: string) => t.toppings.find((x) => x.id === id)?.name ?? id;
-  const [category, setCategory] = useState<MenuCategory>("Milk Tea");
+  const [category, setCategory] = useState<MenuCategory>("Tea");
   const [selected, setSelected] = useState<MenuItem | null>(null);
+  const [selectedOption, setSelectedOption] = useState("cho-seint");
   const [sugar, setSugar] = useState<string>("50%");
   const [ice, setIce] = useState<string>("Regular");
   const [toppings, setToppings] = useState<string[]>(["boba"]);
   const [cart, setCart] = useState<CartLine[]>([
     {
       key: "seed-1",
-      item: MENU["Milk Tea"][1],
+      item: MENU.Tea[0],
+      optionId: "cho-seint",
       qty: 1,
       sugar: "50%",
       ice: "Less ice",
-      toppings: ["boba"],
-      unitPrice: MENU["Milk Tea"][1].price + 0.6,
+      toppings: [],
+      unitPrice: MENU.Tea[0].price,
     },
   ]);
   const [offline, setOffline] = useState(false);
@@ -56,12 +59,14 @@ export default function PosDemo() {
   const tax = subtotal * TAX_RATE;
   const total = subtotal + tax;
   const count = cart.reduce((s, l) => s + l.qty, 0);
+  const menuOptions = t.menuOptions as MenuNames;
 
   const toppingPrice = (ids: string[]) =>
     ids.reduce((s, id) => s + (t.toppings.find((x) => x.id === id)?.price ?? 0), 0);
 
   const openItem = (item: MenuItem) => {
     setSelected(item);
+    setSelectedOption(item.options?.[0] ?? "");
     setSugar("50%");
     setIce("Regular");
     setToppings([]);
@@ -73,6 +78,7 @@ export default function PosDemo() {
     const line: CartLine = {
       key: `${selected.id}-${Date.now()}`,
       item: selected,
+      optionId: selected.options?.includes(selectedOption) ? selectedOption : null,
       qty: 1,
       sugar,
       ice,
@@ -87,6 +93,7 @@ export default function PosDemo() {
     const line: CartLine = {
       key: `${item.id}-q-${Date.now()}`,
       item,
+      optionId: item.options?.[0] ?? null,
       qty: 1,
       sugar: "50%",
       ice: "Regular",
@@ -189,7 +196,7 @@ export default function PosDemo() {
             </span>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
             {MENU[category].map((item) => (
               <div key={item.id} className="group relative">
                 <button
@@ -201,6 +208,11 @@ export default function PosDemo() {
                     <CupSoda className="h-4.5 w-4.5" />
                   </span>
                   <span className="text-[13px] font-semibold leading-tight text-foreground">{menuNames[item.id] ?? item.name}</span>
+                  {item.options && (
+                    <span className="text-[10px] leading-snug text-muted-foreground">
+                      {item.options.map((option) => menuOptions[option] ?? option).join(" · ")}
+                    </span>
+                  )}
                   <span className="mt-auto flex w-full items-center justify-between">
                     <span className="font-mono text-[13px] font-semibold text-foreground">{money(item.price)}</span>
                   </span>
@@ -208,7 +220,7 @@ export default function PosDemo() {
                 <button
                   type="button"
                   onClick={() => quickAdd(item)}
-                  aria-label={`${t.posQuickAdd} ${item.name}`}
+                  aria-label={`${t.posQuickAdd} ${menuNames[item.id] ?? item.name}`}
                   className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white dark:text-primary-foreground shadow transition-all hover:bg-primary focus:opacity-100 sm:h-6 sm:w-6 sm:opacity-0 sm:group-hover:opacity-100"
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -254,10 +266,12 @@ export default function PosDemo() {
                       {money(line.unitPrice * line.qty)}
                     </p>
                   </div>
-                  <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-                    {t.posSugarWord} {line.sugar} · {iceLabel(line.ice)}
-                    {line.toppings.length > 0 && ` · +${toppingNames(line.toppings)}`}
-                  </p>
+                  {line.optionId && (
+                    <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
+                      {menuOptions[line.optionId] ?? line.optionId} · {t.posSugarWord} {line.sugar} · {iceLabel(line.ice)}
+                      {line.toppings.length > 0 && ` · +${toppingNames(line.toppings)}`}
+                    </p>
+                  )}
                   <div className="mt-1.5 flex items-center gap-1.5">
                     <button
                       type="button"
@@ -369,7 +383,30 @@ export default function PosDemo() {
                 </button>
               </div>
 
-              <p className="mt-5 text-sm font-bold text-foreground">{t.posSugar}</p>
+              {selected.options?.length ? (
+                <>
+                  <p className="mt-5 text-sm font-bold text-foreground">{t.posTeaOption}</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {selected.options.map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => setSelectedOption(option)}
+                        aria-pressed={selectedOption === option}
+                        className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
+                          selectedOption === option ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-accent"
+                        }`}
+                      >
+                        {menuOptions[option] ?? option}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+
+              {selected.options?.length ? (
+                <>
+                  <p className="mt-5 text-sm font-bold text-foreground">{t.posSugar}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {SUGAR_LEVELS.map((s) => (
                   <button
@@ -424,6 +461,8 @@ export default function PosDemo() {
                   );
                 })}
               </div>
+                </>
+              ) : null}
 
               <button
                 type="button"

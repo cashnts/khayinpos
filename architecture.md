@@ -11,8 +11,8 @@ These three share: bright airy background, generous whitespace, small caps mono 
 - **Color Philosophy**: Warm paper white (`#FBFBF8`) background, deep ink-green text (`#10201A`), signature **KhaYin Tea Green `#0E7A5F`** (primary/CTA) with amber `#D97706`-family only inside the POS demo for boba/tea tones. Green = growth, freshness, money saved; never a rainbow palette.
 - **Layout Paradigm**: Centered hero statement → oversized product window → alternating feature bento → workflow tabs → price calculator band → founder letter → pricing → FAQ → dark CTA. Asymmetric bento cards break the uniform grid.
 - **Signature Elements**: (1) Mono eyebrow labels with a small status dot; (2) Serif-italic accent word in every H1/H2; (3) The POS window with traffic-light chrome and live receipt; (4) "vs old POS" price strikethrough motif.
-- **Interaction Philosophy**: Everything clickable where it implies the product: build a real order in the demo, drag the savings calculator, toggle billing, open FAQs. Motion is quiet fade/rise on scroll, no bounce theatrics.
-- **Animation**: Framer-motion `whileInView` rises (opacity + 16px), hover lifts on cards, animated counters. Respect `prefers-reduced-motion` via CSS.
+- **Interaction Philosophy**: Everything clickable where it implies the product: build a real order in the demo, drag the savings calculator, toggle billing, open FAQs. Motion is quiet fade/rise on scroll, with restrained scale feedback for primary CTAs and no pronounced bounce.
+- **Animation**: Framer-motion `whileInView` rises (opacity + 16px), a subtle CTA scale-in, hover lifts on cards, and animated counters. Respect `prefers-reduced-motion` via CSS and motion-component settings.
 - **Typography**: Inter (tight tracking, -0.02em headlines) for UI/body; Instrument Serif italic for accent words; JetBrains Mono for eyebrows, prices, receipts.
 - **Brand Essence**: "Enterprise-grade POS at a teashop's price, for the shops big POS forgot." Adjectives: honest, warm, sharp.
 - **Brand Voice**: Plainspoken numbers-first. Examples: "POS from $19/mo. No hardware lock-in. No surprises." / "Built in 2026 by one founder who talked to 40 teashops first."

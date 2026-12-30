@@ -122,7 +122,7 @@ export default function Pricing() {
                   </ul>
                   <a
                     href="#start"
-                    className={`group mt-7 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors ${
+                    className={`cta-feedback group mt-7 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors ${
                       featured
                         ? "bg-white text-[#10201a] hover:bg-emerald-50 dark:bg-primary dark:text-primary-foreground"
                         : "bg-primary text-white dark:text-primary-foreground hover:bg-[#0b6a52] dark:hover:bg-[#5eead4]"

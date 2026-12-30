@@ -41,13 +41,13 @@
   "posOnline": "အွန်လိုင်း",
   "posOffline": "အော့ဖ်လိုင်း",
   "posShop": "Sugarlane Tea၊ ကောင်တာ 1",
-  "posHint": "သောက်စရာကို နှိပ်ပြီး ပြင်ရန်",
+  "posHint": "မီနူးပစ္စည်းကို နှိပ်ပြီး ပြင်ရန်",
   "posDemoNote": "စမ်းပြထားတဲ့ မီနူးနမူနာပါ။ ဆိုင်တိုင်းရဲ့ မီနူးက မတူနိုင်ပါ။",
   "posCurrentOrder": "လက်ရှိ အော်ဒါ",
-  "posEmpty": "ဘာမှ မရှိသေးပါ — မီနူးမှ ရွေးပါ။",
+  "posEmpty": "မီနူးပစ္စည်း မရှိသေးပါ — မီနူးမှ ရွေးပါ။",
   "posSubtotal": "စုစုပေါင်း",
-  "posItem": "ခွက်",
-  "posItems": "ခွက်",
+  "posItem": "ခု",
+  "posItems": "ခု",
   "posTax": "အခွန် (0%)",
   "posTotal": "စုစုပေါင်း",
   "posPaid": "ငွေရှင်းပြီးပါပြီ — မီးဖိုချောင်သို့ ပို့ထားသည်",
@@ -139,26 +139,26 @@
       "id": "setup",
       "label": "1 · ပြင်ဆင်ရန်",
       "title": "မီနူး မိနစ်ပိုင်းနဲ့ အဆင်သင့်။",
-      "body": "အရသာ၊ အရွယ်၊ သကြား၊ ရေခဲ၊ အပေါ်ထည့်။ တစ်ခါတည်းထည့်ရုံပဲ။",
+      "body": "လက်ဖက်ရည်အမျိုးအစား၊ မုန့်၊ သကြား၊ ရေခဲ၊ အပေါ်ထည့်များကို တစ်ခါတည်း သတ်မှတ်နိုင်သည်။",
       "points": [
         "POS အဟောင်းမှ မီနူးကို ရွှေ့မည်",
         "ကိုယ့်တက်ဘလက်နဲ့ပဲ သုံးမည်"
       ],
       "rows": [
         {
-          "name": "Classic Milk Tea",
-          "meta": "သကြား · ရေခဲ · အပေါ်ထည့်",
-          "price": 4.9
+          "name": "Tea",
+          "meta": "Cho Seint · Pone Mhan · Pot Seint",
+          "price": 0.8
         },
         {
-          "name": "Brown Sugar Boba",
-          "meta": "သကြား · ရေခဲ · အပေါ်ထည့်",
-          "price": 5.9
+          "name": "Ei Kyar Kway",
+          "meta": "မုန့်",
+          "price": 0.4
         },
         {
-          "name": "Passion Fruit Tea",
-          "meta": "သကြား · ရေခဲ · အပေါ်ထည့်",
-          "price": 5.2
+          "name": "Htat Ta Yar",
+          "meta": "မုန့်",
+          "price": 0.6
         }
       ],
       "foot": "နမူနာမီနူး — မိမိအလိုကြ သလို ပြင်နိုင်သည်"
@@ -167,7 +167,7 @@
       "id": "sell",
       "label": "2 · ရောင်းရန်",
       "title": "နေ့လည်မတိုင်မီ အော်ဒါတက်နေပြီ။",
-      "body": "အရသာ၊ သကြား၊ ရေခဲ၊ အပေါ်ထည့်။ 6 စက္ကန့်ပဲ ကြာမည်။",
+      "body": "လက်ဖက်ရည်အမျိုးအစား သို့မဟုတ် မုန့်ကို ရွေးပြီး စက္ကန့်ပိုင်းအတွင်း အော်ဒါတင်နိုင်သည်။",
       "points": [
         "နံပါတ်နဲ့ ထုတ်ပေးရန် အတန်း",
         "ဝန်ထမ်းက တစ်ရက်တည်း တတ်ကျွမ်းမည်"
@@ -175,19 +175,19 @@
       "rows": [
         {
           "no": "#1048",
-          "item": "Brown Sugar Boba · 50% · ရေခဲနည်း",
+          "item": "Tea · Cho Seint · ရေခဲနည်း",
           "status": "ရပြီ",
           "tone": "bg-emerald-100 text-emerald-800"
         },
         {
           "no": "#1049",
-          "item": "Taro Milk Tea · 30% · ရေခဲမပါ · +ပူတင်း",
+          "item": "Ei Kyar Kway",
           "status": "ဖျော်နေဆဲ",
           "tone": "bg-amber-100 text-amber-800"
         },
         {
           "no": "#1050",
-          "item": "Mango Green Tea · 70% · ရေခဲပုံမှန်",
+          "item": "Htat Ta Yar",
           "status": "စောင့်နေဆဲ",
           "tone": "bg-muted text-muted-foreground"
         }
@@ -369,9 +369,8 @@
   "footerRights": "© 2026 KhaYin",
   "footerTagline": "လက်ဖက်ရည်ဆိုင်အတွက် ဈေးသင့်တဲ့ POS။",
   "categories": [
-    "နို့လက်ဖက်ရည်",
-    "သစ်သီးလက်ဖက်ရည်",
-    "ရိုးရိုးလက်ဖက်"
+    "လက်ဖက်ရည်",
+    "မုန့်"
   ],
   "iceLevels": [
     "ရေခဲမပါ",
@@ -407,23 +406,14 @@
     }
   ],
   "menuNames": {
-    "classic-milk": "Classic Milk Tea",
-    "brown-sugar": "Brown Sugar Boba",
-    "taro": "Taro Milk Tea",
-    "matcha-latte": "Matcha Latte",
-    "thai-tea": "Thai Tea",
-    "wintermelon": "Wintermelon Milk",
-    "passion-fruit": "Passion Fruit Tea",
-    "strawberry": "Strawberry Green Tea",
-    "mango": "Mango Green Tea",
-    "grape": "Grape Yakult",
-    "lemon": "Fresh Lemon Tea",
-    "peach": "Peach Oolong",
-    "oolong": "Brewed Oolong",
-    "jasmine": "Jasmine Green",
-    "black-tea": "Classic Black Tea",
-    "cheese-foam": "Cheese Foam Tea",
-    "herbal": "Herbal Cooling Tea",
-    "iced-americano-tea": "Tea Americano"
-  }
+    "tea": "Tea",
+    "ei-kyar-kway": "Ei Kyar Kway",
+    "htat-ta-yar": "Htat Ta Yar"
+  },
+  "menuOptions": {
+    "cho-seint": "Cho Seint",
+    "pone-mhan": "Pone Mhan",
+    "pot-seint": "Pot Seint"
+  },
+  "posTeaOption": "လက်ဖက်ရည် အမျိုးအစား"
 }

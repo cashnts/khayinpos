@@ -133,7 +133,7 @@ export default function FeatureBento() {
             >
               <a
                 href="#pricing"
-                className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-primary hover:underline"
+                className="cta-feedback mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-primary hover:underline"
               >
                 {t.fb4link} <ArrowUpRight className="h-4 w-4" />
               </a>
@@ -151,7 +151,7 @@ export default function FeatureBento() {
               </div>
               <a
                 href="#start"
-                className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white dark:text-primary-foreground transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4]"
+                className="cta-feedback mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white dark:text-primary-foreground transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4]"
               >
                 {t.fb5cta} <ArrowUpRight className="h-4 w-4" />
               </a>

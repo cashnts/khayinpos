@@ -41,10 +41,10 @@
   "posOnline": "Online",
   "posOffline": "Offline",
   "posShop": "Sugarlane Tea, Counter 1",
-  "posHint": "Tap a drink to customize",
+  "posHint": "Tap an item to customize",
   "posDemoNote": "Sample menu for demo only — every shop’s menu is different. Nothing is charged.",
   "posCurrentOrder": "Current order",
-  "posEmpty": "No drinks yet — tap the menu to start.",
+  "posEmpty": "No items yet — tap the menu to start.",
   "posSubtotal": "Subtotal",
   "posItem": "item",
   "posItems": "items",
@@ -139,26 +139,26 @@
       "id": "setup",
       "label": "1 · Set up",
       "title": "Your menu, live in minutes.",
-      "body": "Drinks, sizes, sugar, ice, toppings. Done once.",
+      "body": "Tea choices, snacks, sugar, ice, toppings. Set up once.",
       "points": [
         "Import from your old POS",
         "Works on your own tablet"
       ],
       "rows": [
         {
-          "name": "Classic Milk Tea",
-          "meta": "Sugar · Ice · Toppings",
-          "price": 4.9
+          "name": "Tea",
+          "meta": "Cho Seint · Pone Mhan · Pot Seint",
+          "price": 0.8
         },
         {
-          "name": "Brown Sugar Boba",
-          "meta": "Sugar · Ice · Toppings",
-          "price": 5.9
+          "name": "Ei Kyar Kway",
+          "meta": "Snack",
+          "price": 0.4
         },
         {
-          "name": "Passion Fruit Tea",
-          "meta": "Sugar · Ice · Toppings",
-          "price": 5.2
+          "name": "Htat Ta Yar",
+          "meta": "Snack",
+          "price": 0.6
         }
       ],
       "foot": "Sample menu — every shop sets up its own"
@@ -167,7 +167,7 @@
       "id": "sell",
       "label": "2 · Sell",
       "title": "Ringing orders before lunch.",
-      "body": "Drink, sugar, ice, toppings. Six seconds.",
+      "body": "Choose a tea style or a snack. Ring the order in seconds.",
       "points": [
         "Pickup queue with numbers",
         "Staff learn it in one shift"
@@ -175,19 +175,19 @@
       "rows": [
         {
           "no": "#1048",
-          "item": "Brown Sugar Boba · 50% · less ice",
+          "item": "Tea · Cho Seint · less ice",
           "status": "Ready",
           "tone": "bg-emerald-100 text-emerald-800"
         },
         {
           "no": "#1049",
-          "item": "Taro Milk Tea · 30% · no ice · +pudding",
+          "item": "Ei Kyar Kway",
           "status": "Making",
           "tone": "bg-amber-100 text-amber-800"
         },
         {
           "no": "#1050",
-          "item": "Mango Green Tea · 70% · regular ice",
+          "item": "Htat Ta Yar",
           "status": "Queued",
           "tone": "bg-muted text-muted-foreground"
         }
@@ -369,9 +369,8 @@
   "footerRights": "© 2026 KhaYin. All rights reserved.",
   "footerTagline": "Priced for teashops.",
   "categories": [
-    "Milk Tea",
-    "Fruit Tea",
-    "Fresh & Brewed"
+    "Tea",
+    "Snacks"
   ],
   "iceLevels": [
     "No ice",
@@ -407,23 +406,14 @@
     }
   ],
   "menuNames": {
-    "classic-milk": "Classic Milk Tea",
-    "brown-sugar": "Brown Sugar Boba",
-    "taro": "Taro Milk Tea",
-    "matcha-latte": "Matcha Latte",
-    "thai-tea": "Thai Tea",
-    "wintermelon": "Wintermelon Milk",
-    "passion-fruit": "Passion Fruit Tea",
-    "strawberry": "Strawberry Green Tea",
-    "mango": "Mango Green Tea",
-    "grape": "Grape Yakult",
-    "lemon": "Fresh Lemon Tea",
-    "peach": "Peach Oolong",
-    "oolong": "Brewed Oolong",
-    "jasmine": "Jasmine Green",
-    "black-tea": "Classic Black Tea",
-    "cheese-foam": "Cheese Foam Tea",
-    "herbal": "Herbal Cooling Tea",
-    "iced-americano-tea": "Tea Americano"
-  }
+    "tea": "Tea",
+    "ei-kyar-kway": "Ei Kyar Kway",
+    "htat-ta-yar": "Htat Ta Yar"
+  },
+  "menuOptions": {
+    "cho-seint": "Cho Seint",
+    "pone-mhan": "Pone Mhan",
+    "pot-seint": "Pot Seint"
+  },
+  "posTeaOption": "Tea style"
 }

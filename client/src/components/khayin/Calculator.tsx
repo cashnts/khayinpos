@@ -129,7 +129,7 @@ export default function Calculator() {
               <p className="mt-3 text-sm text-white/70">{t.calcBack}</p>
               <a
                 href="#start"
-                className="group mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#10201a] transition-colors hover:bg-emerald-50"
+                className="cta-feedback group mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#10201a] transition-colors hover:bg-emerald-50"
               >
                 {t.calcCta}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
