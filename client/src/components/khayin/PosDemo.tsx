@@ -20,8 +20,8 @@ type CartLine = {
   item: MenuItem;
   optionId: string | null;
   qty: number;
-  sugar: string;
-  ice: string;
+  sugar?: string;
+  ice?: string;
   toppings: string[];
   unitPrice: number;
 };
@@ -31,22 +31,21 @@ const TAX_RATE = 0; // Myanmar teashops: no sales tax added at the counter
 export default function PosDemo() {
   const { t, lang, money } = useLang();
   const menuNames = t.menuNames as MenuNames;
-  const iceLabel = (en: string) => (lang === "my" ? t.iceLevels[(["No ice", "Less ice", "Regular", "Extra"] as const).indexOf(en as never)] ?? en : en);
+  const menuDescriptions = t.menuDescriptions as MenuNames;
+  const iceLabel = (en: string) => (lang === "my" ? t.iceLevels[( ["No ice", "Less ice", "Regular", "Extra"] as const).indexOf(en as never)] ?? en : en);
   const toppingName = (id: string) => t.toppings.find((x) => x.id === id)?.name ?? id;
   const [category, setCategory] = useState<MenuCategory>("Tea");
   const [selected, setSelected] = useState<MenuItem | null>(null);
   const [selectedOption, setSelectedOption] = useState("cho-seint");
   const [sugar, setSugar] = useState<string>("50%");
   const [ice, setIce] = useState<string>("Regular");
-  const [toppings, setToppings] = useState<string[]>(["boba"]);
+  const [toppings, setToppings] = useState<string[]>([]);
   const [cart, setCart] = useState<CartLine[]>([
     {
       key: "seed-1",
       item: MENU.Tea[0],
       optionId: "cho-seint",
       qty: 1,
-      sugar: "50%",
-      ice: "Less ice",
       toppings: [],
       unitPrice: MENU.Tea[0].price,
     },
@@ -80,8 +79,8 @@ export default function PosDemo() {
       item: selected,
       optionId: selected.options?.includes(selectedOption) ? selectedOption : null,
       qty: 1,
-      sugar,
-      ice,
+      ...(selected.hasSugarOptions ? { sugar } : {}),
+      ...(selected.hasIceOptions ? { ice } : {}),
       toppings,
       unitPrice,
     };
@@ -95,8 +94,8 @@ export default function PosDemo() {
       item,
       optionId: item.options?.[0] ?? null,
       qty: 1,
-      sugar: "50%",
-      ice: "Regular",
+      ...(item.hasSugarOptions ? { sugar: "50%" } : {}),
+      ...(item.hasIceOptions ? { ice: "Regular" } : {}),
       toppings: [],
       unitPrice: item.price,
     };
@@ -208,6 +207,9 @@ export default function PosDemo() {
                     <CupSoda className="h-4.5 w-4.5" />
                   </span>
                   <span className="text-[13px] font-semibold leading-tight text-foreground">{menuNames[item.id] ?? item.name}</span>
+                  {menuDescriptions[item.id] && (
+                    <span className="text-[10px] leading-snug text-muted-foreground">{menuDescriptions[item.id]}</span>
+                  )}
                   {item.options && (
                     <span className="text-[10px] leading-snug text-muted-foreground">
                       {item.options.map((option) => menuOptions[option] ?? option).join(" · ")}
@@ -261,15 +263,24 @@ export default function PosDemo() {
                   className="rounded-lg border border-border bg-card p-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-[13px] font-semibold leading-snug text-foreground">{menuNames[line.item.id] ?? line.item.name}</p>
+                    <div>
+                      <p className="text-[13px] font-semibold leading-snug text-foreground">{menuNames[line.item.id] ?? line.item.name}</p>
+                      {menuDescriptions[line.item.id] && (
+                        <p className="mt-0.5 text-[10px] leading-snug text-muted-foreground">{menuDescriptions[line.item.id]}</p>
+                      )}
+                    </div>
                     <p className="font-mono text-[13px] font-semibold text-foreground">
                       {money(line.unitPrice * line.qty)}
                     </p>
                   </div>
-                  {line.optionId && (
+                  {(line.optionId || line.item.hasSugarOptions || line.item.hasIceOptions || line.toppings.length > 0) && (
                     <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-                      {menuOptions[line.optionId] ?? line.optionId} · {t.posSugarWord} {line.sugar} · {iceLabel(line.ice)}
-                      {line.toppings.length > 0 && ` · +${toppingNames(line.toppings)}`}
+                      {[
+                        line.optionId ? menuOptions[line.optionId] ?? line.optionId : null,
+                        line.item.hasSugarOptions ? `${t.posSugarWord} ${line.sugar ?? "50%"}` : null,
+                        line.item.hasIceOptions ? iceLabel(line.ice ?? "Regular") : null,
+                        line.toppings.length > 0 ? `+${toppingNames(line.toppings)}` : null,
+                      ].filter(Boolean).join(" · ")}
                     </p>
                   )}
                   <div className="mt-1.5 flex items-center gap-1.5">
@@ -372,6 +383,9 @@ export default function PosDemo() {
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="text-lg font-bold tracking-tight text-foreground">{menuNames[selected.id] ?? selected.name}</h3>
+                  {menuDescriptions[selected.id] && (
+                    <p className="text-xs text-muted-foreground">{menuDescriptions[selected.id]}</p>
+                  )}
                   <p className="font-mono text-sm text-muted-foreground">{money(selected.price)}</p>
                 </div>
                 <button
@@ -404,65 +418,73 @@ export default function PosDemo() {
                 </>
               ) : null}
 
-              {selected.options?.length ? (
+              {selected.hasSugarOptions && (
                 <>
                   <p className="mt-5 text-sm font-bold text-foreground">{t.posSugar}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {SUGAR_LEVELS.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setSugar(s)}
-                    aria-pressed={sugar === s}
-                    className={`min-h-10 rounded-full px-3.5 py-2 font-mono text-[13px] font-semibold transition-colors sm:min-h-0 ${
-                      sugar === s ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-accent"
-                    }`}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-
-              <p className="mt-5 text-sm font-bold text-foreground">{t.posIce}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {t.iceLevels.map((s, idx) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setIce(["No ice", "Less ice", "Regular", "Extra"][idx])}
-                    aria-pressed={iceLabel(ice) === s}
-                    className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
-                      ice === s ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-accent"
-                    }`}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-
-              <p className="mt-5 text-sm font-bold text-foreground">{t.posToppings}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {t.toppings.map((tp) => {
-                  const on = toppings.includes(tp.id);
-                  return (
-                    <button
-                      key={tp.id}
-                      type="button"
-                      onClick={() =>
-                        setToppings((prev) => (on ? prev.filter((x) => x !== tp.id) : [...prev, tp.id]))
-                      }
-                      aria-pressed={on}
-                      className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
-                        on ? "bg-primary text-white dark:text-primary-foreground" : "bg-muted text-foreground hover:bg-accent"
-                      }`}
-                    >
-                      {tp.name} <span className="font-mono text-[11px] opacity-80">+{money(tp.price)}</span>
-                    </button>
-                  );
-                })}
-              </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {SUGAR_LEVELS.map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => setSugar(s)}
+                        aria-pressed={sugar === s}
+                        className={`min-h-10 rounded-full px-3.5 py-2 font-mono text-[13px] font-semibold transition-colors sm:min-h-0 ${
+                          sugar === s ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-accent"
+                        }`}
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
                 </>
-              ) : null}
+              )}
+
+              {selected.hasIceOptions && (
+                <>
+                  <p className="mt-5 text-sm font-bold text-foreground">{t.posIce}</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {t.iceLevels.map((s, idx) => (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => setIce(["No ice", "Less ice", "Regular", "Extra"][idx])}
+                        aria-pressed={iceLabel(ice) === s}
+                        className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
+                          iceLabel(ice) === s ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-accent"
+                        }`}
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {selected.hasToppings && (
+                <>
+                  <p className="mt-5 text-sm font-bold text-foreground">{t.posToppings}</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {t.toppings.map((tp) => {
+                      const on = toppings.includes(tp.id);
+                      return (
+                        <button
+                          key={tp.id}
+                          type="button"
+                          onClick={() =>
+                            setToppings((prev) => (on ? prev.filter((x) => x !== tp.id) : [...prev, tp.id]))
+                          }
+                          aria-pressed={on}
+                          className={`min-h-10 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:min-h-0 ${
+                            on ? "bg-primary text-white dark:text-primary-foreground" : "bg-muted text-foreground hover:bg-accent"
+                          }`}
+                        >
+                          {tp.name} <span className="font-mono text-[11px] opacity-80">+{money(tp.price)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
 
               <button
                 type="button"

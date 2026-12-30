@@ -139,7 +139,7 @@
       "id": "setup",
       "label": "1 · Set up",
       "title": "Your menu, live in minutes.",
-      "body": "Tea choices, snacks, sugar, ice, toppings. Set up once.",
+      "body": "Tea styles and snacks, with optional drink modifiers set up only where they apply.",
       "points": [
         "Import from your old POS",
         "Works on your own tablet"
@@ -152,12 +152,12 @@
         },
         {
           "name": "Ei Kyar Kway",
-          "meta": "Snack",
+          "meta": "Youtiao",
           "price": 0.4
         },
         {
           "name": "Htat Ta Yar",
-          "meta": "Snack",
+          "meta": "Paratha",
           "price": 0.6
         }
       ],
@@ -175,19 +175,19 @@
       "rows": [
         {
           "no": "#1048",
-          "item": "Tea · Cho Seint · less ice",
+          "item": "Tea · Cho Seint",
           "status": "Ready",
           "tone": "bg-emerald-100 text-emerald-800"
         },
         {
           "no": "#1049",
-          "item": "Ei Kyar Kway",
+          "item": "Ei Kyar Kway · Youtiao",
           "status": "Making",
           "tone": "bg-amber-100 text-amber-800"
         },
         {
           "no": "#1050",
-          "item": "Htat Ta Yar",
+          "item": "Htat Ta Yar · Paratha",
           "status": "Queued",
           "tone": "bg-muted text-muted-foreground"
         }
@@ -409,6 +409,10 @@
     "tea": "Tea",
     "ei-kyar-kway": "Ei Kyar Kway",
     "htat-ta-yar": "Htat Ta Yar"
+  },
+  "menuDescriptions": {
+    "ei-kyar-kway": "Youtiao",
+    "htat-ta-yar": "Paratha"
   },
   "menuOptions": {
     "cho-seint": "Cho Seint",

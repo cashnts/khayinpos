@@ -139,7 +139,7 @@
       "id": "setup",
       "label": "1 · ပြင်ဆင်ရန်",
       "title": "မီနူး မိနစ်ပိုင်းနဲ့ အဆင်သင့်။",
-      "body": "လက်ဖက်ရည်အမျိုးအစား၊ မုန့်၊ သကြား၊ ရေခဲ၊ အပေါ်ထည့်များကို တစ်ခါတည်း သတ်မှတ်နိုင်သည်။",
+      "body": "လက်ဖက်ရည်ကို အမျိုးအစားအလိုက်ရွေးပြီး မုန့်မီနူးကိုလည်း ဆိုင်အလိုက် သတ်မှတ်နိုင်သည်။",
       "points": [
         "POS အဟောင်းမှ မီနူးကို ရွှေ့မည်",
         "ကိုယ့်တက်ဘလက်နဲ့ပဲ သုံးမည်"
@@ -151,13 +151,13 @@
           "price": 0.8
         },
         {
-          "name": "Ei Kyar Kway",
-          "meta": "မုန့်",
+          "name": "အီကြာကွေး",
+          "meta": "",
           "price": 0.4
         },
         {
-          "name": "Htat Ta Yar",
-          "meta": "မုန့်",
+          "name": "ပလာတာ",
+          "meta": "",
           "price": 0.6
         }
       ],
@@ -175,19 +175,19 @@
       "rows": [
         {
           "no": "#1048",
-          "item": "Tea · Cho Seint · ရေခဲနည်း",
+          "item": "Tea · Cho Seint",
           "status": "ရပြီ",
           "tone": "bg-emerald-100 text-emerald-800"
         },
         {
           "no": "#1049",
-          "item": "Ei Kyar Kway",
+          "item": "အီကြာကွေး",
           "status": "ဖျော်နေဆဲ",
           "tone": "bg-amber-100 text-amber-800"
         },
         {
           "no": "#1050",
-          "item": "Htat Ta Yar",
+          "item": "ပလာတာ",
           "status": "စောင့်နေဆဲ",
           "tone": "bg-muted text-muted-foreground"
         }
@@ -407,8 +407,12 @@
   ],
   "menuNames": {
     "tea": "Tea",
-    "ei-kyar-kway": "Ei Kyar Kway",
-    "htat-ta-yar": "Htat Ta Yar"
+    "ei-kyar-kway": "အီကြာကွေး",
+    "htat-ta-yar": "ပလာတာ"
+  },
+  "menuDescriptions": {
+    "ei-kyar-kway": "",
+    "htat-ta-yar": ""
   },
   "menuOptions": {
     "cho-seint": "Cho Seint",

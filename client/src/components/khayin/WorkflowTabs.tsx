@@ -26,7 +26,7 @@ export default function WorkflowTabs() {
             <div key={r.name} className="flex items-start justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
               <div>
                 <p className="text-sm font-semibold text-foreground">{r.name}</p>
-                <p className="text-[11px] leading-relaxed text-muted-foreground">{r.meta}</p>
+                {r.meta && <p className="text-[11px] leading-relaxed text-muted-foreground">{r.meta}</p>}
               </div>
               <span className="shrink-0 font-mono text-sm font-semibold text-foreground">{money(r.price)}</span>
             </div>

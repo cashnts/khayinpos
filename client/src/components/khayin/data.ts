@@ -24,6 +24,9 @@ export type MenuItem = {
   price: number;
   tag?: string;
   options?: string[];
+  hasSugarOptions?: boolean;
+  hasIceOptions?: boolean;
+  hasToppings?: boolean;
   tone: string;
 };
 
