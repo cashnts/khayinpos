@@ -38,7 +38,7 @@ const STAGE_META = [
   { icon: Inbox, tone: "bg-muted text-muted-foreground" },
   { icon: Check, tone: "bg-primary/10 text-primary" },
   { icon: CupSoda, tone: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" },
-  { icon: CheckCircle2, tone: "bg-emerald-600 text-white" },
+  { icon: CheckCircle2, tone: "bg-primary text-primary-foreground" },
 ] as const;
 
 type ChipSpec = {
@@ -244,7 +244,7 @@ export default function Hero() {
       {!reduce && (
         <motion.div
           style={{ x: glowX, y: glowY }}
-          className="pointer-events-none absolute left-0 top-0 hidden h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(14,122,95,0.14),transparent_65%)] lg:block"
+          className="hero-cursor-spotlight pointer-events-none absolute left-0 top-0 hidden h-[640px] w-[640px] rounded-full lg:block"
           aria-hidden
         />
       )}
@@ -300,7 +300,7 @@ export default function Hero() {
               whileHover={reduce ? undefined : { scale: 1.025, transition: { duration: 0.16, ease: "easeOut" } }}
               whileTap={reduce ? undefined : { scale: 0.985, transition: { duration: 0.1 } }}
               transition={{ type: "spring", stiffness: 260, damping: 28, delay: 0.18 }}
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-base font-bold text-white dark:text-primary-foreground transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
             >
               {t.heroCta1}
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />

@@ -121,15 +121,15 @@ export default function Calculator() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-center bg-[#10201a] p-6 text-white dark:bg-muted/40 sm:p-8">
-              <p className="text-sm font-semibold text-emerald-300/90">{t.calcKeepYear}</p>
+            <div className="flex flex-col justify-center bg-foreground p-6 text-background dark:bg-muted dark:text-foreground sm:p-8">
+              <p className="text-sm font-semibold text-amber-200 dark:text-primary">{t.calcKeepYear}</p>
               <p className="mt-3 font-mono text-[2.15rem] font-bold leading-[1.15] tracking-tight sm:text-[2.6rem]">
                 <DigitRoll value={money(savedYear)} />
               </p>
               <p className="mt-3 text-sm text-white/70">{t.calcBack}</p>
               <a
                 href="#start"
-                className="cta-feedback group mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#10201a] transition-colors hover:bg-emerald-50"
+                className="cta-feedback group mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 {t.calcCta}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

@@ -125,7 +125,7 @@ export default function PosDemo() {
     ids.map((id) => toppingName(id)).join(", ");
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_16px_40px_-20px_rgba(16,32,26,0.18)]">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_16px_40px_-20px_rgba(41,43,46,0.18)]">
       {/* Window chrome */}
       <div className="flex items-center gap-2.5 border-b border-border bg-muted/60 px-3 py-2.5 sm:gap-3 sm:px-4">
         <span className="hidden shrink-0 gap-1.5 min-[420px]:flex" aria-hidden>
@@ -333,7 +333,7 @@ export default function PosDemo() {
 
             {paid ? (
               <div className="mt-3">
-                <div className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white">
+                <div className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground">
                   <Check className="h-4.5 w-4.5" /> {t.posPaid} #{orderNo}
                 </div>
                 <button
@@ -349,7 +349,7 @@ export default function PosDemo() {
                 type="button"
                 onClick={charge}
                 disabled={cart.length === 0}
-                className="mt-3 w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-white dark:text-primary-foreground shadow-sm transition-all hover:bg-[#0b6a52] dark:hover:bg-[#5eead4] disabled:cursor-not-allowed disabled:opacity-40"
+                className="mt-3 w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {t.posCharge} {money(total)}
               </button>
@@ -489,7 +489,7 @@ export default function PosDemo() {
               <button
                 type="button"
                 onClick={addSelected}
-                className="mt-6 w-full rounded-xl bg-primary px-4 py-4 text-sm font-bold text-white dark:text-primary-foreground shadow-sm transition-colors hover:bg-[#0b6a52] dark:hover:bg-[#5eead4] sm:py-3.5"
+                className="mt-6 w-full rounded-xl bg-primary px-4 py-4 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 sm:py-3.5"
               >
                 {t.posAdd} — {money(selected.price + toppingPrice(toppings))}
               </button>
