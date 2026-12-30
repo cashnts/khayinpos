@@ -110,6 +110,7 @@ export function Stagger({
   className?: string;
   gap?: number;
 }) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
@@ -118,7 +119,7 @@ export function Stagger({
       viewport={{ once: true, amount: 0.2, margin: "-10% 0px -10% 0px" }}
       variants={{
         hidden: {},
-        show: { transition: { staggerChildren: gap } },
+        show: { transition: { staggerChildren: reduce ? 0 : gap } },
       }}
     >
       {children}
